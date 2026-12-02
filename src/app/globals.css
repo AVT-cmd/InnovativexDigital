@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Original Warm Editorial Alabaster & Linen Palette — Distinct from Reference */
+  --color-bg-primary: #FCFBF8;
+  --color-bg-secondary: #F4F3EE;
+  --color-bg-elevated: #FFFFFF;
+
+  /* Architectural Ink Typography — Derived from Logo Black & Slate */
+  --color-text-primary: #14171A;
+  --color-text-secondary: #52575C;
+  --color-text-muted: #676767;
+
+  /* Brand Emerald Accent — Exact Logo X-Arrow Green (#2DB563) + Editorial Forest */
+  --color-accent: #2DB563;
+  --color-accent-bright: #3CD076;
+  --color-accent-deep: #146C3A;
+  --color-accent-ink: #FFFFFF;
+
+  /* Fonts */
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --bg-primary: #FCFBF8;
+  --bg-secondary: #F4F3EE;
+  --bg-elevated: #FFFFFF;
+  --text-primary: #14171A;
+  --text-secondary: #52575C;
+  --text-muted: #676767;
+  --accent: #2DB563;
+  --accent-bright: #3CD076;
+  --accent-deep: #146C3A;
+  --border-subtle: rgba(20, 23, 26, 0.09);
+  --border-hover: rgba(45, 181, 99, 0.45);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (pointer: fine) {
+  body.has-brand-cursor,
+  body.has-brand-cursor * {
+    cursor: none !important;
+  }
+}
+
+::selection {
+  background-color: rgba(45, 181, 99, 0.22);
+  color: #111315;
+}
+
+/* Editorial Hairline Grid for Light Canvas */
+.bg-editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(17, 19, 21, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 19, 21, 0.045) 1px, transparent 1px);
+  background-size: 88px 88px;
+}
+
+/* 3D Scene Keyframes (GPU-composited transform/opacity only) */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+@keyframes orbitSpin {
+  0% {
+    transform: rotateX(68deg) rotateY(-18deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(68deg) rotateY(-18deg) rotateZ(360deg);
+  }
+}
+
+@keyframes orbitSpinReverse {
+  0% {
+    transform: rotateX(74deg) rotateY(24deg) rotateZ(360deg);
+  }
+  100% {
+    transform: rotateX(74deg) rotateY(24deg) rotateZ(0deg);
+  }
+}
+
+@keyframes monolithRotate {
+  0% {
+    transform: rotateX(-16deg) rotateY(0deg) rotateZ(-6deg);
+  }
+  50% {
+    transform: rotateX(-12deg) rotateY(180deg) rotateZ(-4deg);
+  }
+  100% {
+    transform: rotateX(-16deg) rotateY(360deg) rotateZ(-6deg);
+  }
+}
+
+@keyframes pulseSoft {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes scrollLine {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 7s ease-in-out infinite;
+}
+
+.animate-orbit-spin {
+  animation: orbitSpin 26s linear infinite;
+}
+
+.animate-orbit-spin-reverse {
+  animation: orbitSpinReverse 34s linear infinite;
+}
+
+.animate-monolith-rotate {
+  animation: monolithRotate 28s linear infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulseSoft 5s ease-in-out infinite;
+}
+
+.animate-scroll-line {
+  animation: scrollLine 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.perspective-stage {
+  perspective: 1200px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-orbit-spin,
+  .animate-orbit-spin-reverse,
+  .animate-monolith-rotate,
+  .animate-pulse-soft,
+  .animate-scroll-line {
+    animation: none !important;
+  }
+}
