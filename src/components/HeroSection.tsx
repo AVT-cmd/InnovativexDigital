@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import {
@@ -80,7 +79,6 @@ export function HeroSection() {
   const [chapterIndex, setChapterIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(true);
-  const [videoReady, setVideoReady] = useState(false);
 
   const activeChapter = SHOWREEL_CHAPTERS[chapterIndex];
 
@@ -95,10 +93,9 @@ export function HeroSection() {
   useEffect(() => {
     const v = videoRef.current;
     if (!v) return;
-    setVideoReady(false);
     v.load();
     if (isPlaying) {
-      v.play().catch(() => {});
+      v.play().catch(() => { });
     }
   }, [chapterIndex, isPlaying]);
 
@@ -126,24 +123,11 @@ export function HeroSection() {
     <section id="top" className="relative overflow-hidden bg-[#FCFBF8]">
       {/* Full-Bleed 1080p HD Video Hero Stage — Exact 100% Viewport Fit */}
       <div className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden pt-24 pb-10 sm:pt-28 lg:h-[100svh] lg:pb-12">
-        {/* BACKGROUND LAYER: Real 1080p Full HD Streaming MP4 Video + Instant Poster */}
+        {/* BACKGROUND LAYER: Only the 3 New Verified 1080p Full HD Digital Marketing Videos */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+          className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#FCFBF8]"
         >
-          {/* Instant HD Poster Image Underneath While 1080p Stream Initializes */}
-          <Image
-            src={activeChapter.poster}
-            alt={activeChapter.alt}
-            fill
-            priority
-            quality={100}
-            unoptimized
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-
-          {/* Verified 1080p Full HD MP4 Video Stream (Local public/videos/hero-reel.mp4 takes priority if added) */}
           <video
             ref={videoRef}
             key={activeChapter.video1080}
@@ -152,13 +136,8 @@ export function HeroSection() {
             muted={isMuted}
             playsInline
             preload="auto"
-            poster={activeChapter.poster}
-            onCanPlay={() => setVideoReady(true)}
-            className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 ${
-              videoReady ? "opacity-100" : "opacity-0"
-            }`}
+            className="absolute inset-0 h-full w-full object-cover object-center"
           >
-            <source src="/videos/hero-reel.mp4" type="video/mp4" />
             <source src={activeChapter.video1080} type="video/mp4" />
             <source src={activeChapter.video720} type="video/mp4" />
           </video>
