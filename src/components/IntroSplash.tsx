@@ -86,15 +86,26 @@ export function IntroSplash() {
     if (!ctx) return;
 
     let animId = 0;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let cssW = 0;
+    let cssH = 0;
 
-    const resize = () => {
-      canvas.width = window.innerWidth * dpr;
-      canvas.height = window.innerHeight * dpr;
+    const syncCanvasSize = () => {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const targetW = Math.max(1, Math.round(rect.width * dpr));
+      const targetH = Math.max(1, Math.round(rect.height * dpr));
+
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+      }
+      cssW = rect.width;
+      cssH = rect.height;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
-    resize();
-    window.addEventListener("resize", resize);
+
+    syncCanvasSize();
+    window.addEventListener("resize", syncCanvasSize);
 
     const stars: Star3D[] = Array.from({ length: 120 }, (_, i) => {
       const z = 100 + Math.random() * 1500;
@@ -120,30 +131,37 @@ export function IntroSplash() {
       lastTime = now;
       const t = now * 0.001;
 
-      const w = window.innerWidth;
-      const h = window.innerHeight;
+      syncCanvasSize();
+      const w = cssW;
+      const h = cssH;
       const p = pointerRef.current;
       p.x += (p.tx - p.x) * 0.06;
       p.y += (p.ty - p.y) * 0.06;
+
+      // Hard-clear full backing buffer to prevent any right/bottom edge smearing on mobile DPI
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.restore();
 
       const cx = w / 2 - p.x;
       const cy = h / 2 - p.y;
       const fov = 470;
 
-      // Warm alabaster + soft emerald core backdrop
+      // Warm alabaster + soft emerald core backdrop covering 100% of viewport
       const bgGrad = ctx.createRadialGradient(
         cx,
         cy,
         18,
         cx,
         cy,
-        Math.max(w, h) * 0.72
+        Math.max(w, h) * 0.85
       );
       bgGrad.addColorStop(0, "#E6F6EC");
-      bgGrad.addColorStop(0.42, "#FCFBF8");
+      bgGrad.addColorStop(0.45, "#FCFBF8");
       bgGrad.addColorStop(1, "#EFEFE9");
       ctx.fillStyle = bgGrad;
-      ctx.fillRect(0, 0, w, h);
+      ctx.fillRect(-2, -2, w + 4, h + 4);
 
       // Subtle converging 3D radial perspective guidelines
       ctx.save();
@@ -260,7 +278,7 @@ export function IntroSplash() {
 
     return () => {
       window.cancelAnimationFrame(animId);
-      window.removeEventListener("resize", resize);
+      window.removeEventListener("resize", syncCanvasSize);
     };
   }, [showIntro, hasCustomVideo]);
 
@@ -540,10 +558,10 @@ export function IntroSplash() {
                       <span className="mt-3 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#146C3A]">
                         02 · Craft &amp; Web
                       </span>
-                      <p className="mt-1 font-[family-name:var(--font-serif)] text-3xl font-bold text-[#14171A]">
+                      <p className="mt-1 font-[family-name:var(--font-serif)] text-2xl font-bold text-[#14171A] sm:text-3xl">
                         Built to Stand Out<span className="text-[#2DB563]">.</span>
                       </p>
-                      <p className="mt-1.5 text-xs text-[#52575C]">
+                      <p className="mt-1.5 max-w-[195px] text-xs leading-snug text-[#52575C]">
                         Reels, Brand Identity &amp; Next.js Flagships.
                       </p>
                     </motion.div>
@@ -628,7 +646,7 @@ export function IntroSplash() {
                   />
                 ))}
               </div>
-              <p className="mt-3 font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-[#52575C]">
+              <p className="mt-3 hidden font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-[#52575C] sm:block">
                 Move cursor to steer 3D corridor
               </p>
             </div>
