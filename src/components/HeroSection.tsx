@@ -21,7 +21,7 @@ import {
 import { MagneticButton } from "@/components/MagneticButton";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-const CHAPTER_DURATION_MS = 6500;
+const CHAPTER_DURATION_MS = 8500;
 
 const SHOWREEL_CHAPTERS = [
   {
@@ -32,10 +32,10 @@ const SHOWREEL_CHAPTERS = [
     headlineAccent: "are searching",
     description:
       "Technical SEO, local search authority, and audience strategy built to turn everyday search intent into compounding inbound growth.",
-    image: "/images/reel-strategy.jpg",
+    poster: "/images/reel-strategy.jpg",
+    video1080: "https://assets.mixkit.co/videos/42933/42933-1080.mp4",
+    video720: "https://assets.mixkit.co/videos/42933/42933-720.mp4",
     alt: "Innovate X Digital strategists reviewing SEO growth charts and brand moodboards",
-    panFrom: { scale: 1.0, x: -6, y: 0 },
-    panTo: { scale: 1.04, x: 6, y: -4 },
   },
   {
     id: "02",
@@ -45,10 +45,10 @@ const SHOWREEL_CHAPTERS = [
     headlineAccent: "stop the scroll",
     description:
       "Commercial product shoots, short-form video production, and cohesive brand identity crafted to build instant recall across social platforms.",
-    image: "/images/reel-content.jpg",
+    poster: "/images/reel-content.jpg",
+    video1080: "https://assets.mixkit.co/videos/4611/4611-1080.mp4",
+    video720: "https://assets.mixkit.co/videos/4611/4611-720.mp4",
     alt: "Creative production team filming a brand commercial reel in a sunlit studio",
-    panFrom: { scale: 1.04, x: 6, y: -3 },
-    panTo: { scale: 1.0, x: -6, y: 3 },
   },
   {
     id: "03",
@@ -58,10 +58,10 @@ const SHOWREEL_CHAPTERS = [
     headlineAccent: "to convert",
     description:
       "High-speed modern websites, Google & YouTube Ads, and conversion-focused landing funnels engineered for measurable ROI.",
-    image: "/images/reel-performance.jpg",
+    poster: "/images/reel-performance.jpg",
+    video1080: "https://assets.mixkit.co/videos/42926/42926-1080.mp4",
+    video720: "https://assets.mixkit.co/videos/42926/42926-720.mp4",
     alt: "Digital marketing workspace displaying conversion analytics and brand website design",
-    panFrom: { scale: 1.0, x: 0, y: 4 },
-    panTo: { scale: 1.04, x: -6, y: -4 },
   },
 ] as const;
 
@@ -80,7 +80,7 @@ export function HeroSection() {
   const [chapterIndex, setChapterIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(true);
-  const [hasCustomVideo, setHasCustomVideo] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
 
   const activeChapter = SHOWREEL_CHAPTERS[chapterIndex];
 
@@ -92,9 +92,19 @@ export function HeroSection() {
     return () => window.clearInterval(timer);
   }, [isPlaying]);
 
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    setVideoReady(false);
+    v.load();
+    if (isPlaying) {
+      v.play().catch(() => {});
+    }
+  }, [chapterIndex, isPlaying]);
+
   const togglePlay = () => {
     const v = videoRef.current;
-    if (v && hasCustomVideo) {
+    if (v) {
       if (isPlaying) {
         v.pause();
       } else {
@@ -114,92 +124,66 @@ export function HeroSection() {
 
   return (
     <section id="top" className="relative overflow-hidden bg-[#FCFBF8]">
-      {/* Full-Bleed Digital Marketing Background Reel Stage — Exact 100% Viewport Fit */}
+      {/* Full-Bleed 1080p HD Video Hero Stage — Exact 100% Viewport Fit */}
       <div className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden pt-24 pb-10 sm:pt-28 lg:h-[100svh] lg:pb-12">
-        {/* BACKGROUND LAYER: Crystal-Clear Full-Bleed Digital Marketing Reel */}
+        {/* BACKGROUND LAYER: Real 1080p Full HD Streaming MP4 Video + Instant Poster */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
         >
-          <AnimatePresence mode="sync">
-            <motion.div
-              key={activeChapter.id}
-              initial={{
-                opacity: 0,
-                scale: activeChapter.panFrom.scale,
-                x: activeChapter.panFrom.x,
-                y: activeChapter.panFrom.y,
-              }}
-              animate={{
-                opacity: 1,
-                scale: isPlaying
-                  ? activeChapter.panTo.scale
-                  : activeChapter.panFrom.scale,
-                x: isPlaying
-                  ? activeChapter.panTo.x
-                  : activeChapter.panFrom.x,
-                y: isPlaying
-                  ? activeChapter.panTo.y
-                  : activeChapter.panFrom.y,
-              }}
-              exit={{ opacity: 0 }}
-              transition={{
-                opacity: { duration: 0.9, ease: "easeInOut" },
-                scale: { duration: CHAPTER_DURATION_MS / 1000, ease: "linear" },
-                x: { duration: CHAPTER_DURATION_MS / 1000, ease: "linear" },
-                y: { duration: CHAPTER_DURATION_MS / 1000, ease: "linear" },
-              }}
-              className="absolute inset-0"
-            >
-              <Image
-                src={activeChapter.image}
-                alt={activeChapter.alt}
-                fill
-                priority
-                quality={100}
-                unoptimized
-                sizes="100vw"
-                className="object-cover object-center"
-              />
-            </motion.div>
-          </AnimatePresence>
+          {/* Instant HD Poster Image Underneath While 1080p Stream Initializes */}
+          <Image
+            src={activeChapter.poster}
+            alt={activeChapter.alt}
+            fill
+            priority
+            quality={100}
+            unoptimized
+            sizes="100vw"
+            className="object-cover object-center"
+          />
 
-          {/* Auto-playing Full-Bleed Local MP4 Override (Drop at public/videos/hero-reel.mp4) */}
+          {/* Verified 1080p Full HD MP4 Video Stream (Local public/videos/hero-reel.mp4 takes priority if added) */}
           <video
             ref={videoRef}
+            key={activeChapter.video1080}
             autoPlay
             loop
             muted={isMuted}
             playsInline
-            onCanPlay={() => setHasCustomVideo(true)}
-            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${
-              hasCustomVideo ? "opacity-100" : "opacity-0"
+            preload="auto"
+            poster={activeChapter.poster}
+            onCanPlay={() => setVideoReady(true)}
+            className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 ${
+              videoReady ? "opacity-100" : "opacity-0"
             }`}
           >
             <source src="/videos/hero-reel.mp4" type="video/mp4" />
+            <source src={activeChapter.video1080} type="video/mp4" />
+            <source src={activeChapter.video720} type="video/mp4" />
           </video>
 
-          {/* Directional Bottom-Left Alabaster Gradient — Keeps Faces & Upper Scene 100% Clear */}
+          {/* Clean Directional Bottom-Left Alabaster Gradient — Keeps 1080p HD Video Crystal Clear */}
           <div
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(180deg, rgba(252,251,248,0.52) 0%, rgba(252,251,248,0.04) 24%, rgba(252,251,248,0.18) 54%, rgba(252,251,248,0.94) 92%, rgba(252,251,248,0.98) 100%)",
+                "linear-gradient(180deg, rgba(252,251,248,0.45) 0%, rgba(252,251,248,0.02) 22%, rgba(252,251,248,0.16) 56%, rgba(252,251,248,0.92) 92%, rgba(252,251,248,0.98) 100%)",
             }}
           />
           <div
             className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(ellipse 68% 58% at 18% 85%, rgba(252,251,248,0.88) 0%, rgba(252,251,248,0) 75%)",
+                "radial-gradient(ellipse 68% 58% at 18% 85%, rgba(252,251,248,0.86) 0%, rgba(252,251,248,0) 75%)",
             }}
           />
         </div>
 
-        {/* Subtle Floating Brand Watermark Stamp in Upper Right of Video */}
+        {/* Floating Brand HD Showreel Stamp (Upper Right) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute right-6 top-24 z-10 hidden items-center gap-2 rounded-full border border-white/60 bg-white/80 px-3.5 py-1.5 shadow-sm backdrop-blur-md md:inline-flex lg:right-10"
+          className="pointer-events-none absolute right-6 top-24 z-10 hidden items-center gap-2 rounded-full border border-white/60 bg-white/85 px-3.5 py-1.5 shadow-sm backdrop-blur-md md:inline-flex lg:right-10"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -210,14 +194,14 @@ export function HeroSection() {
             className="h-4 w-4 object-contain"
           />
           <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#14171A]">
-            Innovate X Digital · Showreel
+            Innovate X Digital · Full HD 1080p
           </span>
         </div>
 
-        {/* FOREGROUND CONTENT: Lower-Left Editorial Typography Synced to Active Scene */}
+        {/* FOREGROUND CONTENT: Lower-Left Editorial Typography Synced to Active 1080p Scene */}
         <div className="relative z-10 mx-auto w-full max-w-[1360px] px-6 md:px-10">
           <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
-            {/* Left 8 Columns: Synced Headline, Description & CTAs */}
+            {/* Left 8 Columns */}
             <div className="lg:col-span-8">
               <AnimatePresence mode="wait">
                 <motion.div
@@ -271,7 +255,7 @@ export function HeroSection() {
               </div>
             </div>
 
-            {/* Right 4 Columns: Interactive Scene Switcher & Play/Pause */}
+            {/* Right 4 Columns: Interactive 1080p Chapter Switcher & Media Controls */}
             <div className="flex flex-wrap items-center justify-start gap-2 lg:col-span-4 lg:justify-end">
               {SHOWREEL_CHAPTERS.map((chapter, idx) => {
                 const isActive = idx === chapterIndex;
@@ -295,7 +279,7 @@ export function HeroSection() {
                 type="button"
                 onClick={togglePlay}
                 aria-label={
-                  isPlaying ? "Pause background reel" : "Play background reel"
+                  isPlaying ? "Pause background video" : "Play background video"
                 }
                 className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#14171A]/14 bg-white/92 text-[#14171A] shadow-sm backdrop-blur-md transition-all hover:bg-[#146C3A] hover:text-white"
               >
@@ -306,24 +290,20 @@ export function HeroSection() {
                 )}
               </button>
 
-              {hasCustomVideo && (
-                <button
-                  type="button"
-                  onClick={toggleMute}
-                  aria-label={
-                    isMuted
-                      ? "Unmute background video"
-                      : "Mute background video"
-                  }
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#14171A]/14 bg-white/92 text-[#14171A] shadow-sm backdrop-blur-md transition-all hover:bg-[#146C3A] hover:text-white"
-                >
-                  {isMuted ? (
-                    <VolumeX className="h-4 w-4" />
-                  ) : (
-                    <Volume2 className="h-4 w-4" />
-                  )}
-                </button>
-              )}
+              <button
+                type="button"
+                onClick={toggleMute}
+                aria-label={
+                  isMuted ? "Unmute background video" : "Mute background video"
+                }
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#14171A]/14 bg-white/92 text-[#14171A] shadow-sm backdrop-blur-md transition-all hover:bg-[#146C3A] hover:text-white"
+              >
+                {isMuted ? (
+                  <VolumeX className="h-4 w-4" />
+                ) : (
+                  <Volume2 className="h-4 w-4" />
+                )}
+              </button>
             </div>
           </div>
         </div>
