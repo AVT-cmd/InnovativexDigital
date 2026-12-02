@@ -33,9 +33,9 @@ const SHOWREEL_CHAPTERS = [
     description:
       "Technical SEO, local search authority, and audience strategy built to turn everyday search intent into compounding inbound growth.",
     poster: "/images/reel-strategy.jpg",
-    video1080: "https://assets.mixkit.co/videos/42933/42933-1080.mp4",
-    video720: "https://assets.mixkit.co/videos/42933/42933-720.mp4",
-    alt: "Innovate X Digital strategists reviewing SEO growth charts and brand moodboards",
+    video1080: "https://assets.mixkit.co/videos/41277/41277-1080.mp4",
+    video720: "https://assets.mixkit.co/videos/41277/41277-720.mp4",
+    alt: "Innovate X Digital strategist analyzing marketing and YouTube growth graphics",
   },
   {
     id: "02",
@@ -46,9 +46,9 @@ const SHOWREEL_CHAPTERS = [
     description:
       "Commercial product shoots, short-form video production, and cohesive brand identity crafted to build instant recall across social platforms.",
     poster: "/images/reel-content.jpg",
-    video1080: "https://assets.mixkit.co/videos/4611/4611-1080.mp4",
-    video720: "https://assets.mixkit.co/videos/4611/4611-720.mp4",
-    alt: "Creative production team filming a brand commercial reel in a sunlit studio",
+    video1080: "https://assets.mixkit.co/videos/41289/41289-1080.mp4",
+    video720: "https://assets.mixkit.co/videos/41289/41289-720.mp4",
+    alt: "Creator recording short-form reels and video content in studio",
   },
   {
     id: "03",
@@ -59,9 +59,9 @@ const SHOWREEL_CHAPTERS = [
     description:
       "High-speed modern websites, Google & YouTube Ads, and conversion-focused landing funnels engineered for measurable ROI.",
     poster: "/images/reel-performance.jpg",
-    video1080: "https://assets.mixkit.co/videos/42926/42926-1080.mp4",
-    video720: "https://assets.mixkit.co/videos/42926/42926-720.mp4",
-    alt: "Digital marketing workspace displaying conversion analytics and brand website design",
+    video1080: "https://assets.mixkit.co/videos/4908/4908-1080.mp4",
+    video720: "https://assets.mixkit.co/videos/4908/4908-720.mp4",
+    alt: "Digital marketer managing web campaigns and social networks on laptop",
   },
 ] as const;
 
@@ -108,7 +108,7 @@ export function HeroSection() {
       if (isPlaying) {
         v.pause();
       } else {
-        v.play().catch(() => {});
+        v.play().catch(() => { });
       }
     }
     setIsPlaying((prev) => !prev);
@@ -264,11 +264,10 @@ export function HeroSection() {
                     key={chapter.id}
                     type="button"
                     onClick={() => setChapterIndex(idx)}
-                    className={`rounded-full px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider shadow-sm backdrop-blur-md transition-all ${
-                      isActive
-                        ? "bg-[#146C3A] text-white"
-                        : "border border-[#14171A]/14 bg-white/90 text-[#14171A] hover:border-[#146C3A] hover:bg-white"
-                    }`}
+                    className={`rounded-full px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider shadow-sm backdrop-blur-md transition-all ${isActive
+                      ? "bg-[#146C3A] text-white"
+                      : "border border-[#14171A]/14 bg-white/90 text-[#14171A] hover:border-[#146C3A] hover:bg-white"
+                      }`}
                   >
                     {chapter.id} · {chapter.tab}
                   </button>
