@@ -34,8 +34,8 @@ const SHOWREEL_CHAPTERS = [
       "Technical SEO, local search authority, and audience strategy built to turn everyday search intent into compounding inbound growth.",
     image: "/images/reel-strategy.jpg",
     alt: "Innovate X Digital strategists reviewing SEO growth charts and brand moodboards",
-    panFrom: { scale: 1.02, x: -12, y: 0 },
-    panTo: { scale: 1.1, x: 12, y: -8 },
+    panFrom: { scale: 1.0, x: -6, y: 0 },
+    panTo: { scale: 1.04, x: 6, y: -4 },
   },
   {
     id: "02",
@@ -47,8 +47,8 @@ const SHOWREEL_CHAPTERS = [
       "Commercial product shoots, short-form video production, and cohesive brand identity crafted to build instant recall across social platforms.",
     image: "/images/reel-content.jpg",
     alt: "Creative production team filming a brand commercial reel in a sunlit studio",
-    panFrom: { scale: 1.09, x: 12, y: -6 },
-    panTo: { scale: 1.02, x: -12, y: 6 },
+    panFrom: { scale: 1.04, x: 6, y: -3 },
+    panTo: { scale: 1.0, x: -6, y: 3 },
   },
   {
     id: "03",
@@ -60,8 +60,8 @@ const SHOWREEL_CHAPTERS = [
       "High-speed modern websites, Google & YouTube Ads, and conversion-focused landing funnels engineered for measurable ROI.",
     image: "/images/reel-performance.jpg",
     alt: "Digital marketing workspace displaying conversion analytics and brand website design",
-    panFrom: { scale: 1.02, x: 0, y: 8 },
-    panTo: { scale: 1.1, x: -10, y: -8 },
+    panFrom: { scale: 1.0, x: 0, y: 4 },
+    panTo: { scale: 1.04, x: -6, y: -4 },
   },
 ] as const;
 
@@ -156,6 +156,8 @@ export function HeroSection() {
                 alt={activeChapter.alt}
                 fill
                 priority
+                quality={100}
+                unoptimized
                 sizes="100vw"
                 className="object-cover object-center"
               />

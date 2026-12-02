@@ -91,7 +91,7 @@ export function IntroSplash() {
 
     const syncCanvasSize = () => {
       const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
       const targetW = Math.max(1, Math.round(rect.width * dpr));
       const targetH = Math.max(1, Math.round(rect.height * dpr));
 
@@ -340,8 +340,8 @@ export function IntroSplash() {
           aria-modal="true"
           aria-label="Innovate X Digital 3D Portal Intro"
           initial={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 2.3, filter: "blur(12px)" }}
-          transition={{ duration: 0.85, ease: [0.76, 0, 0.24, 1] }}
+          exit={{ opacity: 0, scale: 1.6 }}
+          transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
           className="fixed inset-0 z-[120] flex items-center justify-center overflow-hidden bg-[#FCFBF8]"
         >
           {/* Full-Viewport 3D Architectural Corridor Canvas */}
@@ -501,10 +501,10 @@ export function IntroSplash() {
                   {stage === 0 && (
                     <motion.div
                       key="stage-0"
-                      initial={{ opacity: 0, scale: 0.72, filter: "blur(6px)" }}
-                      animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-                      exit={{ opacity: 0, scale: 1.25, filter: "blur(6px)" }}
-                      transition={{ duration: 0.5, ease: EASE_WARP }}
+                      initial={{ opacity: 0, scale: 0.85 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 1.12 }}
+                      transition={{ duration: 0.45, ease: EASE_WARP }}
                       className="relative z-10 flex flex-col items-center px-8"
                     >
                       <span className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#146C3A]">
@@ -540,10 +540,10 @@ export function IntroSplash() {
                   {stage === 1 && (
                     <motion.div
                       key="stage-1"
-                      initial={{ opacity: 0, scale: 0.65, rotateY: -80 }}
+                      initial={{ opacity: 0, scale: 0.8, rotateY: -65 }}
                       animate={{ opacity: 1, scale: 1, rotateY: 0 }}
-                      exit={{ opacity: 0, scale: 1.25, filter: "blur(6px)" }}
-                      transition={{ duration: 0.55, ease: EASE_WARP }}
+                      exit={{ opacity: 0, scale: 1.12 }}
+                      transition={{ duration: 0.5, ease: EASE_WARP }}
                       style={{ transformPerspective: 800 }}
                       className="relative z-10 flex flex-col items-center px-8"
                     >
@@ -570,10 +570,10 @@ export function IntroSplash() {
                   {stage === 2 && (
                     <motion.div
                       key="stage-2"
-                      initial={{ opacity: 0, scale: 0.72, filter: "blur(6px)" }}
-                      animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-                      exit={{ opacity: 0, scale: 1.25, filter: "blur(6px)" }}
-                      transition={{ duration: 0.5, ease: EASE_WARP }}
+                      initial={{ opacity: 0, scale: 0.85 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 1.12 }}
+                      transition={{ duration: 0.45, ease: EASE_WARP }}
                       className="relative z-10 flex flex-col items-center px-8"
                     >
                       <span className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#146C3A]">
