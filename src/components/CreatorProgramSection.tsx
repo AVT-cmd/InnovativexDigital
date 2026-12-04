@@ -102,22 +102,22 @@ export function CreatorProgramSection() {
   return (
     <section
       id="creator-program"
-      className="relative border-t border-[#111315]/[0.07] bg-[#F7F9F8] py-24 sm:py-32 lg:py-36"
+      className="relative border-t border-[#111315]/[0.06] bg-white py-20 sm:py-24"
     >
-      <div className="mx-auto max-w-[1380px] px-6 md:px-10">
+      <div className="mx-auto max-w-[1320px] px-6 md:px-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start lg:gap-14">
           <div className="lg:col-span-6">
             <Reveal>
-              <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-[#2DB563]/30 bg-white px-4 py-1.5 shadow-sm">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#2DB563]" />
-                <span className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[#1E8A49]">
+              <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-[#EAF7EF] px-4 py-1.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#D97706]" />
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1D6F42]">
                   Creator Program · Free to Apply
                 </span>
               </div>
 
-              <h2 className="font-[family-name:var(--font-serif)] text-4xl font-normal leading-[1.04] tracking-[-0.02em] text-[#111315] sm:text-6xl">
+              <h2 className="font-[family-name:var(--font-serif)] text-4xl font-bold leading-[1.08] tracking-[-0.02em] text-[#111315] sm:text-5xl">
                 Turn your audience into a{" "}
-                <em className="italic text-[#1E8A49]">real business</em>
+                <span className="text-[#1D6F42]">real business</span>
                 <span className="text-[#2DB563]">.</span>
               </h2>
 
@@ -340,7 +340,7 @@ export function CreatorProgramSection() {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#2DB563] px-7 py-4 text-sm font-semibold text-white shadow-[0_10px_26px_rgba(45,181,99,0.24)] transition-all duration-300 hover:bg-[#1E8A49] disabled:opacity-60"
+                      className="group inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-[#1D6F42] px-7 py-4 text-sm font-semibold text-white shadow-[0_10px_24px_rgba(29,111,66,0.24)] transition-all duration-300 hover:bg-[#155733] disabled:opacity-60"
                     >
                       {submitting ? (
                         <>

@@ -1,99 +1,110 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import {
+  ArrowRight,
+  Globe,
+  Magnet,
+  Palette,
+  Search,
+  Share2,
+  TrendingUp,
+} from "lucide-react";
 import { SERVICES } from "@/lib/site-data";
 import { Reveal } from "@/components/Reveal";
+import { Tilt3DCard } from "@/components/Tilt3DCard";
+
+const SERVICE_STYLES = [
+  { icon: Search, bg: "bg-[#EAF7EF]", color: "text-[#1D6F42]" },
+  { icon: TrendingUp, bg: "bg-[#E0EDFF]", color: "text-[#2563EB]" },
+  { icon: Share2, bg: "bg-[#FCE7F3]", color: "text-[#DB2777]" },
+  { icon: Globe, bg: "bg-[#FEF3C7]", color: "text-[#D97706]" },
+  { icon: Palette, bg: "bg-[#EDE9FE]", color: "text-[#7C3AED]" },
+  { icon: Magnet, bg: "bg-[#E0F2FE]", color: "text-[#0284C7]" },
+] as const;
 
 export function ServicesSection() {
   return (
     <section
       id="services"
-      className="relative border-b border-[#14171A]/[0.08] bg-[#FCFBF8] py-14 sm:py-16 lg:py-20"
+      className="relative border-t border-[#111315]/[0.06] bg-[#F4FAF6]/75 py-20 sm:py-24"
     >
-      <div className="mx-auto max-w-[1360px] px-6 md:px-10">
-        {/* Editorial Header */}
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-8">
-            <Reveal>
-              <div className="mb-5 inline-flex items-center gap-2.5">
-                <span className="h-[1.5px] w-7 bg-[#2DB563]" />
-                <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#146C3A]">
-                  Services
-                </span>
-              </div>
-              <h2 className="font-[family-name:var(--font-serif)] text-4xl font-bold leading-[1.06] tracking-[-0.02em] text-[#14171A] sm:text-5xl lg:text-[3.75rem]">
-                Integrated capabilities built for{" "}
-                <span className="italic text-[#146C3A]">lasting momentum</span>
-                <span className="text-[#2DB563]">.</span>
-              </h2>
-            </Reveal>
+      <div className="mx-auto max-w-[1320px] px-6 md:px-10">
+        <Reveal>
+          <div className="mx-auto max-w-[740px] text-center">
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-[#EAF7EF] px-4 py-1.5">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#D97706]" />
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1D6F42]">
+                Our Services
+              </span>
+            </div>
+
+            <h2 className="font-[family-name:var(--font-serif)] text-4xl font-bold leading-[1.1] tracking-[-0.02em] text-[#111315] sm:text-5xl">
+              Everything Your Brand Needs To{" "}
+              <span className="text-[#1D6F42]">Grow</span>
+            </h2>
+
+            <p className="mt-4 text-base leading-relaxed text-[#64748B] sm:text-lg">
+              Connected content, search, paid media, and web engineering —
+              delivered as one disciplined growth engine.
+            </p>
           </div>
-          <div className="lg:col-span-4 lg:text-right">
-            <Reveal delay={0.08}>
-              <p className="text-sm leading-relaxed text-[#52575C] sm:text-base lg:ml-auto lg:max-w-[340px]">
-                Every service is delivered as part of a unified growth system—not
-                disconnected deliverables.
-              </p>
-            </Reveal>
-          </div>
+        </Reveal>
+
+        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {SERVICES.map((service, idx) => {
+            const style = SERVICE_STYLES[idx % SERVICE_STYLES.length];
+            const Icon = style.icon;
+            return (
+              <Reveal key={service.id} delay={0.05 * idx}>
+                <Tilt3DCard maxTilt={6} className="h-full rounded-2xl">
+                  <div className="group flex h-full flex-col justify-between rounded-2xl border border-[#E5EAE7] bg-white p-7 shadow-sm transition-all duration-300 hover:border-[#1D6F42] hover:shadow-[0_18px_40px_rgba(29,111,66,0.1)]">
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <span
+                          className={`inline-flex h-12 w-12 items-center justify-center rounded-xl ${style.bg} ${style.color}`}
+                        >
+                          <Icon className="h-5 w-5" />
+                        </span>
+                        <span className="font-mono text-xs font-semibold text-[#94A3B8]">
+                          {service.number}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-5 font-[family-name:var(--font-display)] text-xl font-bold text-[#111315]">
+                        {service.title}
+                      </h3>
+
+                      <p className="mt-2.5 text-sm leading-relaxed text-[#64748B]">
+                        {service.description}
+                      </p>
+                    </div>
+
+                    <div className="mt-6 border-t border-[#111315]/[0.06] pt-4">
+                      <div className="flex flex-wrap gap-1.5">
+                        {service.deliverables.map((item) => (
+                          <span
+                            key={item}
+                            className="rounded-md bg-[#F4FAF6] px-2.5 py-1 text-[11px] font-medium text-[#1D6F42]"
+                          >
+                            {item}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </Tilt3DCard>
+              </Reveal>
+            );
+          })}
         </div>
 
-        {/* Premium Editorial List Layout (Avoids Repetitive Cards) */}
-        <div className="mt-10 border-t border-[#14171A]/[0.12]">
-          {SERVICES.map((service, idx) => (
-            <Reveal key={service.id} delay={0.04 * idx}>
-              <div className="group relative grid grid-cols-1 gap-5 border-b border-[#14171A]/[0.1] px-2 py-6 transition-colors duration-300 hover:bg-white sm:px-6 sm:py-7 lg:grid-cols-12 lg:items-center lg:gap-8">
-                {/* Animated Emerald Hairline Reveal */}
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-[#2DB563] transition-transform duration-500 ease-out group-hover:scale-x-100"
-                />
-
-                {/* Index & Category */}
-                <div className="flex items-center gap-4 lg:col-span-2">
-                  <span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#676767] transition-colors group-hover:text-[#146C3A]">
-                    {service.number}
-                  </span>
-                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#676767] lg:hidden">
-                    {service.category}
-                  </span>
-                </div>
-
-                {/* Service Title */}
-                <div className="lg:col-span-4">
-                  <h3 className="font-[family-name:var(--font-display)] text-2xl font-bold tracking-[-0.02em] text-[#14171A] transition-transform duration-300 group-hover:translate-x-1.5 sm:text-[1.7rem]">
-                    {service.title}
-                  </h3>
-                  <span className="mt-1 hidden font-mono text-[11px] uppercase tracking-[0.14em] text-[#676767] lg:block">
-                    {service.category}
-                  </span>
-                </div>
-
-                {/* Description + Business Benefit */}
-                <div className="lg:col-span-4">
-                  <p className="text-sm leading-relaxed text-[#52575C] sm:text-[15px]">
-                    {service.description}
-                  </p>
-                  <p className="mt-3 text-xs font-medium text-[#146C3A] sm:text-sm">
-                    <span className="font-mono uppercase tracking-[0.12em] text-[#2DB563]">
-                      Impact:{" "}
-                    </span>
-                    {service.benefit}
-                  </p>
-                </div>
-
-                {/* Learn More Link */}
-                <div className="flex lg:col-span-2 lg:justify-end">
-                  <Link
-                    href="/services"
-                    className="inline-flex items-center gap-2 rounded-full border border-[#14171A]/14 bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#14171A] transition-all duration-300 group-hover:border-[#146C3A] group-hover:bg-[#146C3A] group-hover:text-white"
-                  >
-                    <span>Learn More</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </Link>
-                </div>
-              </div>
-            </Reveal>
-          ))}
+        <div className="mt-11 text-center">
+          <Link
+            href="/services"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#1D6F42] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_22px_rgba(29,111,66,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#155733]"
+          >
+            <span>Explore All Services</span>
+            <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
       </div>
     </section>

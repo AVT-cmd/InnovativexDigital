@@ -79,29 +79,29 @@ export function FinalCtaSection() {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden border-t border-[#111315]/[0.07] bg-[#F7F9F8] py-14 sm:py-16 lg:py-20"
+      className="relative overflow-hidden border-t border-[#111315]/[0.06] bg-[#F4FAF6] py-20 sm:py-24"
     >
-      <div className="relative z-10 mx-auto max-w-[1380px] px-6 md:px-10">
+      <div className="relative z-10 mx-auto max-w-[1320px] px-6 md:px-10">
         <Reveal>
-          <div className="relative overflow-hidden rounded-[32px] border border-[#111315]/[0.09] bg-white p-7 shadow-[0_24px_70px_rgba(17,19,21,0.06)] sm:p-12 lg:p-16">
+          <div className="relative overflow-hidden rounded-[28px] border border-[#E5EAE7] bg-white p-7 shadow-[0_24px_70px_rgba(17,19,21,0.06)] sm:p-12 lg:p-14">
             <div
               aria-hidden="true"
-              className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-transparent via-[#2DB563] to-transparent"
+              className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-transparent via-[#1D6F42] to-transparent"
             />
 
             <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
               <div className="flex flex-col justify-between lg:col-span-5">
                 <div>
-                  <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-[#2DB563]/30 bg-[#ECF9F1] px-4 py-1.5">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#2DB563]" />
-                    <span className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-[#1E8A49]">
+                  <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-[#EAF7EF] px-4 py-1.5">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#D97706]" />
+                    <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1D6F42]">
                       Start a Conversation
                     </span>
                   </div>
 
-                  <h2 className="font-[family-name:var(--font-serif)] text-4xl font-bold leading-[1.05] tracking-[-0.02em] text-[#14171A] sm:text-5xl lg:text-[3.75rem]">
+                  <h2 className="font-[family-name:var(--font-serif)] text-4xl font-bold leading-[1.08] tracking-[-0.02em] text-[#111315] sm:text-5xl">
                     Let&apos;s create something{" "}
-                    <em className="italic text-[#146C3A]">worth growing</em>
+                    <span className="text-[#1D6F42]">worth growing</span>
                     <span className="text-[#2DB563]">.</span>
                   </h2>
 
@@ -315,7 +315,7 @@ export function FinalCtaSection() {
                       <button
                         type="submit"
                         disabled={submitting}
-                        className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#2DB563] px-8 py-4 text-base font-semibold tracking-[-0.01em] text-white shadow-[0_12px_30px_rgba(45,181,99,0.26)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1E8A49] disabled:opacity-60"
+                        className="group inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-[#1D6F42] px-8 py-4 text-base font-semibold tracking-[-0.01em] text-white shadow-[0_12px_28px_rgba(29,111,66,0.24)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#155733] disabled:opacity-60"
                       >
                         {submitting ? (
                           <>

@@ -80,11 +80,10 @@ export const SITE_CONFIG = {
 } as const;
 
 export const NAV_LINKS = [
-  { label: "About", href: "/#about" },
-  { label: "Services", href: "/#services" },
-  { label: "Industries", href: "/#industries" },
-  { label: "Work", href: "/#work" },
-  { label: "Insights", href: "/#process" },
+  { label: "About", href: "/about" },
+  { label: "Our Services", href: "/services" },
+  { label: "Creator Program", href: "/creator-program" },
+  { label: "Careers", href: "/careers" },
   { label: "Contact", href: "/contact" },
 ] as const;
 

@@ -120,13 +120,13 @@ export function HeroSection() {
   };
 
   return (
-    <section id="top" className="relative overflow-hidden bg-[#FCFBF8]">
+    <section id="top" className="relative overflow-hidden bg-white">
       {/* Full-Bleed 1080p HD Video Hero Stage — Exact 100% Viewport Fit */}
       <div className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden pt-24 pb-10 sm:pt-28 lg:h-[100svh] lg:pb-12">
-        {/* BACKGROUND LAYER: Only the 3 New Verified 1080p Full HD Digital Marketing Videos */}
+        {/* BACKGROUND LAYER: 3 Verified 1080p Full HD Digital Marketing Videos */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#FCFBF8]"
+          className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-white"
         >
           <video
             ref={videoRef}
@@ -142,19 +142,19 @@ export function HeroSection() {
             <source src={activeChapter.video720} type="video/mp4" />
           </video>
 
-          {/* Clean Directional Bottom-Left Alabaster Gradient — Keeps 1080p HD Video Crystal Clear */}
+          {/* Clean Directional Bottom-Left White Gradient — Keeps 1080p HD Video Crystal Clear */}
           <div
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(180deg, rgba(252,251,248,0.45) 0%, rgba(252,251,248,0.02) 22%, rgba(252,251,248,0.16) 56%, rgba(252,251,248,0.92) 92%, rgba(252,251,248,0.98) 100%)",
+                "linear-gradient(180deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.04) 24%, rgba(255,255,255,0.22) 56%, rgba(255,255,255,0.93) 92%, rgba(255,255,255,0.99) 100%)",
             }}
           />
           <div
             className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(ellipse 68% 58% at 18% 85%, rgba(252,251,248,0.86) 0%, rgba(252,251,248,0) 75%)",
+                "radial-gradient(ellipse 68% 58% at 18% 85%, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0) 75%)",
             }}
           />
         </div>
@@ -162,7 +162,7 @@ export function HeroSection() {
         {/* Floating Brand HD Showreel Stamp (Upper Right) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute right-6 top-24 z-10 hidden items-center gap-2 rounded-full border border-white/60 bg-white/85 px-3.5 py-1.5 shadow-sm backdrop-blur-md md:inline-flex lg:right-10"
+          className="pointer-events-none absolute right-6 top-24 z-10 hidden items-center gap-2 rounded-full border border-[#1D6F42]/15 bg-white/90 px-3.5 py-1.5 shadow-sm backdrop-blur-md md:inline-flex lg:right-10"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -172,13 +172,13 @@ export function HeroSection() {
             height={18}
             className="h-4 w-4 object-contain"
           />
-          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#14171A]">
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#111315]">
             Innovate X Digital · Full HD 1080p
           </span>
         </div>
 
         {/* FOREGROUND CONTENT: Lower-Left Editorial Typography Synced to Active 1080p Scene */}
-        <div className="relative z-10 mx-auto w-full max-w-[1360px] px-6 md:px-10">
+        <div className="relative z-10 mx-auto w-full max-w-[1320px] px-6 md:px-10">
           <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
             {/* Left 8 Columns */}
             <div className="lg:col-span-8">
@@ -190,22 +190,22 @@ export function HeroSection() {
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.45, ease: EASE }}
                 >
-                  <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#2DB563]/35 bg-white/90 px-3.5 py-1 shadow-sm backdrop-blur-sm">
-                    <span className="h-2 w-2 rounded-full bg-[#2DB563]" />
-                    <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#146C3A] sm:text-[11px]">
+                  <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#EAF7EF] px-4 py-1.5 shadow-sm">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#D97706]" />
+                    <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#1D6F42] sm:text-[11px]">
                       {activeChapter.eyebrow}
                     </span>
                   </div>
 
-                  <h1 className="max-w-[780px] font-[family-name:var(--font-serif)] text-4xl font-bold leading-[1.04] tracking-[-0.02em] text-[#14171A] sm:text-5xl lg:text-[4rem]">
+                  <h1 className="max-w-[780px] font-[family-name:var(--font-serif)] text-4xl font-bold leading-[1.06] tracking-[-0.02em] text-[#111315] sm:text-5xl lg:text-[4rem]">
                     {activeChapter.headlineStart}{" "}
-                    <span className="italic text-[#146C3A]">
+                    <span className="text-[#1D6F42]">
                       {activeChapter.headlineAccent}
                     </span>
                     <span className="text-[#2DB563]">.</span>
                   </h1>
 
-                  <p className="mt-4 max-w-[580px] text-sm font-medium leading-relaxed text-[#2C3136] sm:text-base md:text-lg">
+                  <p className="mt-4 max-w-[580px] text-sm font-medium leading-relaxed text-[#4B5563] sm:text-base md:text-lg">
                     {activeChapter.description}
                   </p>
                 </motion.div>
@@ -214,21 +214,21 @@ export function HeroSection() {
               <div className="mt-7 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-3.5">
                 <MagneticButton className="w-full sm:w-auto">
                   <Link
-                    href="/#contact"
-                    className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#146C3A] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_12px_28px_rgba(20,108,58,0.28)] transition-all duration-300 hover:bg-[#2DB563] sm:w-auto sm:text-base"
+                    href="/contact"
+                    className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#1D6F42] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_10px_26px_rgba(29,111,66,0.26)] transition-all duration-300 hover:bg-[#155733] sm:w-auto sm:text-base"
                   >
-                    <span>Let&apos;s Talk</span>
-                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <span>Get Started</span>
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </Link>
                 </MagneticButton>
 
                 <MagneticButton strength={0.14} className="w-full sm:w-auto">
                   <Link
-                    href="/#services"
-                    className="group inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#14171A]/18 bg-white/92 px-7 py-3.5 text-sm font-semibold text-[#14171A] shadow-sm backdrop-blur-md transition-all duration-300 hover:border-[#146C3A] hover:bg-white sm:w-auto sm:text-base"
+                    href="/services"
+                    className="group inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#111315]/15 bg-white/95 px-7 py-3.5 text-sm font-semibold text-[#111315] shadow-sm backdrop-blur-md transition-all duration-300 hover:border-[#1D6F42] hover:text-[#1D6F42] sm:w-auto sm:text-base"
                   >
                     <span>Explore Services</span>
-                    <ArrowRight className="h-4 w-4 text-[#146C3A] transition-transform group-hover:translate-x-1" />
+                    <ArrowUpRight className="h-4 w-4 text-[#1D6F42] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </Link>
                 </MagneticButton>
               </div>
@@ -243,10 +243,11 @@ export function HeroSection() {
                     key={chapter.id}
                     type="button"
                     onClick={() => setChapterIndex(idx)}
-                    className={`rounded-full px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider shadow-sm backdrop-blur-md transition-all ${isActive
-                      ? "bg-[#146C3A] text-white"
-                      : "border border-[#14171A]/14 bg-white/90 text-[#14171A] hover:border-[#146C3A] hover:bg-white"
-                      }`}
+                    className={`rounded-xl px-3.5 py-2 font-mono text-[11px] font-semibold uppercase tracking-wider shadow-sm backdrop-blur-md transition-all ${
+                      isActive
+                        ? "bg-[#1D6F42] text-white"
+                        : "border border-[#111315]/14 bg-white/92 text-[#111315] hover:border-[#1D6F42] hover:bg-white"
+                    }`}
                   >
                     {chapter.id} · {chapter.tab}
                   </button>
@@ -259,7 +260,7 @@ export function HeroSection() {
                 aria-label={
                   isPlaying ? "Pause background video" : "Play background video"
                 }
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#14171A]/14 bg-white/92 text-[#14171A] shadow-sm backdrop-blur-md transition-all hover:bg-[#146C3A] hover:text-white"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#111315]/14 bg-white/92 text-[#111315] shadow-sm backdrop-blur-md transition-all hover:bg-[#1D6F42] hover:text-white"
               >
                 {isPlaying ? (
                   <Pause className="h-4 w-4" />
@@ -274,7 +275,7 @@ export function HeroSection() {
                 aria-label={
                   isMuted ? "Unmute background video" : "Mute background video"
                 }
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#14171A]/14 bg-white/92 text-[#14171A] shadow-sm backdrop-blur-md transition-all hover:bg-[#146C3A] hover:text-white"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#111315]/14 bg-white/92 text-[#111315] shadow-sm backdrop-blur-md transition-all hover:bg-[#1D6F42] hover:text-white"
               >
                 {isMuted ? (
                   <VolumeX className="h-4 w-4" />
@@ -287,7 +288,7 @@ export function HeroSection() {
         </div>
 
         {/* Live Emerald Chapter Progress Rail */}
-        <div className="absolute inset-x-0 bottom-0 z-20 h-1 bg-[#14171A]/12">
+        <div className="absolute inset-x-0 bottom-0 z-20 h-1 bg-[#111315]/10">
           <motion.div
             key={`${activeChapter.id}-${isPlaying}`}
             initial={{ scaleX: 0 }}
@@ -296,13 +297,13 @@ export function HeroSection() {
               duration: CHAPTER_DURATION_MS / 1000,
               ease: "linear",
             }}
-            className="h-full origin-left bg-[#2DB563]"
+            className="h-full origin-left bg-[#1D6F42]"
           />
         </div>
       </div>
 
-      {/* Attractive Interactive Kinetic Service Ribbon (Pauses on Hover) */}
-      <div className="group relative overflow-hidden border-y border-[#2DB563]/20 bg-gradient-to-r from-[#F4FAF6] via-white to-[#F4FAF6] py-5">
+      {/* Kinetic Service Ribbon (Pauses on Hover) */}
+      <div className="group relative overflow-hidden border-y border-[#111315]/[0.07] bg-[#F4FAF6] py-5">
         <div className="[mask-image:linear-gradient(to_right,transparent,black_7%,black_93%,transparent)]">
           <div className="animate-marquee flex w-max items-center gap-4 whitespace-nowrap group-hover:[animation-play-state:paused]">
             {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => {
@@ -310,16 +311,16 @@ export function HeroSection() {
               return (
                 <Link
                   key={`${item.label}-${idx}`}
-                  href="/#services"
-                  className="group/pill inline-flex items-center gap-3 rounded-full border border-[#14171A]/[0.09] bg-white py-2 pl-2.5 pr-4 shadow-[0_4px_16px_rgba(20,23,26,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#2DB563] hover:bg-[#146C3A] hover:shadow-[0_10px_24px_rgba(20,108,58,0.22)]"
+                  href="/services"
+                  className="group/pill inline-flex items-center gap-3 rounded-xl border border-[#111315]/[0.08] bg-white py-2.5 pl-3 pr-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#1D6F42] hover:bg-[#1D6F42]"
                 >
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#EAF7EF] text-[#146C3A] transition-colors duration-300 group-hover/pill:bg-white/20 group-hover/pill:text-white">
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF7EF] text-[#1D6F42] transition-colors duration-300 group-hover/pill:bg-white/20 group-hover/pill:text-white">
                     <Icon className="h-4 w-4" />
                   </span>
-                  <span className="font-[family-name:var(--font-display)] text-sm font-semibold tracking-[-0.01em] text-[#14171A] transition-colors duration-300 group-hover/pill:text-white">
+                  <span className="font-[family-name:var(--font-display)] text-sm font-semibold tracking-[-0.01em] text-[#111315] transition-colors duration-300 group-hover/pill:text-white">
                     {item.label}
                   </span>
-                  <span className="rounded-full bg-[#F4F3EE] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#146C3A] transition-colors duration-300 group-hover/pill:bg-[#2DB563] group-hover/pill:text-white">
+                  <span className="rounded-md bg-[#F4FAF6] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#1D6F42] transition-colors duration-300 group-hover/pill:bg-white/20 group-hover/pill:text-white">
                     {item.tag}
                   </span>
                 </Link>

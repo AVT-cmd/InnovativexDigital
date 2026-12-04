@@ -1,85 +1,102 @@
+import Link from "next/link";
+import { ArrowRight, Building2, Sparkles, Users } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
+import { Tilt3DCard } from "@/components/Tilt3DCard";
 
-const STORY_CHAPTERS = [
+const AUDIENCE_PILLARS = [
   {
-    number: "01",
-    label: "Who We Are",
-    title: "A focused digital agency built for clarity and craft",
-    copy: "Innovate X Digital is a Hyderabad-based digital marketing and web design agency uniting strategic thinkers, designers, and performance marketers under one roof.",
+    icon: Building2,
+    iconBg: "bg-[#E0EDFF]",
+    iconColor: "text-[#2563EB]",
+    title: "For Brands & Businesses",
+    description:
+      "End-to-end SEO, performance marketing, short-form reels, and flagship websites designed to drive real commercial pipeline.",
+    href: "/services",
+    cta: "Explore Brand Services",
   },
   {
-    number: "02",
-    label: "What We Do",
-    title: "Connected search, creative, and web execution",
-    copy: "We align SEO, Google and YouTube Ads, social media marketing, brand identity, and modern websites so every channel reinforces the next instead of working in silos.",
+    icon: Sparkles,
+    iconBg: "bg-[#EAF7EF]",
+    iconColor: "text-[#1D6F42]",
+    title: "For Creators & Influencers",
+    description:
+      "Positioning, content systems, and structured brand-deal monetization through our free-to-apply Creator Program.",
+    href: "/creator-program",
+    cta: "Join Creator Program",
   },
   {
-    number: "03",
-    label: "Who We Help",
-    title: "Startups, growing businesses, and established enterprises",
-    copy: "Whether launching a new category flagship or scaling an established lead pipeline, we partner with teams that treat digital presence as a core growth driver.",
-  },
-  {
-    number: "04",
-    label: "Why Our Approach Differs",
-    title: "Research before creative, outcomes over vanity metrics",
-    copy: "We avoid cookie-cutter packages. Every engagement starts with market intent and conversion reality—ensuring design quality translates directly into commercial momentum.",
+    icon: Users,
+    iconBg: "bg-[#FEF3C7]",
+    iconColor: "text-[#D97706]",
+    title: "For Creative Talent",
+    description:
+      "Mentorship and real studio careers for video editors, writers, designers, strategists, and camera professionals.",
+    href: "/careers",
+    cta: "View Open Roles",
   },
 ] as const;
 
 export function BrandIntroSection() {
   return (
-    <section
-      id="about"
-      className="relative border-b border-[#14171A]/[0.08] bg-[#F4F3EE] py-14 sm:py-16 lg:py-20"
-    >
-      <div className="mx-auto max-w-[1360px] px-6 md:px-10">
-        {/* Asymmetric Editorial Top Block */}
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-4">
-            <Reveal>
-              <div className="inline-flex items-center gap-2.5">
-                <span className="h-[1.5px] w-7 bg-[#2DB563]" />
-                <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#146C3A]">
-                  Brand Story
-                </span>
-              </div>
-              <h2 className="mt-5 font-[family-name:var(--font-serif)] text-4xl font-bold leading-[1.08] tracking-[-0.02em] text-[#14171A] sm:text-5xl">
-                Strategy with taste.{" "}
-                <span className="italic text-[#146C3A]">
-                  Execution with discipline
-                </span>
-                <span className="text-[#2DB563]">.</span>
-              </h2>
-            </Reveal>
-          </div>
+    <section id="about" className="relative bg-white py-20 sm:py-24">
+      <div className="mx-auto max-w-[1320px] px-6 md:px-10">
+        <Reveal>
+          <div className="mx-auto max-w-[760px] text-center">
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-[#EAF7EF] px-4 py-1.5">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#D97706]" />
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1D6F42]">
+                Who We Build For
+              </span>
+            </div>
 
-          <div className="lg:col-span-8">
-            <div className="divide-y divide-[#14171A]/[0.1] border-t border-[#14171A]/[0.1]">
-              {STORY_CHAPTERS.map((chapter, idx) => (
-                <Reveal key={chapter.number} delay={0.05 * idx}>
-                  <div className="grid grid-cols-1 gap-4 py-8 sm:grid-cols-12 sm:gap-6">
-                    <div className="sm:col-span-3">
-                      <span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#2DB563]">
-                        {chapter.number}
+            <h2 className="font-[family-name:var(--font-serif)] text-4xl font-bold leading-[1.1] tracking-[-0.02em] text-[#111315] sm:text-5xl">
+              Closing The Gap Between{" "}
+              <span className="text-[#1D6F42]">Creativity &amp; Growth</span>
+            </h2>
+
+            <p className="mt-4 text-base leading-relaxed text-[#64748B] sm:text-lg">
+              Innovate X Digital unites creative storytelling, search authority,
+              and modern web engineering under one roof — built for brands,
+              creators, and emerging talent.
+            </p>
+          </div>
+        </Reveal>
+
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+          {AUDIENCE_PILLARS.map((pillar, idx) => {
+            const Icon = pillar.icon;
+            return (
+              <Reveal key={pillar.title} delay={0.06 * idx}>
+                <Tilt3DCard maxTilt={6} className="h-full rounded-2xl">
+                  <div className="group flex h-full flex-col justify-between rounded-2xl border border-[#E5EAE7] bg-white p-8 shadow-sm transition-all duration-300 hover:border-[#1D6F42] hover:shadow-[0_18px_40px_rgba(29,111,66,0.1)]">
+                    <div>
+                      <span
+                        className={`inline-flex h-12 w-12 items-center justify-center rounded-xl ${pillar.iconBg} ${pillar.iconColor}`}
+                      >
+                        <Icon className="h-6 w-6" />
                       </span>
-                      <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-[#676767]">
-                        {chapter.label}
+                      <h3 className="mt-6 font-[family-name:var(--font-display)] text-xl font-bold text-[#111315]">
+                        {pillar.title}
+                      </h3>
+                      <p className="mt-3 text-sm leading-relaxed text-[#64748B] sm:text-[15px]">
+                        {pillar.description}
                       </p>
                     </div>
-                    <div className="sm:col-span-9">
-                      <h3 className="font-[family-name:var(--font-display)] text-xl font-semibold tracking-[-0.015em] text-[#14171A] sm:text-2xl">
-                        {chapter.title}
-                      </h3>
-                      <p className="mt-2.5 text-sm leading-relaxed text-[#52575C] sm:text-base">
-                        {chapter.copy}
-                      </p>
+
+                    <div className="mt-6 pt-4">
+                      <Link
+                        href={pillar.href}
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1D6F42] transition-colors hover:text-[#155733]"
+                      >
+                        <span>{pillar.cta}</span>
+                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      </Link>
                     </div>
                   </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
+                </Tilt3DCard>
+              </Reveal>
+            );
+          })}
         </div>
       </div>
     </section>

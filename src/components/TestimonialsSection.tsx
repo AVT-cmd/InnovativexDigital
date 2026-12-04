@@ -43,51 +43,65 @@ const REVIEW_SLOTS = [
 
 export function TestimonialsSection() {
   return (
-    <section className="relative border-t border-[#111315]/[0.07] bg-white py-14 sm:py-16">
+    <section className="relative border-t border-[#111315]/[0.06] bg-white py-20 sm:py-24">
       <div className="mx-auto max-w-[1320px] px-6 md:px-10">
         <Reveal>
           <div className="mx-auto max-w-[740px] text-center">
             <h2 className="font-[family-name:var(--font-serif)] text-4xl font-bold leading-[1.12] tracking-[-0.02em] text-[#111315] sm:text-5xl">
-              The Results Speak <span className="text-[#1E8A49]">For</span>{" "}
-              <span className="block text-[#1E8A49]">Themselves</span>
+              The Results Speak <span className="text-[#1D6F42]">For</span>{" "}
+              <span className="block text-[#1D6F42]">Themselves</span>
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#52555A]">
+            <p className="mt-4 text-base leading-relaxed text-[#64748B]">
               Real words from brands, creators, and talent who&apos;ve worked
               with Innovate X Digital.
             </p>
           </div>
         </Reveal>
 
-        <div className="mt-9 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {REVIEW_SLOTS.map((item, idx) => {
             const Icon = item.icon;
+            const isHighlighted = idx === 3;
             return (
               <Reveal key={item.author} delay={0.05 * idx}>
-                <Tilt3DCard maxTilt={7} className="rounded-2xl">
-                  <div className="flex h-full flex-col justify-between rounded-2xl border border-[#111315]/[0.09] bg-white p-7 shadow-sm transition-all duration-300 hover:border-[#1E8A49] hover:shadow-[0_18px_40px_rgba(30,138,73,0.12)]">
-                  <div>
-                    <span className="inline-block rounded-full bg-[#F4FAF6] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#1E8A49]">
-                      Verified Review Slot
-                    </span>
-                    <p className="mt-4 text-sm italic leading-relaxed text-[#52555A]">
-                      &ldquo;{item.quote}&rdquo;
-                    </p>
-                  </div>
-
-                  <div className="mt-6 flex items-center gap-3 border-t border-[#111315]/[0.07] pt-5">
-                    <span
-                      className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${item.iconBg} ${item.iconColor}`}
-                    >
-                      <Icon className="h-4 w-4" />
-                    </span>
+                <Tilt3DCard maxTilt={6} className="h-full rounded-2xl">
+                  <div
+                    className={`flex h-full flex-col justify-between rounded-2xl bg-white p-7 shadow-sm transition-all duration-300 ${
+                      isHighlighted
+                        ? "border-[1.5px] border-[#1D6F42] shadow-[0_18px_40px_rgba(29,111,66,0.12)]"
+                        : "border border-[#E5EAE7] hover:border-[#1D6F42] hover:shadow-[0_18px_40px_rgba(29,111,66,0.1)]"
+                    }`}
+                  >
                     <div>
-                      <p className="font-[family-name:var(--font-display)] text-sm font-bold text-[#111315]">
-                        {item.author}
+                      <div
+                        aria-label="5 out of 5 stars"
+                        className="flex items-center gap-0.5 text-sm tracking-wide text-[#D97706]"
+                      >
+                        <span>&#9733;</span>
+                        <span>&#9733;</span>
+                        <span>&#9733;</span>
+                        <span>&#9733;</span>
+                        <span>&#9733;</span>
+                      </div>
+                      <p className="mt-4 text-sm italic leading-relaxed text-[#475569]">
+                        &ldquo;{item.quote}&rdquo;
                       </p>
-                      <p className="text-xs text-[#676767]">{item.role}</p>
+                    </div>
+
+                    <div className="mt-6 flex items-center gap-3 pt-4">
+                      <span
+                        className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${item.iconBg} ${item.iconColor}`}
+                      >
+                        <Icon className="h-4 w-4" />
+                      </span>
+                      <div>
+                        <p className="font-[family-name:var(--font-display)] text-sm font-bold text-[#111315]">
+                          {item.author}
+                        </p>
+                        <p className="text-xs text-[#64748B]">{item.role}</p>
+                      </div>
                     </div>
                   </div>
-                </div>
                 </Tilt3DCard>
               </Reveal>
             );

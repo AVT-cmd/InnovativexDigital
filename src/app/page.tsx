@@ -2,10 +2,11 @@ import { HeroSection } from "@/components/HeroSection";
 import { BrandIntroSection } from "@/components/BrandIntroSection";
 import { ServicesSection } from "@/components/ServicesSection";
 import { IndustriesSection } from "@/components/IndustriesSection";
-import { FeaturedWorkSection } from "@/components/FeaturedWorkSection";
+import { TeamTalentSection } from "@/components/TeamTalentSection";
 import { BrandLogosSection } from "@/components/BrandLogosSection";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
-import { ProcessSection } from "@/components/ProcessSection";
+import { InstagramStorySection } from "@/components/InstagramStorySection";
+import { CreatorProgramSection } from "@/components/CreatorProgramSection";
 import { FinalCtaSection } from "@/components/FinalCtaSection";
 import { Footer } from "@/components/Footer";
 
@@ -17,10 +18,11 @@ export default function HomePage() {
         <BrandIntroSection />
         <ServicesSection />
         <IndustriesSection />
-        <FeaturedWorkSection />
+        <TeamTalentSection />
         <BrandLogosSection />
         <TestimonialsSection />
-        <ProcessSection />
+        <InstagramStorySection />
+        <CreatorProgramSection />
         <FinalCtaSection />
       </main>
 

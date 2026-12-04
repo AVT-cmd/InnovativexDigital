@@ -1,20 +1,20 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Original Warm Editorial Alabaster & Linen Palette — Distinct from Reference */
-  --color-bg-primary: #FCFBF8;
-  --color-bg-secondary: #F4F3EE;
+  /* Narrativex-Style Pure White & Soft Mint Palette + Innovate X Emerald */
+  --color-bg-primary: #FFFFFF;
+  --color-bg-secondary: #F4FAF6;
   --color-bg-elevated: #FFFFFF;
 
-  /* Architectural Ink Typography — Derived from Logo Black & Slate */
-  --color-text-primary: #14171A;
-  --color-text-secondary: #52575C;
-  --color-text-muted: #676767;
+  /* Crisp Ink Typography */
+  --color-text-primary: #111315;
+  --color-text-secondary: #52555A;
+  --color-text-muted: #6B7280;
 
-  /* Brand Emerald Accent — Exact Logo X-Arrow Green (#2DB563) + Editorial Forest */
-  --color-accent: #2DB563;
-  --color-accent-bright: #3CD076;
-  --color-accent-deep: #146C3A;
+  /* Brand Forest & Emerald Green */
+  --color-accent: #1D6F42;
+  --color-accent-bright: #2DB563;
+  --color-accent-deep: #155733;
   --color-accent-ink: #FFFFFF;
 
   /* Fonts */
@@ -25,17 +25,17 @@
 
 :root {
   color-scheme: light;
-  --bg-primary: #FCFBF8;
-  --bg-secondary: #F4F3EE;
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F4FAF6;
   --bg-elevated: #FFFFFF;
-  --text-primary: #14171A;
-  --text-secondary: #52575C;
-  --text-muted: #676767;
-  --accent: #2DB563;
-  --accent-bright: #3CD076;
-  --accent-deep: #146C3A;
-  --border-subtle: rgba(20, 23, 26, 0.09);
-  --border-hover: rgba(45, 181, 99, 0.45);
+  --text-primary: #111315;
+  --text-secondary: #52555A;
+  --text-muted: #6B7280;
+  --accent: #1D6F42;
+  --accent-bright: #2DB563;
+  --accent-deep: #155733;
+  --border-subtle: rgba(17, 19, 21, 0.08);
+  --border-hover: rgba(29, 111, 66, 0.55);
 }
 
 html {
