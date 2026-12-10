@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 
-const INTRO_DURATION_MS = 4000;
+const INTRO_DURATION_MS = 7200;
 const EASE_DISTRICT = [0.16, 1, 0.3, 1] as const;
 
 const KINETIC_PILLARS = [
@@ -49,12 +49,12 @@ export function IntroSplash() {
       const pct = Math.min(100, (elapsed / INTRO_DURATION_MS) * 100);
       setProgress(pct);
 
-      if (elapsed < 950) {
+      if (elapsed < 1700) {
         setBeat(0);
-      } else if (elapsed < 2650) {
+      } else if (elapsed < 5100) {
         setBeat(1);
-        const rel = elapsed - 950;
-        const idx = Math.min(3, Math.floor(rel / 410));
+        const rel = elapsed - 1700;
+        const idx = Math.min(3, Math.floor(rel / 850));
         setActivePillar(idx);
       } else {
         setBeat(2);
@@ -94,7 +94,7 @@ export function IntroSplash() {
             scale: 1.06,
             clipPath: "circle(0% at 50% 50%)",
           }}
-          transition={{ duration: 0.72, ease: [0.76, 0, 0.24, 1] }}
+          transition={{ duration: 1.05, ease: [0.76, 0, 0.24, 1] }}
           className="fixed inset-0 z-[120] flex h-[100dvh] w-screen items-center justify-center overflow-hidden bg-[#060B08] text-white select-none"
         >
           {/* Optional Full-Bleed Custom MP4 Override (public/videos/intro.mp4) */}
@@ -118,7 +118,7 @@ export function IntroSplash() {
                 aria-hidden="true"
                 initial={{ opacity: 0, rotate: -18 }}
                 animate={{ opacity: 0.9, rotate: [-14, 10, -6] }}
-                transition={{ duration: 3.8, ease: "easeInOut" }}
+                transition={{ duration: 7.0, ease: "easeInOut" }}
                 className="pointer-events-none absolute -top-1/3 left-1/2 h-[140vh] w-[62vw] -translate-x-1/2 blur-3xl"
                 style={{
                   background:
@@ -147,7 +147,7 @@ export function IntroSplash() {
                 initial={{ scale: 0.4, opacity: 0 }}
                 animate={{ scale: [0.65, 1.35], opacity: [0.55, 0] }}
                 transition={{
-                  duration: 2.1,
+                  duration: 3.4,
                   repeat: Infinity,
                   ease: "easeOut",
                 }}
@@ -158,8 +158,8 @@ export function IntroSplash() {
                 initial={{ scale: 0.4, opacity: 0 }}
                 animate={{ scale: [0.5, 1.55], opacity: [0.35, 0] }}
                 transition={{
-                  duration: 2.1,
-                  delay: 0.65,
+                  duration: 3.4,
+                  delay: 1.1,
                   repeat: Infinity,
                   ease: "easeOut",
                 }}
@@ -192,7 +192,7 @@ export function IntroSplash() {
                     initial={{ scale: 0.55, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     exit={{ scale: 0.85, opacity: 0 }}
-                    transition={{ duration: 0.55, ease: EASE_DISTRICT }}
+                    transition={{ duration: 0.85, ease: EASE_DISTRICT }}
                     className="flex flex-col items-center"
                   >
                     <div className="relative flex h-28 w-28 items-center justify-center rounded-[28px] border border-white/15 bg-white/[0.06] shadow-[0_0_60px_rgba(27,94,56,0.55)] backdrop-blur-md sm:h-32 sm:w-32">
@@ -214,7 +214,7 @@ export function IntroSplash() {
                     <motion.p
                       initial={{ opacity: 0, y: 12 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.22, duration: 0.45 }}
+                      transition={{ delay: 0.42, duration: 0.7 }}
                       className="mt-6 font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.26em] text-[#4ade80]"
                     >
                       Every Brand Has A Story
@@ -229,7 +229,7 @@ export function IntroSplash() {
                     initial={{ opacity: 0, y: 24 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -24 }}
-                    transition={{ duration: 0.42, ease: EASE_DISTRICT }}
+                    transition={{ duration: 0.65, ease: EASE_DISTRICT }}
                     className="flex flex-col items-center"
                   >
                     <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 font-[family-name:var(--font-mono)] text-[10px] font-semibold uppercase tracking-[0.2em] text-white/75">
@@ -245,7 +245,7 @@ export function IntroSplash() {
                           animate={{ y: "0%", opacity: 1, scale: 1 }}
                           exit={{ y: "-85%", opacity: 0, scale: 1.06 }}
                           transition={{
-                            duration: 0.24,
+                            duration: 0.42,
                             ease: [0.22, 1, 0.36, 1],
                           }}
                           className="font-[family-name:var(--font-serif)] text-[clamp(2.8rem,8.5vw,5.4rem)] font-bold italic leading-none tracking-[-0.02em]"
@@ -286,7 +286,7 @@ export function IntroSplash() {
                     key="beat-2"
                     initial={{ scale: 0.88, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
-                    transition={{ duration: 0.5, ease: EASE_DISTRICT }}
+                    transition={{ duration: 0.8, ease: EASE_DISTRICT }}
                     className="flex flex-col items-center"
                   >
                     <div className="relative mb-6">
