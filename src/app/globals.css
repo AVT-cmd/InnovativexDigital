@@ -146,7 +146,7 @@ body {
 }
 
 .animate-clients {
-  animation: marquee 42s linear infinite;
+  animation: marquee 64s linear infinite;
 }
 
 .animate-testimonials {
@@ -154,11 +154,11 @@ body {
 }
 
 .animate-col-up {
-  animation: scrollUp 24s linear infinite;
+  animation: scrollUp 36s linear infinite;
 }
 
 .animate-col-down {
-  animation: scrollDown 24s linear infinite;
+  animation: scrollDown 36s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

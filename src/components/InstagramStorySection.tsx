@@ -3,41 +3,103 @@ import { Instagram, Layers, Play } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { SITE_CONFIG } from "@/lib/site-data";
 
-const COL_UP_CARDS = [
-  {
-    src: "/images/reel-content.jpg",
-    title: "Commercial Video & Reels Studio",
-    type: "reel" as const,
-  },
-  {
-    src: "/images/reel-strategy.jpg",
-    title: "Personal Branding & Authority",
-    type: "carousel" as const,
-  },
-  {
-    src: "/images/reel-performance.jpg",
-    title: "Web, E-Commerce & AI Systems",
-    type: "reel" as const,
-  },
-] as const;
+interface InstaWorkCard {
+  src: string;
+  title: string;
+  handle: string;
+  href: string;
+  type: "reel" | "carousel";
+}
 
-const COL_DOWN_CARDS = [
+const COL_UP_CARDS: InstaWorkCard[] = [
   {
-    src: "/images/reel-performance.jpg",
-    title: "Data-Driven Performance Ads",
-    type: "carousel" as const,
+    src: "/images/insta/work-vishalta.jpg",
+    title: "Vishalta Superfood",
+    handle: "@vishalta_superfood",
+    href: "https://www.instagram.com/vishalta_superfood/",
+    type: "reel",
   },
   {
-    src: "/images/reel-content.jpg",
-    title: "180+ Brand Stories Crafted",
-    type: "reel" as const,
+    src: "/images/insta/work-krisara.jpg",
+    title: "Krisara Skin Clinic",
+    handle: "@dr.rashmikareddy",
+    href: "https://www.instagram.com/dr.rashmikareddy/",
+    type: "carousel",
   },
   {
-    src: "/images/reel-strategy.jpg",
-    title: "SEO & Search Growth Roadmaps",
-    type: "carousel" as const,
+    src: "/images/insta/work-coffee-katha.jpg",
+    title: "Coffee.Katha",
+    handle: "@coffee.katha",
+    href: "https://www.instagram.com/coffee.katha/",
+    type: "reel",
   },
-] as const;
+  {
+    src: "/images/insta/work-dynamic.jpg",
+    title: "Dynamic Detailing Studioo",
+    handle: "@dynamicdetailingstudioo",
+    href: "https://www.instagram.com/dynamicdetailingstudioo/",
+    type: "reel",
+  },
+  {
+    src: "/images/insta/work-lush-castle.jpg",
+    title: "Lush Castle",
+    handle: "@lush.castle",
+    href: "https://www.instagram.com/lush.castle/",
+    type: "carousel",
+  },
+  {
+    src: "/images/insta/work-milletty.jpg",
+    title: "Milletty",
+    handle: "@milletty_official",
+    href: "https://www.instagram.com/milletty_official/",
+    type: "reel",
+  },
+];
+
+const COL_DOWN_CARDS: InstaWorkCard[] = [
+  {
+    src: "/images/insta/work-nawabs.jpg",
+    title: "Nawabs Rock Band",
+    handle: "@vrnawabs",
+    href: "https://www.instagram.com/vrnawabs/",
+    type: "reel",
+  },
+  {
+    src: "/images/insta/work-maahaamc.jpg",
+    title: "Maahaamc",
+    handle: "@maahaamc",
+    href: "https://www.instagram.com/maahaamc/",
+    type: "carousel",
+  },
+  {
+    src: "/images/insta/work-bhukkad.jpg",
+    title: "Bhukkad Dhaba",
+    handle: "@bhukkaddhaba.eu",
+    href: "https://www.instagram.com/bhukkaddhaba.eu/",
+    type: "reel",
+  },
+  {
+    src: "/images/insta/work-kms.jpg",
+    title: "KMS Convention & Resort",
+    handle: "@kms_convention",
+    href: "https://www.instagram.com/kms_convention/",
+    type: "carousel",
+  },
+  {
+    src: "/images/insta/work-telangana.jpg",
+    title: "Telangana Ruchulu",
+    handle: "@sri_telangana_ruchulu",
+    href: "https://www.instagram.com/sri_telangana_ruchulu/",
+    type: "reel",
+  },
+  {
+    src: "/images/insta/work-carvaan.jpg",
+    title: "Band Carvaantimes",
+    handle: "@andcarvaantimes",
+    href: "https://www.instagram.com/andcarvaantimes/",
+    type: "reel",
+  },
+];
 
 export function InstagramStorySection() {
   return (
@@ -49,7 +111,7 @@ export function InstagramStorySection() {
             <Reveal>
               <div className="mb-[18px] inline-flex items-center gap-2 rounded-full bg-[#eaf4ee] px-3.5 py-1.5 font-[family-name:var(--font-mono)] text-[0.72rem] font-semibold uppercase tracking-[0.15em] text-[#1B5E38]">
                 <span className="h-[5px] w-[5px] rounded-full bg-[#D4922A]" />
-                <span>Stay Connected</span>
+                <span>Stay Connected &middot; Recent Instagram Works</span>
               </div>
 
               <h2 className="font-[family-name:var(--font-serif)] text-[clamp(2rem,3.5vw,3rem)] font-semibold leading-[1.18] text-[#111111]">
@@ -57,8 +119,9 @@ export function InstagramStorySection() {
               </h2>
 
               <p className="mb-7 mt-3.5 max-w-[460px] text-[1.02rem] leading-[1.78] text-[#6b7280]">
-                Behind the campaigns, client launches, personal brand transformations,
-                and creative studio shoots — follow{" "}
+                Behind the campaigns, client brand launches, personal brand
+                transformations, and viral reels — explore recent brand stories
+                crafted by{" "}
                 <strong className="text-[#111111]">
                   {SITE_CONFIG.instagramHandle}
                 </strong>{" "}
@@ -78,26 +141,26 @@ export function InstagramStorySection() {
           </div>
 
           {/* Right Dual Counter-Scrolling Vertical Columns Matching Narrativex */}
-          <div className="flex h-[560px] gap-3 overflow-hidden">
+          <div className="flex h-[580px] gap-3.5 overflow-hidden">
             {/* Column 1 Scrolling Up */}
             <div className="flex-1 overflow-hidden">
-              <div className="animate-col-up flex flex-col gap-3">
+              <div className="animate-col-up flex flex-col gap-3.5 pb-3.5 hover:[animation-play-state:paused]">
                 {[...COL_UP_CARDS, ...COL_UP_CARDS].map((card, idx) => (
                   <a
-                    key={`up-${idx}`}
-                    href={SITE_CONFIG.instagramUrl}
+                    key={`up-${card.handle}-${idx}`}
+                    href={card.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border-[1.5px] border-[#e5e7eb] block"
+                    className="group relative block aspect-[4/5] w-full overflow-hidden rounded-2xl border-[1.5px] border-[#e5e7eb] shadow-sm transition-transform duration-300 hover:border-[#1B5E38]"
                   >
                     <Image
                       src={card.src}
-                      alt={card.title}
+                      alt={`${card.title} — ${card.handle} by Innovate X Digital`}
                       fill
                       sizes="(max-width: 1024px) 50vw, 25vw"
-                      className="object-cover"
+                      className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/15" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
                     <span className="absolute right-2.5 top-2.5 inline-flex h-7 w-7 items-center justify-center rounded-md bg-white/90 text-[#111111] shadow-sm">
                       {card.type === "reel" ? (
                         <Play className="ml-0.5 h-3.5 w-3.5 fill-[#111111]" />
@@ -105,9 +168,15 @@ export function InstagramStorySection() {
                         <Layers className="h-3.5 w-3.5" />
                       )}
                     </span>
-                    <span className="absolute bottom-3 left-3 right-3 text-xs font-semibold text-white">
-                      {card.title}
-                    </span>
+                    <div className="absolute bottom-3 left-3.5 right-3.5">
+                      <div className="truncate text-xs font-bold text-white sm:text-[0.82rem]">
+                        {card.title}
+                      </div>
+                      <div className="mt-0.5 flex items-center gap-1 truncate font-[family-name:var(--font-mono)] text-[0.66rem] text-[#4ade80]">
+                        <Instagram className="h-2.5 w-2.5 shrink-0" />
+                        <span className="truncate">{card.handle}</span>
+                      </div>
+                    </div>
                   </a>
                 ))}
               </div>
@@ -115,23 +184,23 @@ export function InstagramStorySection() {
 
             {/* Column 2 Scrolling Down */}
             <div className="flex-1 overflow-hidden">
-              <div className="animate-col-down flex flex-col gap-3">
+              <div className="animate-col-down flex flex-col gap-3.5 pb-3.5 hover:[animation-play-state:paused]">
                 {[...COL_DOWN_CARDS, ...COL_DOWN_CARDS].map((card, idx) => (
                   <a
-                    key={`down-${idx}`}
-                    href={SITE_CONFIG.instagramUrl}
+                    key={`down-${card.handle}-${idx}`}
+                    href={card.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border-[1.5px] border-[#e5e7eb] block"
+                    className="group relative block aspect-[4/5] w-full overflow-hidden rounded-2xl border-[1.5px] border-[#e5e7eb] shadow-sm transition-transform duration-300 hover:border-[#1B5E38]"
                   >
                     <Image
                       src={card.src}
-                      alt={card.title}
+                      alt={`${card.title} — ${card.handle} by Innovate X Digital`}
                       fill
                       sizes="(max-width: 1024px) 50vw, 25vw"
-                      className="object-cover"
+                      className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/15" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
                     <span className="absolute right-2.5 top-2.5 inline-flex h-7 w-7 items-center justify-center rounded-md bg-white/90 text-[#111111] shadow-sm">
                       {card.type === "reel" ? (
                         <Play className="ml-0.5 h-3.5 w-3.5 fill-[#111111]" />
@@ -139,9 +208,15 @@ export function InstagramStorySection() {
                         <Layers className="h-3.5 w-3.5" />
                       )}
                     </span>
-                    <span className="absolute bottom-3 left-3 right-3 text-xs font-semibold text-white">
-                      {card.title}
-                    </span>
+                    <div className="absolute bottom-3 left-3.5 right-3.5">
+                      <div className="truncate text-xs font-bold text-white sm:text-[0.82rem]">
+                        {card.title}
+                      </div>
+                      <div className="mt-0.5 flex items-center gap-1 truncate font-[family-name:var(--font-mono)] text-[0.66rem] text-[#4ade80]">
+                        <Instagram className="h-2.5 w-2.5 shrink-0" />
+                        <span className="truncate">{card.handle}</span>
+                      </div>
+                    </div>
                   </a>
                 ))}
               </div>

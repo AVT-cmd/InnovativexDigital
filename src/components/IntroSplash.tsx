@@ -359,9 +359,8 @@ export function IntroSplash() {
             playsInline
             onCanPlay={() => setHasCustomVideo(true)}
             onEnded={() => setShowIntro(false)}
-            className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${
-              hasCustomVideo ? "opacity-100" : "opacity-0"
-            }`}
+            className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${hasCustomVideo ? "opacity-100" : "opacity-0"
+              }`}
           >
             <source src="/videos/intro.mp4" type="video/mp4" />
           </video>
@@ -417,19 +416,17 @@ export function IntroSplash() {
                     delay: card.delay,
                     ease: EASE_WARP,
                   }}
-                  className={`pointer-events-none fixed z-20 hidden w-[196px] rounded-2xl border p-3.5 shadow-sm backdrop-blur-md transition-colors duration-300 md:block ${card.pos} ${
-                    isHighlighted
-                      ? "border-[#2DB563] bg-white/95 shadow-[0_14px_34px_rgba(45,181,99,0.2)]"
-                      : "border-[#14171A]/[0.09] bg-white/78"
-                  }`}
+                  className={`pointer-events-none fixed z-20 hidden w-[196px] rounded-2xl border p-3.5 shadow-sm backdrop-blur-md transition-colors duration-300 md:block ${card.pos} ${isHighlighted
+                    ? "border-[#2DB563] bg-white/95 shadow-[0_14px_34px_rgba(45,181,99,0.2)]"
+                    : "border-[#14171A]/[0.09] bg-white/78"
+                    }`}
                 >
                   <div className="flex items-center justify-between">
                     <span
-                      className={`inline-flex h-8 w-8 items-center justify-center rounded-xl transition-colors ${
-                        isHighlighted
-                          ? "bg-[#146C3A] text-white"
-                          : "bg-[#EAF7EF] text-[#146C3A]"
-                      }`}
+                      className={`inline-flex h-8 w-8 items-center justify-center rounded-xl transition-colors ${isHighlighted
+                        ? "bg-[#146C3A] text-white"
+                        : "bg-[#EAF7EF] text-[#146C3A]"
+                        }`}
                     >
                       <Icon className="h-4 w-4" />
                     </span>
@@ -636,13 +633,12 @@ export function IntroSplash() {
                 {[0, 1, 2, 3].map((dot) => (
                   <span
                     key={dot}
-                    className={`h-1.5 rounded-full transition-all duration-300 ${
-                      stage === dot
-                        ? "w-7 bg-[#2DB563]"
-                        : dot < stage
-                          ? "w-2 bg-[#146C3A]/60"
-                          : "w-2 bg-[#14171A]/15"
-                    }`}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${stage === dot
+                      ? "w-7 bg-[#2DB563]"
+                      : dot < stage
+                        ? "w-2 bg-[#146C3A]/60"
+                        : "w-2 bg-[#14171A]/15"
+                      }`}
                   />
                 ))}
               </div>
