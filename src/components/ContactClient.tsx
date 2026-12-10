@@ -9,6 +9,7 @@ import {
   ChevronDown,
   Clock,
   Globe,
+  Instagram,
   Loader2,
   Mail,
   MapPin,
@@ -21,11 +22,11 @@ import { SITE_CONFIG } from "@/lib/site-data";
 const TABS = [
   {
     id: "brand",
-    label: "Brand",
+    label: "Brand / Growth",
     icon: Building2,
-    defaultEnquiry: "Content Creation Services",
+    defaultEnquiry: "Digital Growth (SEO & Performance Ads)",
     placeholder:
-      "Tell us about your brand, your goals, or the project you have in mind...",
+      "Tell us about your brand, personal brand, or the digital project you have in mind...",
   },
   {
     id: "creator",
@@ -47,28 +48,28 @@ const TABS = [
 
 const FAQS = [
   {
-    q: "What types of brands do you work with?",
-    a: "We work with brands across Healthcare, F&B, Women & Fashion, D2C, tech, and B2B services. If you have a product or service and a growth goal worth pursuing, we can help.",
+    q: "What industries and clients do you work with?",
+    a: "We serve 15+ verticals including Real Estate, Healthcare & Doctors, Education, Restaurants & Cafes, Hospitality, Fashion & Lifestyle, E-Commerce, Construction, Finance, Startups, Manufacturing, Technology, Personal Brands, Influencers, and Corporate Businesses — with 180+ happy clients.",
   },
   {
-    q: "How does the Creator Program work?",
-    a: "The Creator Program is free to apply to. We review your application, have a quick conversation, and if it's a strong fit, build a personalised strategy covering monetisation, brand deals, and growth.",
+    q: "Do you offer Personal Branding for founders, doctors, and executives?",
+    a: "Yes! Personal Branding is one of our core pillars — covering Personal Brand Strategy, LinkedIn Growth, Instagram Branding, Thought Leadership Content, PR & Media Positioning, Podcast Positioning, Public Speaking Brand, Executive Content Creation, and Reputation Management.",
   },
   {
-    q: "Do you work with creators who have small audiences?",
-    a: "Absolutely. Follower count is not the only metric we look at. We care about content quality, consistency, niche clarity, and growth intent. Creators with 500 followers can build real businesses.",
+    q: "What Technology & AI solutions do you build?",
+    a: "We design and engineer custom Websites, E-Commerce storefronts, high-converting Landing Pages, Mobile Apps, CRM Integrations, WhatsApp API Automations, AI Chatbots, and real-time Marketing Dashboards.",
   },
   {
     q: "How quickly do you respond to enquiries?",
-    a: "We respond to all enquiries within 1–2 working days. For urgent matters, reach out to us directly via phone (+91 918 218 9149) or WhatsApp.",
+    a: `We respond to all enquiries within 1–2 working days. For urgent project discussions, call or WhatsApp us directly at ${SITE_CONFIG.phone}.`,
   },
   {
-    q: "Do you offer one-time projects or retainers?",
-    a: "Both. We offer ongoing retainers for SEO, Google Ads, brand management, and content production — as well as dedicated sprints for website builds, product launches, and brand refreshes.",
+    q: "Do you offer one-time projects or monthly growth retainers?",
+    a: "Both. We offer ongoing monthly retainers for SEO, Performance Ads, Social Media, and Personal Branding — as well as dedicated project sprints for Website/App builds, Brand Identity design, and commercial shoots.",
   },
   {
-    q: "Can I apply for a job even if I don't see my role listed?",
-    a: "Yes — we welcome open applications from talented writers, editors, designers, developers, and strategists. Select Careers above or visit our Careers page.",
+    q: "Can I apply for the Creator Program or an open role?",
+    a: "Absolutely — switch to the Creator or Careers tab in the form above, or visit our Creator Program and Careers pages directly.",
   },
 ] as const;
 
@@ -80,7 +81,9 @@ export function ContactInteractive() {
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [enquiryType, setEnquiryType] = useState("Content Creation Services");
+  const [enquiryType, setEnquiryType] = useState(
+    "Digital Growth (SEO & Performance Ads)"
+  );
   const [message, setMessage] = useState("");
   const [website, setWebsite] = useState("");
 
@@ -146,7 +149,7 @@ export function ContactInteractive() {
             <div>
               <div className="mb-[18px] inline-flex items-center gap-2 rounded-full bg-[#eaf4ee] px-3.5 py-1.5 font-[family-name:var(--font-mono)] text-[0.72rem] font-semibold uppercase tracking-[0.15em] text-[#1B5E38]">
                 <span className="h-[5px] w-[5px] rounded-full bg-[#D4922A]" />
-                <span>Get in Touch</span>
+                <span>Where Strategy Meets Creativity</span>
               </div>
 
               <h2 className="font-[family-name:var(--font-serif)] text-[clamp(2rem,3.5vw,3rem)] font-semibold leading-[1.18] text-[#111111]">
@@ -154,31 +157,11 @@ export function ContactInteractive() {
               </h2>
 
               <p className="mt-3.5 text-[1rem] leading-[1.78] text-[#6b7280]">
-                Fill out the form, drop us an email, or give us a call. We
-                respond to every message — usually within 1–2 working days.
+                Build your brand. Grow your business. Lead your industry. Reach
+                out via the form, phone, WhatsApp, email, or Instagram.
               </p>
 
-              <div className="my-8 space-y-4">
-                <a
-                  href={`mailto:${SITE_CONFIG.email}`}
-                  className="flex items-start gap-4 rounded-2xl border-[1.5px] border-[#e5e7eb] bg-white p-5 transition-all hover:border-[#1B5E38] hover:shadow-sm"
-                >
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#eaf4ee] text-[#1B5E38]">
-                    <Mail className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-bold text-[#111111]">
-                      Email Us
-                    </h4>
-                    <p className="text-sm font-semibold text-[#1B5E38]">
-                      {SITE_CONFIG.email}
-                    </p>
-                    <span className="text-xs text-[#6b7280]">
-                      We reply within 1–2 working days
-                    </span>
-                  </div>
-                </a>
-
+              <div className="my-8 space-y-3.5">
                 <a
                   href={SITE_CONFIG.phoneHref}
                   className="flex items-start gap-4 rounded-2xl border-[1.5px] border-[#e5e7eb] bg-white p-5 transition-all hover:border-[#1B5E38] hover:shadow-sm"
@@ -199,25 +182,28 @@ export function ContactInteractive() {
                   </div>
                 </a>
 
-                <div className="flex items-start gap-4 rounded-2xl border-[1.5px] border-[#e5e7eb] bg-white p-5">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#dbeafe] text-[#2563EB]">
-                    <MapPin className="h-5 w-5" />
+                <a
+                  href={`mailto:${SITE_CONFIG.email}`}
+                  className="flex items-start gap-4 rounded-2xl border-[1.5px] border-[#e5e7eb] bg-white p-5 transition-all hover:border-[#1B5E38] hover:shadow-sm"
+                >
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#eaf4ee] text-[#1B5E38]">
+                    <Mail className="h-5 w-5" />
                   </div>
                   <div>
                     <h4 className="text-sm font-bold text-[#111111]">
-                      Our Location
+                      Email Us
                     </h4>
-                    <p className="text-sm font-medium text-[#111111]">
-                      {SITE_CONFIG.address.full}
+                    <p className="text-sm font-semibold text-[#1B5E38]">
+                      {SITE_CONFIG.email}
                     </p>
                     <span className="text-xs text-[#6b7280]">
-                      Available for in-person meetings by appointment
+                      Alt: {SITE_CONFIG.secondaryEmail}
                     </span>
                   </div>
-                </div>
+                </a>
 
                 <a
-                  href="https://wa.me/919182189149?text=Hi%20Innovate%20X%20Digital"
+                  href={SITE_CONFIG.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-start gap-4 rounded-2xl border-[1.5px] border-[#e5e7eb] bg-white p-5 transition-all hover:border-[#1B5E38] hover:shadow-sm"
@@ -237,6 +223,45 @@ export function ContactInteractive() {
                     </span>
                   </div>
                 </a>
+
+                <a
+                  href={SITE_CONFIG.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-4 rounded-2xl border-[1.5px] border-[#e5e7eb] bg-white p-5 transition-all hover:border-[#1B5E38] hover:shadow-sm"
+                >
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#fce7f3] text-[#DB2777]">
+                    <Instagram className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-bold text-[#111111]">
+                      Instagram
+                    </h4>
+                    <p className="text-sm font-semibold text-[#111111]">
+                      {SITE_CONFIG.instagramHandle}
+                    </p>
+                    <span className="text-xs text-[#6b7280]">
+                      Follow our latest reels &amp; client stories
+                    </span>
+                  </div>
+                </a>
+
+                <div className="flex items-start gap-4 rounded-2xl border-[1.5px] border-[#e5e7eb] bg-white p-5">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#dbeafe] text-[#2563EB]">
+                    <MapPin className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-bold text-[#111111]">
+                      Our Location
+                    </h4>
+                    <p className="text-sm font-medium text-[#111111]">
+                      {SITE_CONFIG.address.full}
+                    </p>
+                    <span className="text-xs text-[#6b7280]">
+                      Available for in-person meetings by appointment
+                    </span>
+                  </div>
+                </div>
               </div>
 
               <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-[#eaf4ee] px-3.5 py-1.5 font-[family-name:var(--font-mono)] text-[0.72rem] font-semibold uppercase tracking-[0.15em] text-[#1B5E38]">
@@ -249,7 +274,14 @@ export function ContactInteractive() {
                   href="/services"
                   className="flex items-center justify-between rounded-xl border border-[#e5e7eb] px-4 py-3 text-sm font-semibold text-[#111111] transition-colors hover:border-[#1B5E38] hover:bg-[#f4faf6] hover:text-[#1B5E38]"
                 >
-                  <span>Work With Us as a Brand</span>
+                  <span>Explore All 4 Service Pillars</span>
+                  <span>&rarr;</span>
+                </Link>
+                <Link
+                  href="/#our-clients"
+                  className="flex items-center justify-between rounded-xl border border-[#e5e7eb] px-4 py-3 text-sm font-semibold text-[#111111] transition-colors hover:border-[#1B5E38] hover:bg-[#f4faf6] hover:text-[#1B5E38]"
+                >
+                  <span>See Our 21+ Featured Client Works</span>
                   <span>&rarr;</span>
                 </Link>
                 <Link
@@ -257,13 +289,6 @@ export function ContactInteractive() {
                   className="flex items-center justify-between rounded-xl border border-[#e5e7eb] px-4 py-3 text-sm font-semibold text-[#111111] transition-colors hover:border-[#1B5E38] hover:bg-[#f4faf6] hover:text-[#1B5E38]"
                 >
                   <span>Join the Creator Program</span>
-                  <span>&rarr;</span>
-                </Link>
-                <Link
-                  href="/careers"
-                  className="flex items-center justify-between rounded-xl border border-[#e5e7eb] px-4 py-3 text-sm font-semibold text-[#111111] transition-colors hover:border-[#1B5E38] hover:bg-[#f4faf6] hover:text-[#1B5E38]"
-                >
-                  <span>Apply for a Job</span>
                   <span>&rarr;</span>
                 </Link>
               </div>
@@ -397,7 +422,7 @@ export function ContactInteractive() {
                       type="tel"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      placeholder="+91 91821 89149"
+                      placeholder="+91 8074 951 015"
                       className="w-full rounded-[9px] border-[1.5px] border-[#e5e7eb] px-3.5 py-3 text-[0.9rem] outline-none focus:border-[#1B5E38]"
                     />
                   </div>
@@ -412,18 +437,18 @@ export function ContactInteractive() {
                       onChange={(e) => setEnquiryType(e.target.value)}
                       className="w-full rounded-[9px] border-[1.5px] border-[#e5e7eb] bg-white px-3.5 py-3 text-[0.9rem] outline-none focus:border-[#1B5E38]"
                     >
-                      <optgroup label="For Brands">
-                        <option value="Content Creation Services">
-                          Content Creation Services
+                      <optgroup label="For Brands & Executives">
+                        <option value="Digital Growth (SEO & Performance Ads)">
+                          Digital Growth (SEO, Social &amp; Performance Ads)
                         </option>
-                        <option value="Brand Management">
-                          Brand Management
+                        <option value="Personal Branding">
+                          Personal Branding (Founders, Doctors, CEOs)
                         </option>
-                        <option value="SEO & Google Ads">
-                          SEO &amp; Google Ads
+                        <option value="Creative Studio (Branding, Video & Design)">
+                          Creative Studio (Brand Identity, Video &amp; Design)
                         </option>
-                        <option value="Website Design & Development">
-                          Website Design &amp; Development
+                        <option value="Tech + AI (Websites, E-Commerce, Apps, CRM)">
+                          Tech + AI (Websites, E-Commerce, Apps, AI Chatbots)
                         </option>
                       </optgroup>
                       <optgroup label="For Creators">
@@ -504,8 +529,8 @@ export function ContactInteractive() {
             </h2>
 
             <p className="mt-3.5 text-[1.02rem] leading-[1.78] text-[#6b7280]">
-              We work with brands and creators across India — and remotely,
-              anywhere in the world.
+              We work with brands, executives, and creators across India — and
+              remotely, anywhere in the world.
             </p>
           </div>
 
@@ -542,9 +567,10 @@ export function ContactInteractive() {
             </div>
             <div className="rounded-2xl border border-[#e5e7eb] bg-white p-6 text-center">
               <Globe className="mx-auto mb-3 h-6 w-6 text-[#1B5E38]" />
-              <h4 className="font-bold text-[#111111]">Remote Friendly</h4>
+              <h4 className="font-bold text-[#111111]">Global Delivery</h4>
               <p className="mt-1.5 text-sm text-[#6b7280]">
-                Partnering with brands and creators across India &amp; globally
+                180+ clients served across Hyderabad, India &amp; international
+                markets
               </p>
             </div>
           </div>

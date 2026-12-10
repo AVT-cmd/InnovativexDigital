@@ -8,39 +8,51 @@ const PANELS = [
   {
     id: "01",
     tab: "Who Are We",
-    eyebrow: "Our Story",
-    headingPrefix: "Built to Bridge",
-    headingLine2: "Creativity & ",
-    headingItalic: "Commerce",
-    body: "Innovate X Digital is a Hyderabad-based digital marketing, content, and creator management agency. We partner with brands, independent creators, and creative talent across healthcare, food & beverage, women & fashion, tech, and performance growth.",
-    tags: ["Brand Storytelling", "SEO & Performance", "Creator Growth"],
+    eyebrow: "A Brand Should Be Heard",
+    headingPrefix: "Every Brand Has a Story.",
+    headingLine2: "We Make Sure ",
+    headingItalic: "The World Hears It.",
+    body: "Innovate X Digital is a full-service digital marketing and personal branding agency in Hyderabad helping startups, SMEs, enterprises, entrepreneurs, creators, doctors, CEOs, and professionals establish a powerful digital presence with 11+ years of experience and 180+ happy clients.",
+    tags: [
+      "Digital Growth",
+      "Personal Branding",
+      "Creative Studio",
+      "Tech + AI",
+    ],
     ctaText: "Learn More About Us →",
     ctaHref: "/about",
     ctaStyle: "primary" as const,
   },
   {
     id: "02",
-    tab: "Our Vision",
-    eyebrow: "Our Vision",
-    headingPrefix: '"Close the gap between',
+    tab: "Our Mission",
+    eyebrow: "Turning Ambition Into Momentum",
+    headingPrefix: "Memorable Brands &",
     headingLine2: "",
-    headingItalic: "great content & real growth.",
-    headingEnd: '"',
-    body: "We believe every brand has a story worth telling and every creator has a business worth building. Creative excellence and commercial performance are not in conflict — they are inseparable.",
-    tags: ["Story-Led Strategy", "Digital Flagships", "Long-Term Impact"],
-    ctaText: "Our Full Story →",
-    ctaHref: "/about",
+    headingItalic: "Measurable Business Growth.",
+    body: "Our mission is to build memorable brands, generate measurable business growth, empower entrepreneurs with powerful personal brands, leverage AI and digital innovation for scalable success, and deliver transparent, ROI-focused marketing solutions.",
+    tags: [
+      "ROI-Focused",
+      "Executive Authority",
+      "AI & Digital Innovation",
+    ],
+    ctaText: "Explore Our Services →",
+    ctaHref: "/services",
     ctaStyle: "primary" as const,
   },
   {
     id: "03",
-    tab: "Our Pledge",
-    eyebrow: "Our Pledge",
-    headingPrefix: "We Show Up. We Deliver.",
+    tab: "Why Choose Us",
+    eyebrow: "Not Another Agency. A Growth Partner.",
+    headingPrefix: "Where Strategy Meets",
     headingLine2: "",
-    headingItalic: "We Stay Accountable.",
-    body: "We treat every brand like our own, every creator like a long-term partner, and every website or campaign as an investment in your future — not just a deliverable. Results you can measure. Stories you will remember.",
-    tags: ["Measurable Results", "Full Accountability", "Genuine Partnership"],
+    headingItalic: "Creativity & Performance.",
+    body: "We combine data-driven marketing, AI-powered strategies, creative storytelling, personal branding expertise, transparent reporting, and a dedicated growth team to deliver end-to-end digital solutions built for long-term scale.",
+    tags: [
+      "Data-Driven Marketing",
+      "Transparent Reporting",
+      "Dedicated Growth Team",
+    ],
     ctaText: "Book a Free Strategy Call →",
     ctaHref: "/contact",
     ctaStyle: "gold" as const,
@@ -152,7 +164,6 @@ export function BrandIntroSection() {
                       </span>
                     </button>
 
-                    {/* Animated Progress Rail Under Active Tab */}
                     <div
                       className={`mx-5 mb-2.5 ml-[54px] hidden h-[2px] overflow-hidden rounded-sm bg-white/[0.08] transition-opacity lg:block ${
                         isActive ? "opacity-100" : "opacity-0"
@@ -177,7 +188,7 @@ export function BrandIntroSection() {
             </div>
 
             <div className="mt-8 hidden pt-8 font-[family-name:var(--font-mono)] text-[0.62rem] tracking-[0.08em] text-white/25 lg:block">
-              Content &middot; Strategy &middot; Web &middot; Growth
+              Strategy &times; Creativity &times; Technology &times; Performance
             </div>
           </div>
 
@@ -204,12 +215,11 @@ export function BrandIntroSection() {
                   <em className="italic text-[#1B5E38]">
                     {panel.headingItalic}
                   </em>
-                  {"headingEnd" in panel ? panel.headingEnd : ""}
                 </h2>
 
                 <div className="my-6 h-px w-10 bg-[#e5e7eb]" />
 
-                <p className="mb-7 max-w-[460px] text-[0.96rem] leading-[1.85] text-[#6b7280]">
+                <p className="mb-7 max-w-[500px] text-[0.96rem] leading-[1.85] text-[#6b7280]">
                   {panel.body}
                 </p>
 
@@ -237,7 +247,6 @@ export function BrandIntroSection() {
               </motion.div>
             </AnimatePresence>
 
-            {/* Oversized Faint Watermark Number */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute bottom-6 right-8 select-none font-[family-name:var(--font-serif)] text-[6rem] font-bold leading-none tracking-[-0.05em] text-[#1B5E38]/[0.05] lg:text-[9rem]"

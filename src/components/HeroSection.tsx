@@ -27,28 +27,29 @@ const HERO_VIDEOS = [
 ] as const;
 
 const ROTATING_LINES = [
+  "That Move",
   "Meet Strategy",
-  "Build Business",
   "Drive Growth",
-  "Create Impact",
+  "Lead Industries",
 ] as const;
 
 const MARQUEE_TAGS = [
-  "Brand Storytelling",
-  "Content Strategy",
-  "SEO & Search Growth",
-  "Creator Monetisation",
-  "Video Production",
+  "Digital Growth",
+  "Personal Branding",
+  "SEO & Local SEO",
+  "Creative Studio",
   "Performance Marketing",
-  "Web Design & Dev",
-  "Brand Partnerships",
+  "Website & E-Commerce Dev",
+  "AI Chatbots & WhatsApp API",
+  "Commercial Video Production",
+  "PR & Thought Leadership",
 ] as const;
 
 const STATS_ITEMS = [
-  { target: 6, suffix: "+", label: "Core Capabilities" },
-  { target: 4, suffix: "", label: "Specialist Verticals" },
-  { target: 5, suffix: "", label: "Growth Delivery Phases" },
-  { target: 100, suffix: "%", label: "Outcome Driven" },
+  { target: 180, suffix: "+", label: "Happy Clients" },
+  { target: 11, suffix: "+", label: "Years Experience" },
+  { target: 15, suffix: "", label: "Industries Served" },
+  { target: 100, suffix: "%", label: "ROI-Focused Growth" },
 ] as const;
 
 function AnimatedStat({
@@ -98,7 +99,6 @@ export function HeroSection() {
 
   const activeVideo = HERO_VIDEOS[videoIndex];
 
-  // Rotating serif italic headline word (matching Narrativex heroWord slider)
   useEffect(() => {
     const wordTimer = window.setInterval(() => {
       setWordIndex((prev) => (prev + 1) % ROTATING_LINES.length);
@@ -106,7 +106,6 @@ export function HeroSection() {
     return () => window.clearInterval(wordTimer);
   }, []);
 
-  // Auto-rotate the 3 verified 1080p HD videos
   useEffect(() => {
     if (!isPlaying) return;
     const videoTimer = window.setInterval(() => {
@@ -124,7 +123,6 @@ export function HeroSection() {
     }
   }, [videoIndex, isPlaying]);
 
-  // Count-up trigger on intersection
   useEffect(() => {
     const el = statsRef.current;
     if (!el) return;
@@ -163,7 +161,6 @@ export function HeroSection() {
         id="hero"
         className="relative flex min-h-screen items-center overflow-hidden bg-[#05120a]"
       >
-        {/* Background: Only the 3 Verified 1080p Full HD Videos */}
         <video
           ref={videoRef}
           key={activeVideo.video1080}
@@ -178,7 +175,6 @@ export function HeroSection() {
           <source src={activeVideo.video720} type="video/mp4" />
         </video>
 
-        {/* Rich Forest Gradient Overlay Matching Reference Site */}
         <div
           aria-hidden="true"
           className="absolute inset-0 z-[1]"
@@ -188,17 +184,16 @@ export function HeroSection() {
           }}
         />
 
-        {/* Foreground Content */}
-        <div className="relative z-[2] w-full max-w-[960px] px-6 pb-28 pt-36 sm:px-10 md:px-20 md:pb-36 md:pt-40">
+        <div className="relative z-[2] w-full max-w-[980px] px-6 pb-28 pt-36 sm:px-10 md:px-20 md:pb-36 md:pt-40">
           <div className="mb-10 inline-flex w-fit items-center gap-2.5 rounded-full border border-white/14 bg-white/[0.07] px-[18px] py-[7px] font-[family-name:var(--font-mono)] text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-white/75 backdrop-blur-sm">
             <span className="animate-livepulse h-[7px] w-[7px] rounded-full bg-[#4ade80]" />
             <span>
-              Hyderabad&apos;s Digital Marketing, Content &amp; Creator Agency
+              Hyderabad&apos;s Digital Marketing &amp; Personal Branding Agency
             </span>
           </div>
 
           <h1 className="font-[family-name:var(--font-serif)] text-[clamp(3.1rem,6.5vw,6rem)] font-semibold leading-[1.04] tracking-[-0.02em] text-white">
-            <span className="block">Where Stories</span>
+            <span className="block">We Build Brands</span>
             <span className="relative block h-[1.22em] overflow-hidden">
               <AnimatePresence mode="wait">
                 <motion.span
@@ -213,17 +208,24 @@ export function HeroSection() {
                 </motion.span>
               </AnimatePresence>
             </span>
-            <span className="mt-4 block font-[family-name:var(--font-sans)] text-[clamp(1rem,1.8vw,1.25rem)] font-normal tracking-[0.01em] text-white/55">
-              For the brands, creators, and talent ready to grow.
+            <span className="mt-4 block font-[family-name:var(--font-sans)] text-[clamp(0.98rem,1.75vw,1.22rem)] font-normal tracking-[0.01em] text-white/65">
+              Strategy &times; Creativity &times; Technology &times; Performance
+              &mdash; helping businesses, founders, doctors, and creators scale.
             </span>
           </h1>
 
-          <div className="mt-12">
+          <div className="mt-11 flex flex-wrap items-center gap-3.5">
             <Link
-              href="/services"
+              href="/contact"
               className="inline-flex items-center gap-2.5 rounded-[9px] border-2 border-[#D4922A] bg-[#D4922A] px-7 py-3.5 text-[0.9rem] font-semibold tracking-[0.01em] text-white shadow-[0_4px_14px_rgba(212,146,42,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#b87a22] hover:bg-[#b87a22] hover:shadow-[0_8px_28px_rgba(212,146,42,0.35)]"
             >
               <span>Book a Free Strategy Call &rarr;</span>
+            </Link>
+            <Link
+              href="#our-clients"
+              className="inline-flex items-center gap-2 rounded-[9px] border-2 border-white/25 bg-white/[0.08] px-6 py-3.5 text-[0.9rem] font-semibold text-white backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-white/50 hover:bg-white/[0.16]"
+            >
+              <span>Explore Our Clients</span>
             </Link>
           </div>
         </div>

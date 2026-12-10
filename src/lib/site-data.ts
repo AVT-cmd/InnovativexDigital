@@ -15,42 +15,36 @@ export interface ServiceItem {
   deliverables: string[];
 }
 
-export interface CanvasNode {
+export type ClientCategory =
+  | "All"
+  | "Food & Cafes"
+  | "Events & Venues"
+  | "Music & Creators"
+  | "Healthcare & Home"
+  | "Auto, Solar & Logistics";
+
+export interface ClientItem {
   id: string;
-  step: string;
-  label: string;
-  type: string;
-  summary: string;
-  tags: string[];
+  number: string;
+  name: string;
+  industry: string;
+  category: Exclude<ClientCategory, "All">;
+  logo: string;
+  website?: string;
+  websiteLabel?: string;
+  instagramHandle?: string;
+  instagramUrl?: string;
 }
 
-export interface CanvasWorkflow {
-  id: string;
-  tab: string;
-  headline: string;
-  subtitle: string;
-  nodes: CanvasNode[];
-}
-
-export interface IndustryItem {
-  id: string;
+export interface IndustryTag {
   code: string;
   name: string;
-  focus: string;
-  description: string;
-  relevantServices: string[];
 }
 
-export interface WorkPlaceholder {
-  id: string;
-  label: string;
-  client: string;
+export interface CoreValueItem {
+  code: string;
   title: string;
-  industry: string;
-  services: string[];
   description: string;
-  aspect: "wide" | "tall" | "standard";
-  motif: "growth-prism" | "editorial-grid" | "signal-orbit";
 }
 
 export interface ProcessStep {
@@ -62,13 +56,26 @@ export interface ProcessStep {
 
 export const SITE_CONFIG = {
   name: "Innovate X Digital",
-  tagline: "Turning digital ambition into meaningful growth.",
+  tagline: "We Build Brands That Move.",
+  pillarsTagline: "Strategy × Creativity × Technology × Performance.",
   description:
-    "Innovate X Digital is a Hyderabad-based digital marketing and web design agency combining search strategy, performance marketing, creative branding, and modern web engineering to help ambitious businesses grow.",
+    "Innovate X Digital is a full-service digital marketing and personal branding agency in Hyderabad helping startups, SMEs, enterprises, entrepreneurs, creators, doctors, CEOs, and professionals establish a powerful digital presence.",
   url: "https://innovatexdigital.com",
   email: "Hello@innovatexdigital.com",
-  phone: "+91 918 218 9149",
-  phoneHref: "tel:+919182189149",
+  secondaryEmail: "innovatexdigital7@gmail.com",
+  phone: "+91 8074 951 015",
+  phoneHref: "tel:+918074951015",
+  whatsappNumber: "918074951015",
+  whatsappHref:
+    "https://wa.me/918074951015?text=Hi%20Innovate%20X%20Digital%2C%20I%27d%20like%20to%20discuss%20a%20project.",
+  instagramHandle: "@innovate_xdigital",
+  instagramUrl: "https://www.instagram.com/innovate_xdigital/",
+  stats: {
+    happyClients: 180,
+    yearsExperience: 11,
+    industriesServed: 15,
+    roiCommitment: 100,
+  },
   address: {
     street: "101, Dharma Kutir, Kothaguda",
     city: "Hyderabad",
@@ -87,189 +94,450 @@ export const NAV_LINKS = [
   { label: "Contact", href: "/contact" },
 ] as const;
 
-export const SERVICES: ServiceItem[] = [
-  {
-    id: "seo",
-    number: "01",
-    title: "Search Engine Optimization",
-    category: "Organic Visibility",
-    group: "Growth & Web",
-    description:
-      "Technical SEO, local search optimization, and structured content architecture designed to rank your business for high-intent customer searches.",
-    benefit: "Compounds qualified organic traffic without rising ad spend.",
-    deliverables: ["Technical SEO", "Local SEO", "Search Architecture"],
-  },
-  {
-    id: "performance-marketing",
-    number: "02",
-    title: "Performance Marketing & Google Ads",
-    category: "Paid Acquisition",
-    group: "Growth & Web",
-    description:
-      "Targeted Google Search, YouTube, and PPC campaigns built around disciplined bidding, clean conversion tracking, and transparent reporting.",
-    benefit: "Captures ready-to-buy demand with measurable cost per acquisition.",
-    deliverables: ["Google Ads", "YouTube Ads", "PPC Management"],
-  },
-  {
-    id: "social-media",
-    number: "03",
-    title: "Social Media Marketing",
-    category: "Audience & Engagement",
-    group: "Brand & Creators",
-    description:
-      "Platform-native content strategy, short-form creative direction, and paid social campaigns that build brand recall and active communities.",
-    benefit: "Turns passive social reach into consistent brand trust and inquiries.",
-    deliverables: ["Social Strategy", "Paid Social", "Short-Form Content"],
-  },
-  {
-    id: "web-design",
-    number: "04",
-    title: "Website Design & Development",
-    category: "Digital Flagships",
-    group: "Growth & Web",
-    description:
-      "Fast, mobile-first websites engineered with clear UX, editorial typography, and conversion-ready architecture.",
-    benefit: "Elevates first impressions and converts more visitors into leads.",
-    deliverables: ["UI/UX Design", "Next.js & Web Dev", "Core Web Vitals"],
-  },
-  {
-    id: "branding",
-    number: "05",
-    title: "Branding & Creative",
-    category: "Visual Identity",
-    group: "Brand & Creators",
-    description:
-      "Cohesive brand positioning, visual identity systems, and campaign creative that distinguish your business in competitive markets.",
-    benefit: "Creates unmistakable brand recall across every digital touchpoint.",
-    deliverables: ["Brand Identity", "Messaging", "Campaign Creative"],
-  },
-  {
-    id: "lead-generation",
-    number: "06",
-    title: "Content Marketing & Lead Generation",
-    category: "Pipeline Growth",
-    group: "Content Studio",
-    description:
-      "Intent-driven content marketing and dedicated landing funnels built to attract, educate, and qualify commercial prospects.",
-    benefit: "Delivers a predictable, scalable pipeline for your sales team.",
-    deliverables: ["Content Strategy", "Landing Funnels", "Conversion Optimization"],
-  },
-];
+export const MISSION_POINTS = [
+  "Build memorable brands.",
+  "Generate measurable business growth.",
+  "Empower entrepreneurs with powerful personal brands.",
+  "Leverage AI and digital innovation for scalable success.",
+  "Deliver transparent, ROI-focused marketing solutions.",
+] as const;
 
-export const INDUSTRIES: IndustryItem[] = [
+export const CORE_VALUES: CoreValueItem[] = [
   {
-    id: "startups",
     code: "01",
-    name: "Startups & High-Growth Ventures",
-    focus: "Go-to-Market Velocity",
+    title: "Innovation",
     description:
-      "Helping emerging companies establish category credibility, launch fast digital flagships, and acquire their first waves of qualified customers.",
-    relevantServices: ["Website Design", "Performance Marketing", "Branding"],
+      "Embracing new ideas, AI workflows, and modern digital technologies to keep every client ahead of the curve.",
   },
   {
-    id: "smb",
     code: "02",
-    name: "Local & Regional Businesses",
-    focus: "Search Authority & Footfall",
+    title: "Creativity",
     description:
-      "Positioning service providers, clinics, and regional businesses at the top of local search results and high-intent social feeds.",
-    relevantServices: ["Local SEO", "Google Ads", "Social Media Marketing"],
+      "Crafting memorable brand experiences, compelling visual identities, and stories the world actually remembers.",
   },
   {
-    id: "ecommerce",
     code: "03",
-    name: "E-Commerce & Consumer Brands",
-    focus: "Conversion & Repeat Demand",
+    title: "Integrity",
     description:
-      "Combining conversion-led storefronts, scroll-stopping creative, and disciplined paid acquisition to scale profitable online orders.",
-    relevantServices: ["Performance Marketing", "Content Marketing", "CRO"],
+      "Building long-term trust through radical transparency, honest counsel, and clear performance reporting.",
   },
   {
-    id: "enterprise",
     code: "04",
-    name: "B2B & Enterprise Organizations",
-    focus: "Authority & Lead Pipeline",
+    title: "Excellence",
     description:
-      "Building executive-grade web presence, technical search dominance, and structured lead-generation funnels for longer sales cycles.",
-    relevantServices: ["Technical SEO", "Web Development", "Lead Generation"],
+      "Delivering studio-grade quality without compromise across strategy, content production, and technology.",
+  },
+  {
+    code: "05",
+    title: "Growth",
+    description:
+      "Measuring our success strictly through tangible client outcomes, qualified leads, and sustainable ROI.",
   },
 ];
 
-export const FEATURED_WORK_PLACEHOLDERS: WorkPlaceholder[] = [
-  {
-    id: "project-placeholder-01",
-    label: "Development Placeholder · 01",
-    client: "Client Name Placeholder (Pending Approval)",
-    title: "Digital Flagship Redesign & Search Growth Architecture",
-    industry: "B2B & Enterprise",
-    services: ["Website Design & Development", "Search Engine Optimization", "Branding"],
-    description:
-      "Reserved editorial case study slot for a verified Innovate X Digital client engagement. Replace with approved project imagery, verified client name, and documented outcomes.",
-    aspect: "wide",
-    motif: "growth-prism",
-  },
-  {
-    id: "project-placeholder-02",
-    label: "Development Placeholder · 02",
-    client: "Client Name Placeholder (Pending Approval)",
-    title: "Full-Funnel Google Ads & Landing Conversion System",
-    industry: "E-Commerce & Consumer",
-    services: ["Performance Marketing", "Google Ads", "Lead Generation"],
-    description:
-      "Reserved showcase slot for a verified paid acquisition engagement. Structured to display campaign creative and confirmed business impact.",
-    aspect: "standard",
-    motif: "editorial-grid",
-  },
-  {
-    id: "project-placeholder-03",
-    label: "Development Placeholder · 03",
-    client: "Client Name Placeholder (Pending Approval)",
-    title: "Brand Positioning & Multi-Channel Social Presence",
-    industry: "Startups & High-Growth Ventures",
-    services: ["Branding & Creative", "Social Media Marketing", "Content Marketing"],
-    description:
-      "Reserved showcase slot for a verified brand and social growth engagement. Ready for genuine campaign visuals and case study details.",
-    aspect: "standard",
-    motif: "signal-orbit",
-  },
+export const WHY_CHOOSE_US = [
+  { code: "01", title: "Data-Driven Marketing" },
+  { code: "02", title: "AI-Powered Strategies" },
+  { code: "03", title: "Creative Storytelling" },
+  { code: "04", title: "Performance-Focused Execution" },
+  { code: "05", title: "Personal Branding Experts" },
+  { code: "06", title: "Transparent Reporting" },
+  { code: "07", title: "Dedicated Growth Team" },
+  { code: "08", title: "End-to-End Digital Solutions" },
+] as const;
+
+export const RESULTS_WE_FOCUS_ON = [
+  { code: "01", title: "Brand Awareness" },
+  { code: "02", title: "Quality Lead Generation" },
+  { code: "03", title: "Higher Conversion Rates" },
+  { code: "04", title: "Increased Website Traffic" },
+  { code: "05", title: "Strong Social Media Presence" },
+  { code: "06", title: "Improved Search Rankings" },
+  { code: "07", title: "Enhanced Personal Authority" },
+  { code: "08", title: "Sustainable Business Growth" },
+  { code: "09", title: "Better Return on Investment (ROI)" },
+] as const;
+
+export const ALL_INDUSTRIES: IndustryTag[] = [
+  { code: "01", name: "Real Estate" },
+  { code: "02", name: "Healthcare" },
+  { code: "03", name: "Education" },
+  { code: "04", name: "Restaurants & Cafes" },
+  { code: "05", name: "Hospitality" },
+  { code: "06", name: "Fashion & Lifestyle" },
+  { code: "07", name: "E-Commerce" },
+  { code: "08", name: "Construction" },
+  { code: "09", name: "Finance" },
+  { code: "10", name: "Startups" },
+  { code: "11", name: "Manufacturing" },
+  { code: "12", name: "Technology" },
+  { code: "13", name: "Personal Brands" },
+  { code: "14", name: "Influencers" },
+  { code: "15", name: "Corporate Businesses" },
 ];
 
 export const PROCESS_STEPS: ProcessStep[] = [
   {
     number: "01",
-    title: "Discover",
+    title: "Understand",
     summary:
-      "We audit your current digital footprint, audience search behavior, competitive landscape, and conversion gaps to establish an honest baseline.",
-    focus: "Research & Audit",
+      "Deep-dive discovery into your business model, target audience, competitors, and commercial growth goals.",
+    focus: "Business & Audience",
   },
   {
     number: "02",
     title: "Strategize",
     summary:
-      "We translate research into a clear growth blueprint—defining positioning, channel priorities, creative direction, and measurable KPIs.",
-    focus: "Growth Roadmap",
+      "Architecting a customized digital growth, content, and positioning roadmap tailored to your market.",
+    focus: "Custom Roadmap",
   },
   {
     number: "03",
     title: "Create",
     summary:
-      "Our designers, strategists, and developers craft cohesive brand assets, search-ready content, ad campaigns, and fast web experiences.",
-    focus: "Design & Engineering",
+      "Producing scroll-stopping content, brand creatives, conversion-ready websites, and full-funnel ad assets.",
+    focus: "Content, Web & Creative",
   },
   {
     number: "04",
     title: "Launch",
     summary:
-      "We deploy campaigns and digital platforms with clean analytics instrumentation, technical QA, and seamless cross-device performance.",
-    focus: "Precision Rollout",
+      "Executing with precision across the right digital platforms with clean tracking and analytics.",
+    focus: "Multi-Platform Execution",
   },
   {
     number: "05",
     title: "Optimize",
     summary:
-      "Through ongoing testing, search refinement, and performance reporting, we compound results and adapt as your business scales.",
-    focus: "Compounding Impact",
+      "Continuously testing creatives, analyzing audience signals, and refining campaigns to improve performance.",
+    focus: "Test & Improve",
+  },
+  {
+    number: "06",
+    title: "Scale",
+    summary:
+      "Maximizing return on investment and accelerating sustainable, long-term brand momentum.",
+    focus: "Maximize ROI",
   },
 ];
 
+export const CLIENTS: ClientItem[] = [
+  {
+    id: "vishalta",
+    number: "01",
+    name: "Vishalta",
+    industry: "Food",
+    category: "Food & Cafes",
+    logo: "/images/clients/vishalta.jpg",
+    website: "https://milletmagic.co",
+    websiteLabel: "milletmagic.co",
+    instagramHandle: "@vishalta_superfood",
+    instagramUrl: "https://www.instagram.com/vishalta_superfood/",
+  },
+  {
+    id: "telangana-ruchulu",
+    number: "02",
+    name: "Telangana Ruchulu",
+    industry: "Food",
+    category: "Food & Cafes",
+    logo: "/images/clients/telangana-ruchulu.jpg",
+    instagramHandle: "@sri_telangana_ruchulu",
+    instagramUrl: "https://www.instagram.com/sri_telangana_ruchulu/",
+  },
+  {
+    id: "sri-padmavathi-events",
+    number: "03",
+    name: "Sri Padmavathi Events & Caterers",
+    industry: "Events & Caterers",
+    category: "Events & Venues",
+    logo: "/images/clients/sri-padmavathi.jpg",
+    instagramHandle: "@sripadmavathi_events_caterers",
+    instagramUrl: "https://www.instagram.com/sripadmavathi_events_caterers/",
+  },
+  {
+    id: "dynamic-detailing-studioo",
+    number: "04",
+    name: "Dynamic Detailing Studioo",
+    industry: "Car Detailing Studio",
+    category: "Auto, Solar & Logistics",
+    logo: "/images/clients/dynamic-detailing.jpg",
+    instagramHandle: "@dynamicdetailingstudioo",
+    instagramUrl: "https://www.instagram.com/dynamicdetailingstudioo/",
+  },
+  {
+    id: "kypas-solar",
+    number: "05",
+    name: "Kypas Solar",
+    industry: "Solar Service",
+    category: "Auto, Solar & Logistics",
+    logo: "/images/clients/kypas-solar.jpg",
+    instagramHandle: "@kypassolarkurnoolbranch",
+    instagramUrl: "https://www.instagram.com/kypassolarkurnoolbranch/",
+  },
+  {
+    id: "kms-convention",
+    number: "06",
+    name: "KMS Convention",
+    industry: "Convention & Resort",
+    category: "Events & Venues",
+    logo: "/images/clients/kms-convention.jpg",
+    instagramHandle: "@kms_convention",
+    instagramUrl: "https://www.instagram.com/kms_convention/",
+  },
+  {
+    id: "maahaamc",
+    number: "07",
+    name: "Maahaamc",
+    industry: "Rapper, Music Director, Lyricist",
+    category: "Music & Creators",
+    logo: "/images/clients/maahaamc.jpg",
+    website: "https://maahaamc.com",
+    websiteLabel: "maahaamc.com",
+    instagramHandle: "@maahaamc",
+    instagramUrl: "https://www.instagram.com/maahaamc/",
+  },
+  {
+    id: "lush-castle",
+    number: "08",
+    name: "Lush Castle",
+    industry: "Event Venue",
+    category: "Events & Venues",
+    logo: "/images/clients/lush-castle.jpg",
+    website: "https://lush.castle.com",
+    websiteLabel: "lush.castle.com",
+    instagramHandle: "@lush.castle",
+    instagramUrl: "https://www.instagram.com/lush.castle/",
+  },
+  {
+    id: "band-carvaantimes",
+    number: "09",
+    name: "Band Carvaantimes",
+    industry: "Music Band",
+    category: "Music & Creators",
+    logo: "/images/clients/band-carvaantimes.jpg",
+    instagramHandle: "@andcarvaantimes",
+    instagramUrl: "https://www.instagram.com/andcarvaantimes/",
+  },
+  {
+    id: "weather-on-demand",
+    number: "10",
+    name: "Weather On Demand",
+    industry: "Air Conditioning Service",
+    category: "Healthcare & Home",
+    logo: "/images/clients/weather-on-demand.jpg",
+    instagramHandle: "@weatherondemandhvac",
+    instagramUrl: "https://www.instagram.com/weatherondemandhvac/",
+  },
+  {
+    id: "coffee-katha",
+    number: "11",
+    name: "Coffee.Katha",
+    industry: "Cafe",
+    category: "Food & Cafes",
+    logo: "/images/clients/coffee-katha.jpg",
+    instagramHandle: "@coffee.katha",
+    instagramUrl: "https://www.instagram.com/coffee.katha/",
+  },
+  {
+    id: "krisara",
+    number: "12",
+    name: "Krisara",
+    industry: "Dermatologist",
+    category: "Healthcare & Home",
+    logo: "/images/clients/krisara.jpg",
+    website: "https://krisaragastro.com",
+    websiteLabel: "krisaragastro.com",
+    instagramHandle: "@dr.rashmikareddy",
+    instagramUrl: "https://www.instagram.com/dr.rashmikareddy/",
+  },
+  {
+    id: "gettodelivers",
+    number: "13",
+    name: "Gettodelivers",
+    industry: "Delivery Service",
+    category: "Auto, Solar & Logistics",
+    logo: "/images/clients/gettodelivers.jpg",
+    instagramHandle: "@gettodelivers",
+    instagramUrl: "https://www.instagram.com/gettodelivers/",
+  },
+  {
+    id: "bhukkad-dhaba",
+    number: "14",
+    name: "Bhukkad Dhaba",
+    industry: "Food",
+    category: "Food & Cafes",
+    logo: "/images/clients/bhukkad-dhaba.jpg",
+    instagramHandle: "@bhukkaddhaba.eu",
+    instagramUrl: "https://www.instagram.com/bhukkaddhaba.eu/",
+  },
+  {
+    id: "siri-events-caterings",
+    number: "15",
+    name: "Siri Events Caterings",
+    industry: "Events & Caterings",
+    category: "Events & Venues",
+    logo: "/images/clients/siri-events.jpg",
+    instagramHandle: "@sirieventscaterings",
+    instagramUrl: "https://www.instagram.com/sirieventscaterings/",
+  },
+  {
+    id: "vitality-detailing",
+    number: "16",
+    name: "Vitality Detailing",
+    industry: "Car Detailing Studio",
+    category: "Auto, Solar & Logistics",
+    logo: "/images/clients/vitality-detailing.jpg",
+    instagramHandle: "@vitalitydetailing.official",
+    instagramUrl: "https://www.instagram.com/vitalitydetailing.official/",
+  },
+  {
+    id: "milletty",
+    number: "17",
+    name: "Milletty",
+    industry: "Food",
+    category: "Food & Cafes",
+    logo: "/images/clients/milletty.jpg",
+    instagramHandle: "@milletty_official",
+    instagramUrl: "https://www.instagram.com/milletty_official/",
+  },
+  {
+    id: "nawabs",
+    number: "18",
+    name: "Nawabs",
+    industry: "Music Band",
+    category: "Music & Creators",
+    logo: "/images/clients/nawabs.jpg",
+    instagramHandle: "@vrnawabs",
+    instagramUrl: "https://www.instagram.com/vrnawabs/",
+  },
+  {
+    id: "shine-home-care",
+    number: "19",
+    name: "Shine Home Care",
+    industry: "Home Care Services",
+    category: "Healthcare & Home",
+    logo: "/images/clients/shine-home-care.jpg",
+    website: "https://shinehomecare.co.in",
+    websiteLabel: "shinehomecare.co.in",
+  },
+  {
+    id: "anagha-balanced-bites",
+    number: "20",
+    name: "Anagha Balanced Bites",
+    industry: "Food",
+    category: "Food & Cafes",
+    logo: "/images/clients/anagha-balanced-bites.jpg",
+  },
+  {
+    id: "the-nybr",
+    number: "21",
+    name: "The NYBR",
+    industry: "Lifestyle & Community",
+    category: "Music & Creators",
+    logo: "/images/clients/the-nybr.jpg",
+  },
+];
+
+export const SERVICES: ServiceItem[] = [
+  {
+    id: "digital-growth",
+    number: "01",
+    title: "Digital Growth",
+    category: "Performance & Search",
+    group: "Growth & Web",
+    description:
+      "Performance marketing, SEO + Local SEO, social media marketing, content & video marketing, and high-intent lead generation built for measurable ROI.",
+    benefit: "Compounds qualified organic traffic and ready-to-buy leads.",
+    deliverables: [
+      "Performance Marketing",
+      "SEO + Local SEO",
+      "Social Media",
+      "Content + Video Marketing",
+      "Lead Generation",
+    ],
+  },
+  {
+    id: "personal-branding",
+    number: "02",
+    title: "Personal Branding",
+    category: "Executive Authority",
+    group: "Brand & Creators",
+    description:
+      "Helping founders, CEOs, doctors, consultants, creators, coaches, politicians, and professionals become recognized industry authorities.",
+    benefit: "Turns your expertise into unmistakable authority and inbound demand.",
+    deliverables: [
+      "Personal Brand Strategy",
+      "LinkedIn & Instagram Growth",
+      "Thought Leadership & PR",
+      "Podcast & Public Speaking",
+      "Reputation Management",
+    ],
+  },
+  {
+    id: "creative-studio",
+    number: "03",
+    title: "Creative Studio",
+    category: "Visual Identity & Media",
+    group: "Content Studio",
+    description:
+      "Brand identity design, logo & corporate branding, UI/UX & graphic design, motion graphics, product photography, commercial video production, and ad creatives.",
+    benefit: "Makes your brand look as good as it thinks across every channel.",
+    deliverables: [
+      "Brand Identity & Logo",
+      "UI/UX & Graphic Design",
+      "Motion Graphics",
+      "Product Photography",
+      "Commercial Video & Ad Creatives",
+    ],
+  },
+  {
+    id: "tech-ai",
+    number: "04",
+    title: "Tech + AI Solutions",
+    category: "Systems & Engineering",
+    group: "Growth & Web",
+    description:
+      "Website development, e-commerce websites, high-converting landing pages, mobile apps, CRM integration, WhatsApp API solutions, AI chatbots, dashboards, and automation.",
+    benefit: "Builds the scalable digital system behind your brand.",
+    deliverables: [
+      "Web & E-Commerce Dev",
+      "Mobile App Development",
+      "CRM & WhatsApp API",
+      "AI Chatbots & Automation",
+      "Marketing Dashboards",
+    ],
+  },
+];
+
+export interface WorkPlaceholder {
+  id: string;
+  label: string;
+  client: string;
+  title: string;
+  industry: string;
+  services: string[];
+  description: string;
+  aspect: "wide" | "tall" | "standard";
+  motif: "growth-prism" | "editorial-grid" | "signal-orbit";
+}
+
+export interface CanvasNode {
+  id: string;
+  step: string;
+  label: string;
+  type: string;
+  summary: string;
+  tags: string[];
+}
+
+export interface CanvasWorkflow {
+  id: string;
+  tab: string;
+  headline: string;
+  subtitle: string;
+  nodes: CanvasNode[];
+}
+
+export const FEATURED_WORK_PLACEHOLDERS: WorkPlaceholder[] = [];
 export const CANVAS_WORKFLOWS: CanvasWorkflow[] = [];
+

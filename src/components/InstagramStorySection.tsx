@@ -1,22 +1,22 @@
 import Image from "next/image";
-import Link from "next/link";
-import { Layers, Play } from "lucide-react";
+import { Instagram, Layers, Play } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
+import { SITE_CONFIG } from "@/lib/site-data";
 
 const COL_UP_CARDS = [
   {
     src: "/images/reel-content.jpg",
-    title: "Short-Form Reels Studio",
+    title: "Commercial Video & Reels Studio",
     type: "reel" as const,
   },
   {
     src: "/images/reel-strategy.jpg",
-    title: "Search & Brand Strategy",
+    title: "Personal Branding & Authority",
     type: "carousel" as const,
   },
   {
     src: "/images/reel-performance.jpg",
-    title: "Conversion Web Engineering",
+    title: "Web, E-Commerce & AI Systems",
     type: "reel" as const,
   },
 ] as const;
@@ -24,17 +24,17 @@ const COL_UP_CARDS = [
 const COL_DOWN_CARDS = [
   {
     src: "/images/reel-performance.jpg",
-    title: "Google & YouTube Growth",
+    title: "Data-Driven Performance Ads",
     type: "carousel" as const,
   },
   {
     src: "/images/reel-content.jpg",
-    title: "Creator Production Set",
+    title: "180+ Brand Stories Crafted",
     type: "reel" as const,
   },
   {
     src: "/images/reel-strategy.jpg",
-    title: "Audience Analytics",
+    title: "SEO & Search Growth Roadmaps",
     type: "carousel" as const,
   },
 ] as const;
@@ -57,17 +57,23 @@ export function InstagramStorySection() {
               </h2>
 
               <p className="mb-7 mt-3.5 max-w-[460px] text-[1.02rem] leading-[1.78] text-[#6b7280]">
-                Behind the work, the wins, and the words — it all lives on our
-                Instagram. Join the community building the future of creative
-                media and digital growth.
+                Behind the campaigns, client launches, personal brand transformations,
+                and creative studio shoots — follow{" "}
+                <strong className="text-[#111111]">
+                  {SITE_CONFIG.instagramHandle}
+                </strong>{" "}
+                on Instagram.
               </p>
 
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 rounded-[9px] border-2 border-[#1B5E38] bg-[#1B5E38] px-7 py-3 text-[0.9rem] font-semibold text-white shadow-[0_4px_14px_rgba(27,94,56,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#133f28]"
+              <a
+                href={SITE_CONFIG.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 rounded-[9px] border-2 border-[#1B5E38] bg-[#1B5E38] px-7 py-3.5 text-[0.9rem] font-semibold text-white shadow-[0_4px_14px_rgba(27,94,56,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#133f28]"
               >
-                Follow @innovatexdigital &rarr;
-              </Link>
+                <Instagram className="h-4 w-4" />
+                <span>Follow {SITE_CONFIG.instagramHandle} &rarr;</span>
+              </a>
             </Reveal>
           </div>
 
@@ -77,9 +83,12 @@ export function InstagramStorySection() {
             <div className="flex-1 overflow-hidden">
               <div className="animate-col-up flex flex-col gap-3">
                 {[...COL_UP_CARDS, ...COL_UP_CARDS].map((card, idx) => (
-                  <div
+                  <a
                     key={`up-${idx}`}
-                    className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border-[1.5px] border-[#e5e7eb]"
+                    href={SITE_CONFIG.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border-[1.5px] border-[#e5e7eb] block"
                   >
                     <Image
                       src={card.src}
@@ -99,7 +108,7 @@ export function InstagramStorySection() {
                     <span className="absolute bottom-3 left-3 right-3 text-xs font-semibold text-white">
                       {card.title}
                     </span>
-                  </div>
+                  </a>
                 ))}
               </div>
             </div>
@@ -108,9 +117,12 @@ export function InstagramStorySection() {
             <div className="flex-1 overflow-hidden">
               <div className="animate-col-down flex flex-col gap-3">
                 {[...COL_DOWN_CARDS, ...COL_DOWN_CARDS].map((card, idx) => (
-                  <div
+                  <a
                     key={`down-${idx}`}
-                    className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border-[1.5px] border-[#e5e7eb]"
+                    href={SITE_CONFIG.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border-[1.5px] border-[#e5e7eb] block"
                   >
                     <Image
                       src={card.src}
@@ -130,7 +142,7 @@ export function InstagramStorySection() {
                     <span className="absolute bottom-3 left-3 right-3 text-xs font-semibold text-white">
                       {card.title}
                     </span>
-                  </div>
+                  </a>
                 ))}
               </div>
             </div>

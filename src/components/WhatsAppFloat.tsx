@@ -1,9 +1,10 @@
 import { MessageCircle } from "lucide-react";
+import { SITE_CONFIG } from "@/lib/site-data";
 
 export function WhatsAppFloat() {
   return (
     <a
-      href="https://wa.me/919182189149?text=Hi%20Innovate%20X%20Digital%2C%20I%27d%20like%20to%20discuss%20a%20project."
+      href={SITE_CONFIG.whatsappHref}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with Innovate X Digital on WhatsApp"

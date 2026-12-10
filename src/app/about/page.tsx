@@ -1,141 +1,41 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import {
-  Building2,
-  Handshake,
-  Search,
+  Award,
+  Check,
+  ExternalLink,
+  Globe,
+  Instagram,
+  Lightbulb,
+  ShieldCheck,
   Sparkles,
-  Sprout,
-  Stethoscope,
-  Target,
-  Utensils,
-  Zap,
+  TrendingUp,
 } from "lucide-react";
 import { Footer } from "@/components/Footer";
 import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/Reveal";
+import {
+  CLIENTS,
+  CORE_VALUES,
+  MISSION_POINTS,
+  RESULTS_WE_FOCUS_ON,
+  WHY_CHOOSE_US,
+} from "@/lib/site-data";
 
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Learn about Innovate X Digital — a Hyderabad-based digital marketing, content, branding, and creator management agency built around measurable business growth.",
+    "Learn about Innovate X Digital — a full-service digital marketing and personal branding agency in Hyderabad with 11+ years experience and 180+ happy clients.",
   alternates: { canonical: "/about" },
 };
 
-const VALUES = [
-  {
-    title: "Purposeful Storytelling",
-    copy: "We don't create content for the sake of it. Every piece of work has a reason, a direction, and a commercial outcome it's building toward.",
-    icon: Target,
-    bg: "bg-[#eaf4ee]",
-    color: "text-[#1B5E38]",
-  },
-  {
-    title: "People First",
-    copy: "Whether it's a brand, a creator, or emerging talent — we treat every relationship as long-term. We grow when you grow.",
-    icon: Handshake,
-    bg: "bg-[#fdf3e3]",
-    color: "text-[#D4922A]",
-  },
-  {
-    title: "Honest & Transparent",
-    copy: "We tell you what you need to hear, not what you want to hear. That honesty is what builds lasting trust — and compounding results.",
-    icon: Search,
-    bg: "bg-[#dbeafe]",
-    color: "text-[#2563EB]",
-  },
-  {
-    title: "Bias Toward Action",
-    copy: "We don't wait for perfect conditions. We ship, measure, refine, and ship again — because momentum beats perfection.",
-    icon: Zap,
-    bg: "bg-[#fef3c7]",
-    color: "text-[#D97706]",
-  },
-  {
-    title: "Built for the Long Run",
-    copy: "Quick wins are nice. Sustainable search, brand, and conversion systems are what we actually build for every client.",
-    icon: Sprout,
-    bg: "bg-[#f0fdf4]",
-    color: "text-[#1B5E38]",
-  },
-  {
-    title: "Quality Without Compromise",
-    copy: "We hold the bar high — on strategy, on creative craft, and on engineering speed. If it's not great, it doesn't go out.",
-    icon: Sparkles,
-    bg: "bg-[#fce7f3]",
-    color: "text-[#DB2777]",
-  },
-] as const;
-
-const JOURNEY_STEPS = [
-  {
-    step: "01",
-    phase: "Phase 01 — The Gap",
-    title: "Spotting What Brands Were Missing",
-    copy: "Too many ambitious businesses had strong products yet lacked cohesive search visibility, story-led creative, and high-converting digital flagships.",
-    side: "left" as const,
-  },
-  {
-    step: "02",
-    phase: "Phase 02 — Unified Stack",
-    title: "Merging Creative & Performance",
-    copy: "Innovate X Digital combined SEO, Google & YouTube Ads, brand design, and modern web development into one accountable growth studio in Hyderabad.",
-    side: "right" as const,
-  },
-  {
-    step: "03",
-    phase: "Phase 03 — Ecosystem",
-    title: "Creator & Talent Integration",
-    copy: "Launching our Creator Program and Talent Roster to bridge real creative operators, storytellers, and video editors directly with growing brands.",
-    side: "left" as const,
-  },
-  {
-    step: "04",
-    phase: "Present — Scaling Impact",
-    title: "Compounding Digital Growth",
-    copy: "Partnering with businesses across Healthcare, F&B, Women & Fashion, B2B, and Consumer Brands across India and remotely worldwide.",
-    side: "right" as const,
-    gold: true,
-  },
-] as const;
-
-const TESTIMONIAL_SLOTS = [
-  {
-    quote:
-      "Placeholder for verified hospitality review — replace with real client feedback on reels, brand storytelling, and weekend customer volume.",
-    name: "Verified Hospitality Client",
-    role: "Food & Beverage Partner",
-    icon: Utensils,
-    bg: "bg-[#eaf4ee]",
-    color: "text-[#1B5E38]",
-  },
-  {
-    quote:
-      "Placeholder for verified healthcare practitioner review — replace with real client feedback on search authority and inbound patient appointments.",
-    name: "Verified Medical Brand",
-    role: "Healthcare & Clinic Partner",
-    icon: Stethoscope,
-    bg: "bg-[#fdf3e3]",
-    color: "text-[#D4922A]",
-  },
-  {
-    quote:
-      "Placeholder for verified fashion & D2C brand review — replace with real client feedback on visual identity, campaign creative, and online orders.",
-    name: "Verified Fashion Label",
-    role: "Women's Fashion & D2C",
-    icon: Sparkles,
-    bg: "bg-[#dbeafe]",
-    color: "text-[#2563EB]",
-  },
-  {
-    quote:
-      "Placeholder for verified enterprise & web client review — replace with real feedback on Next.js flagship performance and lead pipeline.",
-    name: "Verified Enterprise Partner",
-    role: "B2B & Digital Growth",
-    icon: Building2,
-    bg: "bg-[#f3e8ff]",
-    color: "text-[#7C3AED]",
-  },
+const VALUE_ICONS = [
+  { icon: Lightbulb, bg: "bg-[#eaf4ee]", color: "text-[#1B5E38]" },
+  { icon: Sparkles, bg: "bg-[#fdf3e3]", color: "text-[#D4922A]" },
+  { icon: ShieldCheck, bg: "bg-[#dbeafe]", color: "text-[#2563EB]" },
+  { icon: Award, bg: "bg-[#fce7f3]", color: "text-[#DB2777]" },
+  { icon: TrendingUp, bg: "bg-[#f0fdf4]", color: "text-[#1B5E38]" },
 ] as const;
 
 export default function AboutPage() {
@@ -144,13 +44,13 @@ export default function AboutPage() {
       <main id="main-content">
         <PageHeader
           breadcrumb="About Us"
-          titlePrefix="Where Ambition"
+          titlePrefix="We Build Brands"
           titleBreak
-          titleItalic="Meets Craft"
-          description="We're not a typical content or marketing agency. We're a bridge — between talent and opportunity, between creativity and commerce, between ideas and measurable impact."
+          titleItalic="That Move"
+          description="Strategy × Creativity × Technology × Performance — helping startups, SMEs, enterprises, entrepreneurs, creators, doctors, and CEOs establish a powerful digital presence."
         />
 
-        {/* ABOUT AGENCY */}
+        {/* WHO WE ARE & MISSION */}
         <section id="about-agency" className="bg-white py-24">
           <div className="mx-auto max-w-[1180px] px-7">
             <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-16">
@@ -161,34 +61,44 @@ export default function AboutPage() {
                     <span>Who We Are</span>
                   </div>
 
-                  <p className="font-[family-name:var(--font-serif)] text-[clamp(1.6rem,2.7vw,2.2rem)] font-semibold leading-[1.3] text-[#111111]">
-                    &ldquo;We exist to close the gap between{" "}
-                    <strong className="text-[#1B5E38]">great content</strong>{" "}
-                    and{" "}
-                    <strong className="text-[#1B5E38]">
-                      real business growth.
-                    </strong>
+                  <p className="font-[family-name:var(--font-serif)] text-[clamp(1.65rem,2.7vw,2.25rem)] font-semibold leading-[1.3] text-[#111111]">
+                    &ldquo;We believe every brand has a{" "}
+                    <strong className="text-[#1B5E38]">story</strong>. We make
+                    sure the{" "}
+                    <strong className="text-[#1B5E38]">world hears it.</strong>
                     &rdquo;
                   </p>
 
                   <div className="mt-6 space-y-4 text-[0.98rem] leading-[1.82] text-[#6b7280]">
                     <p>
-                      Innovate X Digital was built on a clear observation:
-                      ambitious brands don&apos;t lack good products — they lack
-                      the unified bridge connecting creative storytelling, search
-                      authority, and modern digital infrastructure.
+                      Innovate X Digital is a full-service digital marketing and
+                      personal branding agency helping startups, SMEs,
+                      enterprises, entrepreneurs, creators, doctors, CEOs, and
+                      professionals establish a powerful digital presence.
                     </p>
                     <p>
-                      Too many businesses invest in ads without compelling
-                      creative, or publish content with zero conversion path. Too
-                      many creators earn attention without knowing how to build a
-                      structured business.
+                      Our approach combines strategic thinking, compelling
+                      storytelling, creative excellence, and performance
+                      marketing to create measurable business growth.
                     </p>
-                    <p>
-                      Based in Kothaguda, Hyderabad, we unite strategy, design,
-                      production, performance marketing, and web engineering to
-                      solve that gap end-to-end.
-                    </p>
+                  </div>
+
+                  {/* Our Mission Box */}
+                  <div className="mt-8 rounded-[20px] border border-[#e5e7eb] bg-[#f7f8f6] p-7">
+                    <div className="mb-3 font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.14em] text-[#1B5E38]">
+                      Our Mission &middot; Turning Ambition Into Momentum
+                    </div>
+                    <ul className="space-y-2.5">
+                      {MISSION_POINTS.map((point) => (
+                        <li
+                          key={point}
+                          className="flex items-start gap-2.5 text-[0.92rem] font-medium text-[#111111]"
+                        >
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#1B5E38]" />
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 </div>
               </Reveal>
@@ -198,39 +108,53 @@ export default function AboutPage() {
                   <div className="grid grid-cols-3 gap-4">
                     <div className="rounded-xl border border-[#e5e7eb] bg-white p-5 text-center shadow-sm">
                       <strong className="block font-[family-name:var(--font-serif)] text-3xl font-bold text-[#1B5E38]">
-                        6+
+                        +180
                       </strong>
                       <span className="mt-1 block text-xs font-medium text-[#6b7280]">
-                        Core Capabilities
+                        Happy Clients
                       </span>
                     </div>
                     <div className="rounded-xl border border-[#e5e7eb] bg-white p-5 text-center shadow-sm">
                       <strong className="block font-[family-name:var(--font-serif)] text-3xl font-bold text-[#1B5E38]">
-                        4
+                        +11
                       </strong>
                       <span className="mt-1 block text-xs font-medium text-[#6b7280]">
-                        Focus Verticals
+                        Years Experience
                       </span>
                     </div>
                     <div className="rounded-xl border border-[#e5e7eb] bg-white p-5 text-center shadow-sm">
                       <strong className="block font-[family-name:var(--font-serif)] text-3xl font-bold text-[#1B5E38]">
-                        100%
+                        15
                       </strong>
                       <span className="mt-1 block text-xs font-medium text-[#6b7280]">
-                        Outcome Driven
+                        Industries Served
                       </span>
                     </div>
                   </div>
 
-                  <div className="mt-6 rounded-[20px] border-l-4 border-[#1B5E38] bg-[#f4faf6] p-7">
-                    <p className="text-[0.95rem] italic leading-[1.75] text-[#111111]">
-                      &ldquo;Every brand has a story worth telling. Every
-                      creator has a business worth building. Every talented
-                      person deserves a door that opens.&rdquo;
-                    </p>
-                    <span className="mt-3 block font-[family-name:var(--font-mono)] text-[0.78rem] font-semibold text-[#1B5E38]">
-                      &mdash; The Innovate X Digital Operating Principle
-                    </span>
+                  {/* Results We Focus On (Slide 10) */}
+                  <div className="mt-6 rounded-[20px] border-[1.5px] border-[#e5e7eb] bg-white p-7 shadow-sm">
+                    <div className="mb-4 flex items-center justify-between">
+                      <span className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.14em] text-[#1B5E38]">
+                        Results We Focus On
+                      </span>
+                      <span className="font-[family-name:var(--font-mono)] text-[0.68rem] text-[#D4922A]">
+                        Creative Output &middot; Business Outcomes
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                      {RESULTS_WE_FOCUS_ON.map((res) => (
+                        <div
+                          key={res.code}
+                          className="flex items-center gap-2.5 rounded-xl bg-[#f4faf6] px-3.5 py-2.5 text-[0.84rem] font-semibold text-[#111111]"
+                        >
+                          <span className="font-[family-name:var(--font-mono)] text-xs font-bold text-[#1B5E38]">
+                            {res.code}
+                          </span>
+                          <span>{res.title}</span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </Reveal>
@@ -238,44 +162,49 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* SIX VALUES */}
+        {/* FIVE CORE VALUES (Slide 9) */}
         <section id="values" className="bg-[#f7f8f6] py-24">
           <div className="mx-auto max-w-[1180px] px-7">
             <Reveal>
               <div className="mx-auto mb-14 max-w-[640px] text-center">
                 <div className="mb-[18px] inline-flex items-center gap-2 rounded-full bg-[#eaf4ee] px-3.5 py-1.5 font-[family-name:var(--font-mono)] text-[0.72rem] font-semibold uppercase tracking-[0.15em] text-[#1B5E38]">
                   <span className="h-[5px] w-[5px] rounded-full bg-[#D4922A]" />
-                  <span>What We Stand For</span>
+                  <span>Built to Adapt &middot; Ready to Scale</span>
                 </div>
 
                 <h2 className="font-[family-name:var(--font-serif)] text-[clamp(2rem,3.5vw,3rem)] font-semibold leading-[1.18] text-[#111111]">
-                  Six Values That{" "}
-                  <span className="gradient-text">Drive Everything</span>
+                  Our Core <span className="gradient-text">Values</span>
                 </h2>
 
                 <p className="mt-3.5 text-[1.02rem] leading-[1.78] text-[#6b7280]">
-                  These aren&apos;t words on a wall. They&apos;re how we actually
-                  show up — for every brand, creator, and talent we work with.
+                  The operating principles behind every brand identity, personal
+                  brand, campaign, and digital product we ship.
                 </p>
               </div>
             </Reveal>
 
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {VALUES.map((item, idx) => {
-                const Icon = item.icon;
+              {CORE_VALUES.map((item, idx) => {
+                const style = VALUE_ICONS[idx % VALUE_ICONS.length];
+                const Icon = style.icon;
                 return (
-                  <Reveal key={item.title} delay={0.05 * idx}>
+                  <Reveal key={item.code} delay={0.05 * idx}>
                     <div className="h-full rounded-[20px] border-[1.5px] border-[#e5e7eb] bg-white p-8 transition-all duration-200 hover:-translate-y-1 hover:border-[#1B5E38] hover:shadow-[0_8px_32px_rgba(0,0,0,0.09)]">
-                      <div
-                        className={`mb-5 flex h-12 w-12 items-center justify-center rounded-xl ${item.bg} ${item.color}`}
-                      >
-                        <Icon className="h-5 w-5" />
+                      <div className="mb-5 flex items-center justify-between">
+                        <div
+                          className={`flex h-12 w-12 items-center justify-center rounded-xl ${style.bg} ${style.color}`}
+                        >
+                          <Icon className="h-5 w-5" />
+                        </div>
+                        <span className="font-[family-name:var(--font-mono)] text-xs font-bold text-[#1B5E38]">
+                          {item.code}
+                        </span>
                       </div>
                       <h3 className="text-lg font-bold text-[#111111]">
                         {item.title}
                       </h3>
                       <p className="mt-2.5 text-[0.9rem] leading-[1.7] text-[#6b7280]">
-                        {item.copy}
+                        {item.description}
                       </p>
                     </div>
                   </Reveal>
@@ -285,83 +214,33 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* OUR JOURNEY TIMELINE */}
-        <section id="our-journey" className="bg-white py-24">
+        {/* WHY CHOOSE US (Slide 13) */}
+        <section id="why-choose-us" className="bg-[#0d3320] py-24 text-white">
           <div className="mx-auto max-w-[1180px] px-7">
             <Reveal>
-              <div className="mx-auto mb-16 max-w-[640px] text-center">
-                <div className="mb-[18px] inline-flex items-center gap-2 rounded-full bg-[#eaf4ee] px-3.5 py-1.5 font-[family-name:var(--font-mono)] text-[0.72rem] font-semibold uppercase tracking-[0.15em] text-[#1B5E38]">
+              <div className="mx-auto mb-14 max-w-[660px] text-center">
+                <div className="mb-[18px] inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 font-[family-name:var(--font-mono)] text-[0.72rem] font-semibold uppercase tracking-[0.15em] text-white/85">
                   <span className="h-[5px] w-[5px] rounded-full bg-[#D4922A]" />
-                  <span>Our Journey</span>
+                  <span>Not Another Agency &middot; A Growth Partner</span>
                 </div>
 
-                <h2 className="font-[family-name:var(--font-serif)] text-[clamp(2rem,3.5vw,3rem)] font-semibold leading-[1.18] text-[#111111]">
-                  From Idea to <span className="gradient-text">Impact</span>
+                <h2 className="font-[family-name:var(--font-serif)] text-[clamp(2rem,3.5vw,3rem)] font-semibold leading-[1.18] text-white">
+                  Why Brands Choose{" "}
+                  <em className="italic text-[#D4922A]">Innovate X Digital</em>
                 </h2>
-
-                <p className="mt-3.5 text-[1.02rem] leading-[1.78] text-[#6b7280]">
-                  Every agency has a founding story. Ours is about seeing a
-                  problem — and deciding to solve it systematically.
-                </p>
               </div>
             </Reveal>
 
-            <div className="relative space-y-8 md:space-y-10">
-              <div
-                aria-hidden="true"
-                className="absolute inset-y-4 left-1/2 hidden w-px -translate-x-1/2 bg-[#e5e7eb] md:block"
-              />
-
-              {JOURNEY_STEPS.map((item, idx) => (
-                <Reveal key={item.step} delay={0.06 * idx}>
-                  <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-[1fr_56px_1fr]">
-                    {item.side === "left" ? (
-                      <>
-                        <div className="rounded-[20px] border-[1.5px] border-[#e5e7eb] bg-white p-7 shadow-sm md:text-right">
-                          <div className="mb-2 font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.1em] text-[#1B5E38]">
-                            {item.phase}
-                          </div>
-                          <h3 className="mb-2 text-[1.05rem] font-bold text-[#111111]">
-                            {item.title}
-                          </h3>
-                          <p className="text-[0.87rem] leading-[1.7] text-[#6b7280]">
-                            {item.copy}
-                          </p>
-                        </div>
-                        <div className="hidden justify-center md:flex">
-                          <div className="flex h-11 w-11 items-center justify-center rounded-full border-4 border-white bg-[#1B5E38] font-[family-name:var(--font-mono)] text-xs font-bold text-white shadow-[0_0_0_2px_#1B5E38]">
-                            {item.step}
-                          </div>
-                        </div>
-                        <div className="hidden md:block" />
-                      </>
-                    ) : (
-                      <>
-                        <div className="hidden md:block" />
-                        <div className="hidden justify-center md:flex">
-                          <div
-                            className={`flex h-11 w-11 items-center justify-center rounded-full border-4 border-white font-[family-name:var(--font-mono)] text-xs font-bold text-white ${
-                              "gold" in item && item.gold
-                                ? "bg-[#D4922A] shadow-[0_0_0_2px_#D4922A]"
-                                : "bg-[#1B5E38] shadow-[0_0_0_2px_#1B5E38]"
-                            }`}
-                          >
-                            {item.step}
-                          </div>
-                        </div>
-                        <div className="rounded-[20px] border-[1.5px] border-[#e5e7eb] bg-white p-7 shadow-sm">
-                          <div className="mb-2 font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.1em] text-[#1B5E38]">
-                            {item.phase}
-                          </div>
-                          <h3 className="mb-2 text-[1.05rem] font-bold text-[#111111]">
-                            {item.title}
-                          </h3>
-                          <p className="text-[0.87rem] leading-[1.7] text-[#6b7280]">
-                            {item.copy}
-                          </p>
-                        </div>
-                      </>
-                    )}
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {WHY_CHOOSE_US.map((reason, idx) => (
+                <Reveal key={reason.code} delay={0.04 * idx}>
+                  <div className="flex items-center gap-3.5 rounded-2xl border border-white/12 bg-white/[0.05] p-5 transition-colors hover:border-[#4ade80]/50 hover:bg-white/[0.09]">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1B5E38] font-[family-name:var(--font-mono)] text-xs font-bold text-[#4ade80]">
+                      {reason.code}
+                    </span>
+                    <span className="text-[0.92rem] font-semibold text-white">
+                      {reason.title}
+                    </span>
                   </div>
                 </Reveal>
               ))}
@@ -369,62 +248,89 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* TESTIMONIALS GRID */}
-        <section id="testimonials-about" className="bg-[#f7f8f6] py-24">
+        {/* ALL 21 CLIENTS SHOWCASE (Slide 11 + Portfolio PDF) */}
+        <section id="our-clients-about" className="bg-white py-24">
           <div className="mx-auto max-w-[1180px] px-7">
             <Reveal>
-              <div className="mx-auto mb-14 max-w-[640px] text-center">
+              <div className="mx-auto mb-14 max-w-[660px] text-center">
                 <div className="mb-[18px] inline-flex items-center gap-2 rounded-full bg-[#eaf4ee] px-3.5 py-1.5 font-[family-name:var(--font-mono)] text-[0.72rem] font-semibold uppercase tracking-[0.15em] text-[#1B5E38]">
                   <span className="h-[5px] w-[5px] rounded-full bg-[#D4922A]" />
-                  <span>What They Say</span>
+                  <span>Endless Brands &middot; Endless Stories</span>
                 </div>
 
                 <h2 className="font-[family-name:var(--font-serif)] text-[clamp(2rem,3.5vw,3rem)] font-semibold leading-[1.18] text-[#111111]">
-                  The Results Speak{" "}
-                  <span className="gradient-text">For Themselves</span>
+                  Our Client <span className="gradient-text">Portfolio</span>
                 </h2>
+
+                <p className="mt-3.5 text-[1.02rem] leading-[1.78] text-[#6b7280]">
+                  21 featured brands from our 180+ client partnerships across
+                  Hyderabad, India, and international markets.
+                </p>
               </div>
             </Reveal>
 
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              {TESTIMONIAL_SLOTS.map((item, idx) => {
-                const Icon = item.icon;
-                return (
-                  <Reveal key={item.name} delay={0.05 * idx}>
-                    <div className="flex h-full flex-col rounded-[20px] border-[1.5px] border-[#e5e7eb] bg-white px-8 py-8 transition-all duration-200 hover:-translate-y-1 hover:border-[#1B5E38] hover:shadow-[0_8px_32px_rgba(0,0,0,0.09)]">
-                      <div className="mb-3.5 text-[0.82rem] text-[#D4922A]">
-                        &#9733;&#9733;&#9733;&#9733;&#9733;
-                      </div>
-                      <p className="mb-6 flex-grow text-[0.95rem] italic leading-[1.82] text-[#444444]">
-                        {item.quote}
-                      </p>
-                      <div className="mt-auto flex items-center gap-3.5">
-                        <div
-                          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${item.bg} ${item.color}`}
-                        >
-                          <Icon className="h-5 w-5" />
-                        </div>
-                        <div>
-                          <div className="text-[0.9rem] font-bold text-[#111111]">
-                            {item.name}
-                          </div>
-                          <div className="text-[0.76rem] text-[#6b7280]">
-                            {item.role}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </Reveal>
-                );
-              })}
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7">
+              {CLIENTS.map((client) => (
+                <div
+                  key={client.id}
+                  className="flex flex-col items-center rounded-2xl border border-[#e5e7eb] bg-[#f7f8f6] p-4 text-center transition-all hover:-translate-y-1 hover:border-[#1B5E38] hover:bg-white hover:shadow-md"
+                >
+                  <div className="relative mb-3 h-16 w-16 overflow-hidden rounded-full border-2 border-[#1B5E38]/25 bg-white shadow-sm">
+                    <Image
+                      src={client.logo}
+                      alt={client.name}
+                      fill
+                      sizes="64px"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="line-clamp-1 text-xs font-bold text-[#111111]">
+                    {client.name}
+                  </div>
+                  <div className="mt-0.5 line-clamp-1 text-[10px] text-[#6b7280]">
+                    {client.industry}
+                  </div>
+                  <div className="mt-2 flex items-center justify-center gap-1.5">
+                    {client.website && (
+                      <a
+                        href={client.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${client.name} website`}
+                        className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#eaf4ee] text-[#1B5E38] transition-colors hover:bg-[#1B5E38] hover:text-white"
+                      >
+                        <Globe className="h-3 w-3" />
+                      </a>
+                    )}
+                    {client.instagramUrl && (
+                      <a
+                        href={client.instagramUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${client.name} Instagram`}
+                        className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#fdf3e3] text-[#b87a22] transition-colors hover:bg-[#D4922A] hover:text-white"
+                      >
+                        <Instagram className="h-3 w-3" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              ))}
             </div>
 
-            <div className="mt-12 text-center">
+            <div className="mt-12 flex flex-wrap justify-center gap-3.5">
+              <Link
+                href="/#our-clients"
+                className="inline-flex items-center gap-2 rounded-[9px] border-2 border-[#1B5E38] bg-transparent px-6 py-3 text-[0.9rem] font-semibold text-[#1B5E38] transition-all hover:bg-[#1B5E38] hover:text-white"
+              >
+                <span>View Detailed Client Cards</span>
+                <ExternalLink className="h-4 w-4" />
+              </Link>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 rounded-[9px] border-2 border-[#1B5E38] bg-[#1B5E38] px-7 py-3 text-[0.9rem] font-semibold text-white shadow-[0_4px_14px_rgba(27,94,56,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#133f28]"
+                className="inline-flex items-center gap-2 rounded-[9px] border-2 border-[#D4922A] bg-[#D4922A] px-7 py-3 text-[0.9rem] font-semibold text-white shadow-[0_4px_14px_rgba(212,146,42,0.24)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#b87a22]"
               >
-                Work With Us &rarr;
+                <span>Let&apos;s Build Something Extraordinary &rarr;</span>
               </Link>
             </div>
           </div>
