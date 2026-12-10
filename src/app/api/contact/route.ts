@@ -2,8 +2,7 @@ import { NextResponse } from "next/server";
 import {
   buildEmailTemplate,
   buildUserConfirmationTemplate,
-  sendAgencyEmail,
-  sendUserConfirmationEmail,
+  sendDualEmails,
 } from "@/lib/email";
 import {
   NO_STORE_HEADERS,
@@ -188,8 +187,12 @@ export async function POST(request: Request) {
       `${SITE_CONFIG.phone} | ${SITE_CONFIG.email}`,
     ].join("\n");
 
-    const [agencyDelivery, userDelivery] = await Promise.all([
-      sendAgencyEmail({
+    const {
+      agency: agencyDelivery,
+      user: userDelivery,
+      smtpConfigured,
+    } = await sendDualEmails(
+      {
         subject: `[Innovate X Digital] ${inquiryType} from ${name} (${referenceId})`,
         replyTo: email,
         text: agencyText,
@@ -202,35 +205,54 @@ export async function POST(request: Request) {
           Category: company || "General",
           Message: message,
         },
-      }),
-      sendUserConfirmationEmail({
+      },
+      {
         to: email,
         subject: `We've Received Your Inquiry — Innovate X Digital (${referenceId})`,
         text: userText,
         html: userHtml,
-      }),
-    ]);
+      }
+    );
 
     console.info("[Innovate X Digital · Contact Inquiry]", {
       referenceId,
       inquiryType,
       name,
       email,
+      smtpConfigured,
       agencyProvider: agencyDelivery.provider,
       agencyDelivered: agencyDelivery.delivered,
+      agencyError: agencyDelivery.error,
       userConfirmationProvider: userDelivery.provider,
       userConfirmationDelivered: userDelivery.delivered,
+      userError: userDelivery.error,
       receivedAt: receivedAtIso,
     });
+
+    if (!agencyDelivery.delivered && !userDelivery.delivered) {
+      return NextResponse.json(
+        {
+          ok: false,
+          referenceId,
+          smtpConfigured,
+          error: smtpConfigured
+            ? `Email delivery failed (${agencyDelivery.error || "SMTP error"}). Please call or WhatsApp us at ${SITE_CONFIG.phone}.`
+            : `Email service environment variables (SMTP_USER & SMTP_PASS) are not active on this Vercel deployment yet. Please add them in Vercel Settings → Environment Variables for Production & Preview and redeploy, or contact us at ${SITE_CONFIG.email}.`,
+        },
+        { status: 502, headers: NO_STORE_HEADERS }
+      );
+    }
 
     return NextResponse.json(
       {
         ok: true,
         referenceId,
+        smtpConfigured,
         emailDelivered: agencyDelivery.delivered,
         confirmationSent: userDelivery.delivered,
-        message:
-          "Message received! We've sent a confirmation email to your inbox and our team will respond within 1–2 working days (Mon–Sat, 10 AM – 6 PM IST).",
+        message: userDelivery.delivered
+          ? "Message received! We've sent a confirmation email to your inbox and our team will respond within 1–2 working days (Mon–Sat, 10 AM – 6 PM IST)."
+          : "Message received by our team! We will respond within 1–2 working days (Mon–Sat, 10 AM – 6 PM IST).",
       },
       { status: 200, headers: NO_STORE_HEADERS }
     );

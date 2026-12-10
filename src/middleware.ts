@@ -53,10 +53,19 @@ export function middleware(request: NextRequest) {
     }
 
     const origin = request.headers.get("origin");
-    const host = request.headers.get("host");
-    if (origin && host) {
+    const allowedHosts = new Set(
+      [
+        request.headers.get("host"),
+        request.headers.get("x-forwarded-host"),
+        request.nextUrl.host,
+      ]
+        .filter(Boolean)
+        .map((h) => h!.split(",")[0].trim().toLowerCase())
+    );
+    if (origin && allowedHosts.size > 0) {
       try {
-        if (new URL(origin).host !== host) {
+        const originHost = new URL(origin).host.toLowerCase();
+        if (!allowedHosts.has(originHost)) {
           return NextResponse.json(
             { ok: false, error: "Forbidden cross-origin request." },
             { status: 403, headers: { "Cache-Control": "no-store" } }

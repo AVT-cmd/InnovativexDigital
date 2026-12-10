@@ -2,8 +2,7 @@ import { NextResponse } from "next/server";
 import {
   buildEmailTemplate,
   buildUserConfirmationTemplate,
-  sendAgencyEmail,
-  sendUserConfirmationEmail,
+  sendDualEmails,
 } from "@/lib/email";
 import {
   NO_STORE_HEADERS,
@@ -171,8 +170,12 @@ export async function POST(request: Request) {
       `${SITE_CONFIG.phone} | ${SITE_CONFIG.email}`,
     ].join("\n");
 
-    const [agencyDelivery, userDelivery] = await Promise.all([
-      sendAgencyEmail({
+    const {
+      agency: agencyDelivery,
+      user: userDelivery,
+      smtpConfigured,
+    } = await sendDualEmails(
+      {
         subject: `[Innovate X Creator Program] ${name} (${handle})`,
         replyTo: email,
         text: agencyText,
@@ -186,14 +189,14 @@ export async function POST(request: Request) {
           "Content Type": niche || "Not specified",
           Goals: goals,
         },
-      }),
-      sendUserConfirmationEmail({
+      },
+      {
         to: email,
         subject: `Application Received — Innovate X Digital Creator Program (${referenceId})`,
         text: userText,
         html: userHtml,
-      }),
-    ]);
+      }
+    );
 
     console.info("[Innovate X Digital · Creator Program Application]", {
       referenceId,
@@ -201,10 +204,25 @@ export async function POST(request: Request) {
       email,
       platform,
       handle,
+      smtpConfigured,
       agencyDelivered: agencyDelivery.delivered,
       userConfirmationDelivered: userDelivery.delivered,
       receivedAt: receivedAtIso,
     });
+
+    if (!agencyDelivery.delivered && !userDelivery.delivered) {
+      return NextResponse.json(
+        {
+          ok: false,
+          referenceId,
+          smtpConfigured,
+          error: smtpConfigured
+            ? `Email delivery failed (${agencyDelivery.error || "SMTP error"}). Please try again or email ${SITE_CONFIG.email}.`
+            : `Email service environment variables (SMTP_USER & SMTP_PASS) are not active on this deployment yet. Please add them in Vercel Settings → Environment Variables and redeploy.`,
+        },
+        { status: 502, headers: NO_STORE_HEADERS }
+      );
+    }
 
     return NextResponse.json(
       {

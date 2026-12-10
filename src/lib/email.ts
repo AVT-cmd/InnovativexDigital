@@ -48,8 +48,18 @@ function getSmtpTransporter() {
         user: smtpUser,
         pass: smtpPass,
       },
+      connectionTimeout: 10_000,
+      greetingTimeout: 10_000,
+      socketTimeout: 15_000,
     }),
   };
+}
+
+export function isSmtpConfigured(): boolean {
+  return Boolean(
+    process.env.SMTP_USER?.trim() &&
+      process.env.SMTP_PASS?.replace(/\s+/g, "").trim()
+  );
 }
 
 /**
@@ -419,4 +429,76 @@ export async function sendUserConfirmationEmail(
     provider: "log-only",
     error: "SMTP_USER/SMTP_PASS or RESEND_API_KEY not configured",
   };
+}
+
+/**
+ * Sends both the internal agency notification AND the branded user confirmation
+ * over a single shared Gmail SMTP connection (preventing concurrent login throttling).
+ */
+export async function sendDualEmails(
+  agencyParams: SendAgencyEmailParams,
+  userParams: SendUserConfirmationParams
+): Promise<{
+  agency: EmailDeliveryResult;
+  user: EmailDeliveryResult;
+  smtpConfigured: boolean;
+}> {
+  const receiver =
+    process.env.CONTACT_RECEIVER_EMAIL?.trim() || SITE_CONFIG.email;
+  const smtp = getSmtpTransporter();
+
+  if (smtp) {
+    let agency: EmailDeliveryResult = {
+      delivered: false,
+      provider: "smtp",
+    };
+    let user: EmailDeliveryResult = {
+      delivered: false,
+      provider: "smtp",
+    };
+
+    try {
+      await smtp.transporter.sendMail({
+        from: `"${SITE_CONFIG.name} Website" <${smtp.smtpUser}>`,
+        to: receiver,
+        replyTo: agencyParams.replyTo,
+        subject: agencyParams.subject,
+        text: agencyParams.text,
+        html: agencyParams.html,
+      });
+      agency = { delivered: true, provider: "smtp" };
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "Agency SMTP failed";
+      console.error("[Email Service · Dual Agency SMTP Error]", msg);
+      agency = { delivered: false, provider: "smtp", error: msg };
+    }
+
+    try {
+      await smtp.transporter.sendMail({
+        from: `"${SITE_CONFIG.name}" <${smtp.smtpUser}>`,
+        to: userParams.to,
+        replyTo: receiver,
+        subject: userParams.subject,
+        text: userParams.text,
+        html: userParams.html,
+      });
+      user = { delivered: true, provider: "smtp" };
+    } catch (err) {
+      const msg =
+        err instanceof Error ? err.message : "User confirmation SMTP failed";
+      console.error("[Email Service · Dual User SMTP Error]", msg);
+      user = { delivered: false, provider: "smtp", error: msg };
+    }
+
+    smtp.transporter.close();
+    return { agency, user, smtpConfigured: true };
+  }
+
+  // Fallback if SMTP_USER / SMTP_PASS are not set in this environment
+  const [agency, user] = await Promise.all([
+    sendAgencyEmail(agencyParams),
+    sendUserConfirmationEmail(userParams),
+  ]);
+
+  return { agency, user, smtpConfigured: false };
 }

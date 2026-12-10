@@ -92,11 +92,15 @@ export function validateJsonMutationRequest(
   }
 
   const origin = request.headers.get("origin");
-  const host = request.headers.get("host");
-  if (origin && host) {
+  const allowedHosts = new Set(
+    [request.headers.get("host"), request.headers.get("x-forwarded-host")]
+      .filter(Boolean)
+      .map((h) => h!.split(",")[0].trim().toLowerCase())
+  );
+  if (origin && allowedHosts.size > 0) {
     try {
-      const originHost = new URL(origin).host;
-      if (originHost !== host) {
+      const originHost = new URL(origin).host.toLowerCase();
+      if (!allowedHosts.has(originHost)) {
         return {
           ok: false,
           status: 403,

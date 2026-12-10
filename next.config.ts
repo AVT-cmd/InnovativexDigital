@@ -11,7 +11,7 @@ const cspDirectives = [
   "font-src 'self' https://fonts.gstatic.com data:",
   "img-src 'self' data: blob: https:",
   "media-src 'self' https://assets.mixkit.co data: blob:",
-  "connect-src 'self'",
+  "connect-src 'self' https://vercel.com",
   "frame-src 'self' https://www.google.com https://maps.google.com",
   "frame-ancestors 'none'",
   "object-src 'none'",
