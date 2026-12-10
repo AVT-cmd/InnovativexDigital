@@ -1,5 +1,10 @@
 import { NextResponse } from "next/server";
-import { buildEmailTemplate, sendAgencyEmail } from "@/lib/email";
+import {
+  buildEmailTemplate,
+  buildUserConfirmationTemplate,
+  sendAgencyEmail,
+  sendUserConfirmationEmail,
+} from "@/lib/email";
 import {
   NO_STORE_HEADERS,
   checkRateLimit,
@@ -9,6 +14,7 @@ import {
   sanitizeText,
   validateJsonMutationRequest,
 } from "@/lib/security";
+import { SITE_CONFIG } from "@/lib/site-data";
 
 export const runtime = "nodejs";
 
@@ -48,29 +54,57 @@ export async function POST(request: Request) {
     }
 
     const referenceId = generateReferenceId("IXN");
-    const subscribedAt = new Date().toISOString();
+    const now = new Date();
+    const subscribedAt = now.toISOString();
+    const subscribedIst = now.toLocaleString("en-IN", {
+      timeZone: "Asia/Kolkata",
+      dateStyle: "medium",
+      timeStyle: "short",
+    });
 
-    const html = buildEmailTemplate({
+    const agencyHtml = buildEmailTemplate({
       badge: "Newsletter Subscription",
       heading: "New Subscriber",
       referenceId,
       rows: [
         { label: "Subscriber Email", value: email },
-        { label: "Subscribed At", value: subscribedAt },
+        { label: "Subscribed (IST)", value: subscribedIst },
       ],
     });
 
-    await sendAgencyEmail({
-      subject: `[Innovate X Digital] New Newsletter Subscriber: ${email}`,
-      replyTo: email,
-      text: `New newsletter subscriber: ${email} (${subscribedAt})`,
-      html,
-      fields: {
-        Reference: referenceId,
-        Subscriber: email,
-        "Subscribed At": subscribedAt,
-      },
+    const userHtml = buildUserConfirmationTemplate({
+      recipientName: "There",
+      badge: "Newsletter Confirmed",
+      headline: "Welcome to Innovate X Digital",
+      introText:
+        "You're officially subscribed! Expect actionable digital growth strategies, personal branding playbooks, and creative marketing insights directly from our Hyderabad studio.",
+      referenceId,
+      summaryRows: [
+        { label: "Subscription ID", value: referenceId },
+        { label: "Email", value: email },
+        { label: "Subscribed On", value: `${subscribedIst} IST` },
+      ],
     });
+
+    await Promise.all([
+      sendAgencyEmail({
+        subject: `[Innovate X Digital] New Newsletter Subscriber: ${email}`,
+        replyTo: email,
+        text: `New newsletter subscriber: ${email} (${subscribedIst} IST)`,
+        html: agencyHtml,
+        fields: {
+          Reference: referenceId,
+          Subscriber: email,
+          "Subscribed At": subscribedAt,
+        },
+      }),
+      sendUserConfirmationEmail({
+        to: email,
+        subject: `Welcome to ${SITE_CONFIG.name} — Subscription Confirmed`,
+        text: `Welcome to ${SITE_CONFIG.name}! You're subscribed with ${email}.`,
+        html: userHtml,
+      }),
+    ]);
 
     console.info("[Innovate X Digital · Newsletter Subscription]", {
       email,
@@ -81,7 +115,7 @@ export async function POST(request: Request) {
       {
         ok: true,
         message:
-          "Subscribed! You'll receive growth insights from Innovate X Digital.",
+          "Subscribed! Check your inbox for your welcome confirmation from Innovate X Digital.",
       },
       { status: 200, headers: NO_STORE_HEADERS }
     );

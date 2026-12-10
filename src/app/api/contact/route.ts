@@ -1,5 +1,10 @@
 import { NextResponse } from "next/server";
-import { buildEmailTemplate, sendAgencyEmail } from "@/lib/email";
+import {
+  buildEmailTemplate,
+  buildUserConfirmationTemplate,
+  sendAgencyEmail,
+  sendUserConfirmationEmail,
+} from "@/lib/email";
 import {
   NO_STORE_HEADERS,
   checkRateLimit,
@@ -9,6 +14,7 @@ import {
   sanitizeText,
   validateJsonMutationRequest,
 } from "@/lib/security";
+import { SITE_CONFIG } from "@/lib/site-data";
 
 export const runtime = "nodejs";
 
@@ -108,9 +114,16 @@ export async function POST(request: Request) {
     }
 
     const referenceId = generateReferenceId("IXD");
-    const receivedAt = new Date().toISOString();
+    const now = new Date();
+    const receivedAtIso = now.toISOString();
+    const receivedAtIst = now.toLocaleString("en-IN", {
+      timeZone: "Asia/Kolkata",
+      dateStyle: "medium",
+      timeStyle: "short",
+    });
 
-    const html = buildEmailTemplate({
+    // 1. Internal notification email to Innovate X Digital
+    const agencyHtml = buildEmailTemplate({
       badge: "New Website Inquiry",
       heading: `${inquiryType} — ${name}`,
       referenceId,
@@ -119,18 +132,18 @@ export async function POST(request: Request) {
         { label: "Email Address", value: email },
         { label: "Enquiry Type", value: inquiryType },
         ...(company ? [{ label: "Category / Role", value: company }] : []),
-        { label: "Received At", value: receivedAt },
+        { label: "Submitted (IST)", value: receivedAtIst },
       ],
       messageBody: message,
     });
 
-    const text = [
+    const agencyText = [
       `New Innovate X Digital Website Inquiry (${referenceId})`,
       `Name: ${name}`,
       `Email: ${email}`,
       `Enquiry Type: ${inquiryType}`,
       company ? `Category / Role: ${company}` : "",
-      `Received At: ${receivedAt}`,
+      `Submitted (IST): ${receivedAtIst}`,
       "",
       "Message:",
       message,
@@ -138,39 +151,86 @@ export async function POST(request: Request) {
       .filter(Boolean)
       .join("\n");
 
-    const delivery = await sendAgencyEmail({
-      subject: `[Innovate X Digital] ${inquiryType} from ${name} (${referenceId})`,
-      replyTo: email,
-      text,
-      html,
-      fields: {
-        Reference: referenceId,
-        Name: name,
-        Email: email,
-        "Enquiry Type": inquiryType,
-        Category: company || "General",
-        Message: message,
-      },
+    // 2. Professional confirmation / auto-reply email to the user's entered email
+    const userHtml = buildUserConfirmationTemplate({
+      recipientName: name,
+      badge: "Inquiry Confirmation",
+      headline: "Thank You for Reaching Out to Innovate X Digital",
+      introText: `We have received your message regarding "${inquiryType}". Our team in Hyderabad is reviewing your details and will connect with you shortly with a tailored next step.`,
+      referenceId,
+      summaryRows: [
+        { label: "Reference ID", value: referenceId },
+        { label: "Enquiry Topic", value: inquiryType },
+        { label: "Submitted On", value: `${receivedAtIst} IST` },
+      ],
+      userMessage: message,
     });
+
+    const userText = [
+      `Dear ${name},`,
+      "",
+      `Thank you for contacting ${SITE_CONFIG.name}. We have received your inquiry regarding "${inquiryType}".`,
+      "",
+      `Reference ID: ${referenceId}`,
+      `Submitted On: ${receivedAtIst} IST`,
+      "",
+      "Copy of Your Message:",
+      message,
+      "",
+      "What Happens Next:",
+      "01. Our strategy team reviews your goals and requirements.",
+      "02. We respond within 1-2 working days (Mon-Sat, 10:00 AM - 6:00 PM IST).",
+      "03. For urgent queries, call or WhatsApp us at +91 8074 951 015.",
+      "",
+      `Warm regards,`,
+      `Team ${SITE_CONFIG.name}`,
+      `${SITE_CONFIG.address.full}`,
+      `${SITE_CONFIG.phone} | ${SITE_CONFIG.email}`,
+    ].join("\n");
+
+    const [agencyDelivery, userDelivery] = await Promise.all([
+      sendAgencyEmail({
+        subject: `[Innovate X Digital] ${inquiryType} from ${name} (${referenceId})`,
+        replyTo: email,
+        text: agencyText,
+        html: agencyHtml,
+        fields: {
+          Reference: referenceId,
+          Name: name,
+          Email: email,
+          "Enquiry Type": inquiryType,
+          Category: company || "General",
+          Message: message,
+        },
+      }),
+      sendUserConfirmationEmail({
+        to: email,
+        subject: `We've Received Your Inquiry — Innovate X Digital (${referenceId})`,
+        text: userText,
+        html: userHtml,
+      }),
+    ]);
 
     console.info("[Innovate X Digital · Contact Inquiry]", {
       referenceId,
       inquiryType,
       name,
       email,
-      company,
-      emailProvider: delivery.provider,
-      emailDelivered: delivery.delivered,
-      receivedAt,
+      agencyProvider: agencyDelivery.provider,
+      agencyDelivered: agencyDelivery.delivered,
+      userConfirmationProvider: userDelivery.provider,
+      userConfirmationDelivered: userDelivery.delivered,
+      receivedAt: receivedAtIso,
     });
 
     return NextResponse.json(
       {
         ok: true,
         referenceId,
-        emailDelivered: delivery.delivered,
+        emailDelivered: agencyDelivery.delivered,
+        confirmationSent: userDelivery.delivered,
         message:
-          "Message sent to innovativexdigital@gmail.com! Our team responds within 1–2 working days (Mon–Sat, 10 AM – 6 PM IST).",
+          "Message received! We've sent a confirmation email to your inbox and our team will respond within 1–2 working days (Mon–Sat, 10 AM – 6 PM IST).",
       },
       { status: 200, headers: NO_STORE_HEADERS }
     );

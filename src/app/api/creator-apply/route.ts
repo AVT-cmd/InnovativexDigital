@@ -1,5 +1,10 @@
 import { NextResponse } from "next/server";
-import { buildEmailTemplate, sendAgencyEmail } from "@/lib/email";
+import {
+  buildEmailTemplate,
+  buildUserConfirmationTemplate,
+  sendAgencyEmail,
+  sendUserConfirmationEmail,
+} from "@/lib/email";
 import {
   NO_STORE_HEADERS,
   checkRateLimit,
@@ -9,6 +14,7 @@ import {
   sanitizeText,
   validateJsonMutationRequest,
 } from "@/lib/security";
+import { SITE_CONFIG } from "@/lib/site-data";
 
 export const runtime = "nodejs";
 
@@ -99,9 +105,15 @@ export async function POST(request: Request) {
     }
 
     const referenceId = generateReferenceId("IXC");
-    const receivedAt = new Date().toISOString();
+    const now = new Date();
+    const receivedAtIso = now.toISOString();
+    const receivedAtIst = now.toLocaleString("en-IN", {
+      timeZone: "Asia/Kolkata",
+      dateStyle: "medium",
+      timeStyle: "short",
+    });
 
-    const html = buildEmailTemplate({
+    const agencyHtml = buildEmailTemplate({
       badge: "Creator Program Application",
       heading: `${name} — ${platform}`,
       referenceId,
@@ -111,12 +123,12 @@ export async function POST(request: Request) {
         { label: "Primary Platform", value: platform },
         { label: "Handle / Link", value: handle },
         { label: "Content Type", value: niche || "Not specified" },
-        { label: "Received At", value: receivedAt },
+        { label: "Submitted (IST)", value: receivedAtIst },
       ],
       messageBody: goals,
     });
 
-    const text = [
+    const agencyText = [
       `New Creator Program Application (${referenceId})`,
       `Name: ${name}`,
       `Email: ${email}`,
@@ -128,21 +140,60 @@ export async function POST(request: Request) {
       goals,
     ].join("\n");
 
-    const delivery = await sendAgencyEmail({
-      subject: `[Innovate X Creator Program] ${name} (${handle})`,
-      replyTo: email,
-      text,
-      html,
-      fields: {
-        Reference: referenceId,
-        Name: name,
-        Email: email,
-        Platform: platform,
-        Handle: handle,
-        "Content Type": niche || "Not specified",
-        Goals: goals,
-      },
+    const userHtml = buildUserConfirmationTemplate({
+      recipientName: name,
+      badge: "Creator Program Application",
+      headline: "We've Received Your Creator Program Application",
+      introText:
+        "Thank you for applying to the Innovate X Digital Creator Program. Our talent & creator partnerships team is reviewing your profile and goals and will get back to you within 2–5 working days.",
+      referenceId,
+      summaryRows: [
+        { label: "Reference ID", value: referenceId },
+        { label: "Platform", value: platform },
+        { label: "Handle", value: handle },
+        { label: "Content Type", value: niche || "Creator" },
+        { label: "Submitted On", value: `${receivedAtIst} IST` },
+      ],
+      userMessage: goals,
     });
+
+    const userText = [
+      `Dear ${name},`,
+      "",
+      `Thank you for applying to the ${SITE_CONFIG.name} Creator Program!`,
+      `Reference ID: ${referenceId}`,
+      `Platform: ${platform} (${handle})`,
+      "",
+      "Our creator partnerships team reviews every application carefully and will respond within 2-5 working days.",
+      "",
+      `Warm regards,`,
+      `Team ${SITE_CONFIG.name}`,
+      `${SITE_CONFIG.phone} | ${SITE_CONFIG.email}`,
+    ].join("\n");
+
+    const [agencyDelivery, userDelivery] = await Promise.all([
+      sendAgencyEmail({
+        subject: `[Innovate X Creator Program] ${name} (${handle})`,
+        replyTo: email,
+        text: agencyText,
+        html: agencyHtml,
+        fields: {
+          Reference: referenceId,
+          Name: name,
+          Email: email,
+          Platform: platform,
+          Handle: handle,
+          "Content Type": niche || "Not specified",
+          Goals: goals,
+        },
+      }),
+      sendUserConfirmationEmail({
+        to: email,
+        subject: `Application Received — Innovate X Digital Creator Program (${referenceId})`,
+        text: userText,
+        html: userHtml,
+      }),
+    ]);
 
     console.info("[Innovate X Digital · Creator Program Application]", {
       referenceId,
@@ -150,19 +201,19 @@ export async function POST(request: Request) {
       email,
       platform,
       handle,
-      niche,
-      emailProvider: delivery.provider,
-      emailDelivered: delivery.delivered,
-      receivedAt,
+      agencyDelivered: agencyDelivery.delivered,
+      userConfirmationDelivered: userDelivery.delivered,
+      receivedAt: receivedAtIso,
     });
 
     return NextResponse.json(
       {
         ok: true,
         referenceId,
-        emailDelivered: delivery.delivered,
+        emailDelivered: agencyDelivery.delivered,
+        confirmationSent: userDelivery.delivered,
         message:
-          "Creator Program application sent to innovativexdigital@gmail.com! Our talent team reviews applications within 2 working days.",
+          "Creator Program application submitted! A confirmation email has been sent to your inbox, and our talent team will review it within 2 working days.",
       },
       { status: 200, headers: NO_STORE_HEADERS }
     );
