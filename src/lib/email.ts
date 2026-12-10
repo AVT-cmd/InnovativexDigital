@@ -94,7 +94,7 @@ export async function sendAgencyEmail(
 
   // 1. Primary: Gmail SMTP or Custom SMTP via Nodemailer
   const smtpUser = process.env.SMTP_USER?.trim();
-  const smtpPass = process.env.SMTP_PASS?.trim();
+  const smtpPass = process.env.SMTP_PASS?.replace(/\s+/g, "").trim();
   if (smtpUser && smtpPass) {
     try {
       const host = process.env.SMTP_HOST?.trim() || "smtp.gmail.com";
