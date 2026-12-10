@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
+import { ContactInteractive } from "@/components/ContactClient";
 import { Footer } from "@/components/Footer";
 import { PageHeader } from "@/components/PageHeader";
-import { FinalCtaSection } from "@/components/FinalCtaSection";
 
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with Innovate X Digital in Hyderabad for brand collaborations, SEO, performance marketing, content production, web design, or careers.",
+    "Get in touch with Innovate X Digital in Kothaguda, Hyderabad for content creation, brand management, SEO, Google Ads, web development, creator program, or careers.",
   alternates: { canonical: "/contact" },
 };
 
@@ -15,12 +15,12 @@ export default function ContactPage() {
     <>
       <main id="main-content">
         <PageHeader
-          eyebrow="Contact Innovate X Digital"
-          titlePrefix="Let's build something"
-          titleItalic="impossible to ignore"
-          description="Reach out for brand collaborations, performance marketing, content production, web design, or creative careers. We typically respond within 1–2 working days."
+          breadcrumb="Contact Us"
+          titlePrefix="Let's Build Something"
+          titleItalic="Together"
+          description="Whether you're a brand looking to grow, a creator ready to monetise, or a talented person looking for a door — we'd love to hear from you."
         />
-        <FinalCtaSection />
+        <ContactInteractive />
       </main>
       <Footer />
     </>

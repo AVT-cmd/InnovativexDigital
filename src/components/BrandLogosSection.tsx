@@ -1,60 +1,55 @@
 import { Reveal } from "@/components/Reveal";
-import { Tilt3DCard } from "@/components/Tilt3DCard";
 
 const PARTNER_SLOTS = [
-  { label: "Client Logo 01", sector: "Healthcare" },
-  { label: "Client Logo 02", sector: "Food & Beverage" },
-  { label: "Client Logo 03", sector: "Fashion & Retail" },
-  { label: "Client Logo 04", sector: "D2C & E-Commerce" },
-  { label: "Client Logo 05", sector: "Hospitality" },
-  { label: "Client Logo 06", sector: "Tech & Services" },
+  { label: "Healthcare Partner · 01", sector: "Clinics & Hospitals" },
+  { label: "Food & Dining · 02", sector: "Restaurants & Cloud Kitchens" },
+  { label: "Women & Fashion · 03", sector: "Boutiques & D2C Labels" },
+  { label: "Consumer Tech · 04", sector: "SaaS & Web Flagships" },
+  { label: "Regional Retail · 05", sector: "Multi-City Franchises" },
+  { label: "Creator Collective · 06", sector: "Digital Talent" },
 ] as const;
 
 export function BrandLogosSection() {
   return (
-    <section className="relative overflow-hidden border-t border-[#111315]/[0.06] bg-white py-20 sm:py-24">
-      <div className="mx-auto max-w-[1320px] px-6 md:px-10">
+    <section id="clients-home" className="overflow-hidden bg-white py-20">
+      <div className="mx-auto max-w-[1180px] px-7">
         <Reveal>
-          <div className="mx-auto max-w-[740px] text-center">
-            <h2 className="font-[family-name:var(--font-serif)] text-4xl font-bold leading-[1.12] tracking-[-0.02em] text-[#111315] sm:text-5xl">
+          <div className="mx-auto mb-12 max-w-[640px] text-center">
+            <div className="mb-[18px] inline-flex items-center gap-2 rounded-full bg-[#eaf4ee] px-3.5 py-1.5 font-[family-name:var(--font-mono)] text-[0.72rem] font-semibold uppercase tracking-[0.15em] text-[#1B5E38]">
+              <span className="h-[5px] w-[5px] rounded-full bg-[#D4922A]" />
+              <span>Trusted By</span>
+            </div>
+
+            <h2 className="font-[family-name:var(--font-serif)] text-[clamp(2rem,3.5vw,3rem)] font-semibold leading-[1.18] text-[#111111]">
               Brands That Chose to Tell{" "}
-              <span className="block text-[#1D6F42]">Better Stories</span>
+              <span className="gradient-text">Better Stories</span>
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#64748B]">
+
+            <p className="mt-3.5 text-[1.02rem] leading-[1.78] text-[#6b7280]">
               From startups to established names — they came with a need to
               grow. We delivered.
             </p>
           </div>
         </Reveal>
+      </div>
 
-        {/* Horizontal Logo Cards Row Matching Narrativex Screenshot */}
-        <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-          {PARTNER_SLOTS.map((slot, idx) => {
-            const isHighlighted = idx === 4;
-            return (
-              <Reveal key={slot.label} delay={0.04 * idx}>
-                <Tilt3DCard maxTilt={8} glareOpacity={0.22} className="rounded-2xl">
-                  <div
-                    className={`group flex h-[152px] flex-col items-center justify-center rounded-2xl p-5 text-center shadow-sm transition-all duration-300 ${
-                      isHighlighted
-                        ? "border-[1.5px] border-[#1D6F42] bg-[#F4FAF6]/65 shadow-[0_14px_32px_rgba(29,111,66,0.12)]"
-                        : "border border-[#E5EAE7] bg-white hover:border-[#1D6F42] hover:bg-[#F4FAF6]/40 hover:shadow-[0_16px_36px_rgba(29,111,66,0.12)]"
-                    }`}
-                  >
-                    <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#EAF7EF] font-[family-name:var(--font-display)] text-xs font-bold text-[#1D6F42]">
-                      0{idx + 1}
-                    </span>
-                    <p className="mt-3 font-[family-name:var(--font-display)] text-sm font-semibold text-[#111315]">
-                      {slot.label}
-                    </p>
-                    <p className="mt-0.5 text-[11px] text-[#64748B]">
-                      {slot.sector}
-                    </p>
-                  </div>
-                </Tilt3DCard>
-              </Reveal>
-            );
-          })}
+      {/* Horizontal Scrolling Client Box Marquee Matching Narrativex */}
+      <div className="relative overflow-hidden pt-2.5 before:pointer-events-none before:absolute before:inset-y-0 before:left-0 before:z-[2] before:w-24 before:bg-gradient-to-r before:from-white before:to-transparent after:pointer-events-none after:absolute after:inset-y-0 after:right-0 after:z-[2] after:w-24 after:bg-gradient-to-l after:from-white after:to-transparent">
+        <div className="animate-clients flex w-max gap-[18px] hover:[animation-play-state:paused]">
+          {[...PARTNER_SLOTS, ...PARTNER_SLOTS].map((slot, idx) => (
+            <div
+              key={`${slot.label}-${idx}`}
+              className="flex h-[120px] min-w-[215px] shrink-0 flex-col items-center justify-center gap-2 rounded-xl border-[1.5px] border-[#e5e7eb] bg-white px-5 py-3 text-center transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1B5E38] hover:bg-[#f4faf6] hover:shadow-[0_2px_16px_rgba(0,0,0,0.06)]"
+            >
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#eaf4ee] font-[family-name:var(--font-mono)] text-xs font-semibold text-[#1B5E38]">
+                0{(idx % PARTNER_SLOTS.length) + 1}
+              </span>
+              <div className="text-[0.8rem] font-semibold leading-tight text-[#111111]">
+                {slot.label}
+              </div>
+              <div className="text-[0.68rem] text-[#6b7280]">{slot.sector}</div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

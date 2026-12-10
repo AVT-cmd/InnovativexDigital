@@ -14,7 +14,7 @@ export default function PrivacyPolicyPage() {
     <>
       <main id="main-content">
         <PageHeader
-          eyebrow="Legal"
+          breadcrumb="Privacy Policy"
           titlePrefix="Privacy"
           titleItalic="Policy"
           description={`How ${SITE_CONFIG.name} collects, uses, and protects information submitted through our website.`}

@@ -1,69 +1,90 @@
-import { Reveal } from "@/components/Reveal";
+import Link from "next/link";
 
 interface PageHeaderProps {
-  eyebrow: string;
+  breadcrumb: string;
   titlePrefix: string;
   titleItalic: string;
-  titleSuffix?: string;
+  titleBreak?: boolean;
   description: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+  showWave?: boolean;
 }
 
 export function PageHeader({
-  eyebrow,
+  breadcrumb,
   titlePrefix,
   titleItalic,
-  titleSuffix = "",
+  titleBreak = false,
   description,
+  ctaLabel,
+  ctaHref,
+  showWave = true,
 }: PageHeaderProps) {
   return (
-    <section className="relative overflow-hidden border-b border-[#14171A]/[0.08] bg-[#FCFBF8] pt-32 pb-16 sm:pt-40 sm:pb-20">
+    <div
+      className="relative overflow-hidden pb-[72px] pt-[136px]"
+      style={{
+        background:
+          "linear-gradient(145deg, #133f28 0%, #1B5E38 60%, #2d9e5f 100%)",
+      }}
+    >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
-          background:
-            "radial-gradient(ellipse 65% 55% at 50% 0%, rgba(45, 181, 99, 0.11) 0%, rgba(252, 251, 248, 0) 72%)",
+          backgroundImage:
+            "radial-gradient(circle at 80% 20%, rgba(212,146,42,0.12) 0%, transparent 50%), radial-gradient(circle at 20% 80%, rgba(255,255,255,0.05) 0%, transparent 40%)",
         }}
       />
-      <div
-        aria-hidden="true"
-        className="bg-editorial-grid pointer-events-none absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_35%,#000_25%,transparent_100%)]"
-      />
 
-      {/* Ambient Floating 3D Orbital Rings (Desktop Decorative Depth) */}
-      <div
-        aria-hidden="true"
-        className="perspective-stage pointer-events-none absolute -right-12 top-16 hidden h-[300px] w-[300px] items-center justify-center opacity-70 lg:flex"
-      >
-        <div className="animate-float-slow preserve-3d relative h-56 w-56">
-          <div className="animate-orbit-spin absolute inset-0 rounded-full border border-[#2DB563]/35">
-            <span className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-[#2DB563]" />
-          </div>
-          <div className="animate-orbit-spin-reverse absolute inset-6 rounded-full border border-[#14171A]/12" />
+      <div className="relative z-[1] mx-auto max-w-[1180px] px-7">
+        <div className="mb-5 flex items-center gap-2 font-[family-name:var(--font-mono)] text-[0.76rem] tracking-[0.04em] text-white/50">
+          <Link href="/" className="text-white/50 transition-colors hover:text-white/90">
+            Home
+          </Link>
+          <span className="text-white/35">/</span>
+          <span className="text-white/85">{breadcrumb}</span>
         </div>
+
+        <h1 className="font-[family-name:var(--font-serif)] text-[clamp(2.5rem,5.5vw,4.2rem)] font-semibold leading-[1.14] text-white">
+          {titlePrefix}
+          {titleBreak ? <br /> : " "}
+          <em className="italic">{titleItalic}</em>
+        </h1>
+
+        <p className="mt-4 max-w-[560px] text-[1.05rem] leading-[1.75] text-white/75">
+          {description}
+        </p>
+
+        {ctaLabel && ctaHref && (
+          <a
+            href={ctaHref}
+            className="mt-7 inline-flex items-center gap-2 rounded-[9px] border-2 border-[#D4922A] bg-[#D4922A] px-7 py-3 text-[0.9rem] font-semibold text-white shadow-[0_4px_14px_rgba(212,146,42,0.24)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#b87a22]"
+          >
+            {ctaLabel}
+          </a>
+        )}
       </div>
 
-      <div className="relative z-10 mx-auto max-w-[1360px] px-6 md:px-10">
-        <Reveal>
-          <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-[#2DB563]/30 bg-[#EAF7EF] px-4 py-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#2DB563]" />
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#146C3A]">
-              {eyebrow}
-            </span>
-          </div>
-
-          <h1 className="max-w-[920px] font-[family-name:var(--font-serif)] text-5xl font-bold leading-[1.03] tracking-[-0.02em] text-[#14171A] sm:text-6xl lg:text-[4.75rem]">
-            {titlePrefix}{" "}
-            <em className="italic text-[#146C3A]">{titleItalic}</em>
-            {titleSuffix ? ` ${titleSuffix}` : ""}
-            <span className="text-[#2DB563]">.</span>
-          </h1>
-
-          <p className="mt-6 max-w-[660px] text-base leading-relaxed text-[#52575C] sm:text-lg md:text-xl">
-            {description}
-          </p>
-        </Reveal>
-      </div>
-    </section>
+      {showWave && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-px inset-x-0 overflow-hidden leading-none"
+        >
+          <svg
+            viewBox="0 0 1440 56"
+            fill="none"
+            preserveAspectRatio="none"
+            className="h-12 w-full md:h-14"
+          >
+            <path
+              d="M0,40 C360,80 1080,0 1440,40 L1440,56 L0,56 Z"
+              fill="#ffffff"
+            />
+          </svg>
+        </div>
+      )}
+    </div>
   );
 }

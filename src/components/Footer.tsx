@@ -7,11 +7,11 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#0D0F0E] pt-16 pb-10 text-[#9CA3AF]">
-      <div className="mx-auto max-w-[1320px] px-6 md:px-10">
-        <div className="grid grid-cols-1 gap-12 pb-14 md:grid-cols-2 lg:grid-cols-12 lg:gap-10">
-          {/* Column 1: Brand, Tagline, Social Squares, Rounded Phone Pill */}
-          <div className="lg:col-span-4">
+    <footer id="footer" className="bg-[#111111] pb-8 pt-[72px] text-[#9ca3af]">
+      <div className="mx-auto max-w-[1180px] px-7">
+        <div className="mb-12 grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr] lg:gap-12">
+          {/* Brand Column */}
+          <div>
             <Link
               href="/"
               aria-label={`${SITE_CONFIG.name} Home`}
@@ -20,72 +20,70 @@ export function Footer() {
               <Image
                 src="/images/logo-dark.png"
                 alt="Innovate X Digital"
-                width={195}
-                height={36}
-                className="h-7 w-auto object-contain"
+                width={185}
+                height={34}
+                className="h-8 w-auto object-contain opacity-90"
               />
             </Link>
 
-            <p className="mt-5 max-w-[290px] text-sm leading-relaxed text-[#8E9591]">
+            <p className="mt-4 max-w-[260px] text-[0.86rem] leading-[1.75] text-white/45">
               Closing the gap between creative talent and real business growth —
               for brands, creators, and the talent behind it all.
             </p>
 
             {/* Social Rounded Squares */}
-            <div className="mt-6 flex items-center gap-2.5">
+            <div className="mt-5 flex gap-2">
               <Link
                 href="/contact"
                 aria-label="Instagram"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-[#D1D5DB] transition-colors hover:border-[#2DB563] hover:text-white"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.06] text-white/45 transition-all hover:border-[#1B5E38] hover:bg-[#1B5E38] hover:text-white"
               >
-                <Instagram className="h-4 w-4" />
+                <Instagram className="h-3.5 w-3.5" />
               </Link>
               <Link
                 href="/contact"
                 aria-label="YouTube"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-[#D1D5DB] transition-colors hover:border-[#2DB563] hover:text-white"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.06] text-white/45 transition-all hover:border-[#1B5E38] hover:bg-[#1B5E38] hover:text-white"
               >
-                <Youtube className="h-4 w-4" />
+                <Youtube className="h-3.5 w-3.5" />
               </Link>
               <Link
                 href="/contact"
                 aria-label="LinkedIn"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-[#D1D5DB] transition-colors hover:border-[#2DB563] hover:text-white"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.06] text-white/45 transition-all hover:border-[#1B5E38] hover:bg-[#1B5E38] hover:text-white"
               >
-                <Linkedin className="h-4 w-4" />
+                <Linkedin className="h-3.5 w-3.5" />
               </Link>
             </div>
 
             {/* Rounded Phone Pill */}
-            <div className="mt-5">
-              <a
-                href={SITE_CONFIG.phoneHref}
-                className="inline-flex items-center gap-2.5 rounded-full border border-white/12 bg-white/[0.05] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-[#2DB563] hover:bg-white/[0.09]"
-              >
-                <Phone className="h-3.5 w-3.5 text-[#D1D5DB]" />
-                <span>{SITE_CONFIG.phone}</span>
-              </a>
-            </div>
+            <a
+              href={SITE_CONFIG.phoneHref}
+              className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.08] px-[18px] py-2.5 text-[0.85rem] font-semibold text-white transition-colors hover:bg-white/[0.15]"
+            >
+              <Phone className="h-4 w-4" />
+              <span>{SITE_CONFIG.phone}</span>
+            </a>
           </div>
 
-          {/* Column 2: KNOW US */}
-          <div className="lg:col-span-3">
-            <h3 className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-white">
+          {/* KNOW US */}
+          <div>
+            <h4 className="mb-[18px] font-[family-name:var(--font-mono)] text-[0.78rem] font-semibold uppercase tracking-[0.08em] text-white/90">
               Know Us
-            </h3>
-            <ul className="mt-5 space-y-3.5 text-sm">
+            </h4>
+            <ul className="flex flex-col gap-2.5 text-[0.84rem]">
               <li>
                 <Link
-                  href="/about"
-                  className="transition-colors hover:text-white"
+                  href="/about#about-agency"
+                  className="text-white/45 transition-colors hover:text-white/85"
                 >
                   About Innovate X
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/about"
-                  className="transition-colors hover:text-white"
+                  href="/about#our-journey"
+                  className="text-white/45 transition-colors hover:text-white/85"
                 >
                   Our Journey
                 </Link>
@@ -93,46 +91,46 @@ export function Footer() {
               <li>
                 <Link
                   href="/careers"
-                  className="transition-colors hover:text-white"
+                  className="text-white/45 transition-colors hover:text-white/85"
                 >
                   Careers
                 </Link>
               </li>
-              <li className="inline-flex items-center gap-2 text-[#8E9591]">
+              <li className="inline-flex items-center gap-1.5 text-white/45">
                 <span>Blog</span>
-                <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#D97706]">
+                <span className="font-[family-name:var(--font-mono)] text-[0.68rem] text-[#D4922A]">
                   Soon
                 </span>
               </li>
             </ul>
           </div>
 
-          {/* Column 3: OUR SERVICES */}
-          <div className="lg:col-span-3">
-            <h3 className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-white">
+          {/* OUR SERVICES */}
+          <div>
+            <h4 className="mb-[18px] font-[family-name:var(--font-mono)] text-[0.78rem] font-semibold uppercase tracking-[0.08em] text-white/90">
               Our Services
-            </h3>
-            <ul className="mt-5 space-y-3.5 text-sm">
+            </h4>
+            <ul className="flex flex-col gap-2.5 text-[0.84rem]">
               <li>
                 <Link
-                  href="/services"
-                  className="transition-colors hover:text-white"
+                  href="/services#content-creation"
+                  className="text-white/45 transition-colors hover:text-white/85"
                 >
                   Content Creation
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/services"
-                  className="transition-colors hover:text-white"
+                  href="/services#brand-management"
+                  className="text-white/45 transition-colors hover:text-white/85"
                 >
                   Brand Management
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/services"
-                  className="transition-colors hover:text-white"
+                  href="/services#talent-management"
+                  className="text-white/45 transition-colors hover:text-white/85"
                 >
                   Talent Management
                 </Link>
@@ -140,7 +138,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/creator-program"
-                  className="transition-colors hover:text-white"
+                  className="text-white/45 transition-colors hover:text-white/85"
                 >
                   Creator Program
                 </Link>
@@ -148,16 +146,16 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Column 4: SUPPORT */}
-          <div className="lg:col-span-2">
-            <h3 className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-white">
+          {/* SUPPORT */}
+          <div>
+            <h4 className="mb-[18px] font-[family-name:var(--font-mono)] text-[0.78rem] font-semibold uppercase tracking-[0.08em] text-white/90">
               Support
-            </h3>
-            <ul className="mt-5 space-y-3.5 text-sm">
+            </h4>
+            <ul className="flex flex-col gap-2.5 text-[0.84rem]">
               <li>
                 <Link
                   href="/contact"
-                  className="transition-colors hover:text-white"
+                  className="text-white/45 transition-colors hover:text-white/85"
                 >
                   Contact Us
                 </Link>
@@ -165,7 +163,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/careers"
-                  className="transition-colors hover:text-white"
+                  className="text-white/45 transition-colors hover:text-white/85"
                 >
                   Work With Us
                 </Link>
@@ -173,7 +171,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/contact"
-                  className="transition-colors hover:text-white"
+                  className="text-white/45 transition-colors hover:text-white/85"
                 >
                   Partner With Us
                 </Link>
@@ -182,21 +180,22 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom Copyright & Legal Bar */}
-        <div className="flex flex-col items-start justify-between gap-4 border-t border-white/[0.08] pt-8 text-xs text-[#6B7280] sm:flex-row sm:items-center">
+        <hr className="mb-6 border-0 border-t border-white/[0.07]" />
+
+        <div className="flex flex-col items-center justify-between gap-3 text-[0.8rem] text-white/30 sm:flex-row">
           <p>
             &copy; {currentYear} {SITE_CONFIG.name}. All rights reserved.
           </p>
-          <div className="flex flex-wrap items-center gap-6">
+          <div className="flex gap-5">
             <Link
               href="/privacy-policy"
-              className="transition-colors hover:text-white"
+              className="transition-colors hover:text-white/75"
             >
               Privacy Policy
             </Link>
             <Link
               href="/terms-and-conditions"
-              className="transition-colors hover:text-white"
+              className="transition-colors hover:text-white/75"
             >
               Terms of Service
             </Link>

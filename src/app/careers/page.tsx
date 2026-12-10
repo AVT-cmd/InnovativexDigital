@@ -1,53 +1,66 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowUpRight, MapPin } from "lucide-react";
+import {
+  Briefcase,
+  Globe,
+  GraduationCap,
+  Rocket,
+  Sparkles,
+  Users,
+} from "lucide-react";
+import { CareersInteractive } from "@/components/CareersClient";
 import { Footer } from "@/components/Footer";
 import { PageHeader } from "@/components/PageHeader";
-import { FinalCtaSection } from "@/components/FinalCtaSection";
 import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "Careers",
   description:
-    "Explore remote, hybrid, and Hyderabad creative and digital marketing roles at Innovate X Digital: Brand Strategists, Video Editors, Copywriters, Scriptwriters, Cinematographers, and Performance Marketers.",
+    "Explore remote, hybrid, and Hyderabad creative and digital marketing roles at Innovate X Digital: Copywriters, Video Editors, Cinematographers, Brand Strategists, and Performance Marketers.",
   alternates: { canonical: "/careers" },
 };
 
-const OPEN_ROLES = [
+const WHY_CARDS = [
   {
-    title: "Brand Strategist",
-    department: "Strategy & Brand Management",
-    mode: "Hybrid · Hyderabad",
-    summary:
-      "Lead brand positioning, messaging frameworks, audience research, and multi-channel growth roadmaps for D2C, F&B, fashion, and tech clients.",
+    icon: Rocket,
+    bg: "bg-[#eaf4ee]",
+    color: "text-[#1B5E38]",
+    title: "Real Work, Real Impact",
+    copy: "You won't be on the bench. From day one, you'll work on live brand campaigns, SEO/performance pipelines, and creative work that actually matters.",
   },
   {
-    title: "Short-Form Video Editor",
-    department: "Content Studio",
-    mode: "Remote / Hybrid",
-    summary:
-      "Edit high-retention Reels, YouTube Shorts, and campaign cuts with sharp pacing, kinetic typography, and sound design.",
+    icon: GraduationCap,
+    bg: "bg-[#fdf3e3]",
+    color: "text-[#D4922A]",
+    title: "Learn as You Go",
+    copy: "No micromanagement, no rigid bureaucracy. We believe the sharpest growth happens when you're shipping real campaigns with real stakes.",
   },
   {
-    title: "Content & Copywriter",
-    department: "Editorial & Scripts",
-    mode: "Remote / Hybrid",
-    summary:
-      "Craft conversion web copy, video scripts, social hooks, and long-form editorial assets that move the business.",
+    icon: Globe,
+    bg: "bg-[#dbeafe]",
+    color: "text-[#2563EB]",
+    title: "Remote Friendly",
+    copy: "Most of our roles are remote or hybrid. We care about your output and craft — not where you sit when you produce it.",
   },
   {
-    title: "Cinematographer / Videographer",
-    department: "Production",
-    mode: "On-site · Hyderabad",
-    summary:
-      "Direct and shoot commercial brand films, product photography, and studio creator reels across Hyderabad.",
+    icon: Users,
+    bg: "bg-[#f0fdf4]",
+    color: "text-[#1B5E38]",
+    title: "A Tight-Knit Team",
+    copy: "We're a focused, collaborative studio. Your ideas get heard quickly and you directly shape how our clients grow.",
   },
   {
-    title: "Performance Marketing Specialist",
-    department: "Growth & Paid Media",
-    mode: "Remote / Hybrid",
-    summary:
-      "Architect and optimize Google Ads, YouTube campaigns, and Meta paid acquisition funnels with disciplined attribution.",
+    icon: Briefcase,
+    bg: "bg-[#fef3c7]",
+    color: "text-[#D97706]",
+    title: "Career Growth",
+    copy: "The people who step up early grow into creative leads, strategists, and owners across client verticals.",
+  },
+  {
+    icon: Sparkles,
+    bg: "bg-[#fce7f3]",
+    color: "text-[#DB2777]",
+    title: "Creative Freedom",
+    copy: "We hire people we trust — and then let them do their best work. High standards without needless approval loops.",
   },
 ] as const;
 
@@ -56,73 +69,93 @@ export default function CareersPage() {
     <>
       <main id="main-content">
         <PageHeader
-          eyebrow="Careers & Creative Talent"
-          titlePrefix="Build a real career in"
-          titleItalic="digital craft"
-          description="We equip writers, editors, strategists, cinematographers, and marketers with long-term growth paths—remote, hybrid, and on-site in Hyderabad."
+          breadcrumb="Careers"
+          titlePrefix="Build Your Career"
+          titleBreak
+          titleItalic="in Creative Media"
+          description="Don't wait for permission. Talent is everywhere — the right opportunity is what's missing. Let's change that together."
         />
 
-        <section className="bg-white py-24 sm:py-32">
-          <div className="mx-auto max-w-[1380px] px-6 md:px-10">
+        {/* WHY JOIN */}
+        <section id="why-join" className="bg-white py-24">
+          <div className="mx-auto max-w-[1180px] px-7">
             <Reveal>
-              <div className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-                <div>
-                  <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#1E8A49]">
-                    Open Opportunities
-                  </span>
-                  <h2 className="mt-3 font-[family-name:var(--font-serif)] text-4xl font-normal text-[#111315] sm:text-5xl">
-                    Roles we&apos;re always excited to{" "}
-                    <em className="italic text-[#1E8A49]">meet</em>
-                    <span className="text-[#2DB563]">.</span>
-                  </h2>
+              <div className="mx-auto mb-14 max-w-[640px] text-center">
+                <div className="mb-[18px] inline-flex items-center gap-2 rounded-full bg-[#eaf4ee] px-3.5 py-1.5 font-[family-name:var(--font-mono)] text-[0.72rem] font-semibold uppercase tracking-[0.15em] text-[#1B5E38]">
+                  <span className="h-[5px] w-[5px] rounded-full bg-[#D4922A]" />
+                  <span>Why Innovate X</span>
                 </div>
-                <p className="max-w-[360px] text-sm text-[#52555A]">
-                  Don&apos;t see your exact title? Select &ldquo;Talent &amp;
-                  Careers&rdquo; in the form below and send your portfolio.
+
+                <h2 className="font-[family-name:var(--font-serif)] text-[clamp(2rem,3.5vw,3rem)] font-semibold leading-[1.18] text-[#111111]">
+                  A Place That{" "}
+                  <span className="gradient-text">Invests in You</span>
+                </h2>
+
+                <p className="mt-3.5 text-[1.02rem] leading-[1.78] text-[#6b7280]">
+                  We&apos;re not just hiring people to fill roles. We&apos;re
+                  building a team of people who want to grow — and giving them
+                  the studio environment to do it.
                 </p>
               </div>
             </Reveal>
 
-            <div className="divide-y divide-[#111315]/[0.1] border-y border-[#111315]/[0.1]">
-              {OPEN_ROLES.map((role, idx) => (
-                <Reveal key={role.title} delay={0.05 * idx}>
-                  <div className="grid grid-cols-1 gap-5 py-8 lg:grid-cols-12 lg:items-center">
-                    <div className="lg:col-span-4">
-                      <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#1E8A49]">
-                        {role.department}
-                      </span>
-                      <h3 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-semibold text-[#111315]">
-                        {role.title}
-                      </h3>
-                      <p className="mt-2 inline-flex items-center gap-1.5 text-xs text-[#676767]">
-                        <MapPin className="h-3.5 w-3.5 text-[#2DB563]" />
-                        {role.mode}
-                      </p>
-                    </div>
-
-                    <div className="lg:col-span-6">
-                      <p className="text-sm leading-relaxed text-[#52555A] sm:text-[15px]">
-                        {role.summary}
-                      </p>
-                    </div>
-
-                    <div className="lg:col-span-2 lg:text-right">
-                      <Link
-                        href="#contact"
-                        className="group inline-flex items-center gap-2 rounded-full border border-[#2DB563]/45 bg-[#ECF9F1] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#1E8A49] transition-all hover:bg-[#2DB563] hover:text-white"
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {WHY_CARDS.map((card, idx) => {
+                const Icon = card.icon;
+                return (
+                  <Reveal key={card.title} delay={0.05 * idx}>
+                    <div className="h-full rounded-[20px] border-[1.5px] border-[#e5e7eb] bg-white p-8 transition-all hover:-translate-y-1 hover:border-[#1B5E38] hover:shadow-[0_8px_32px_rgba(0,0,0,0.09)]">
+                      <div
+                        className={`mb-5 flex h-12 w-12 items-center justify-center rounded-xl ${card.bg} ${card.color}`}
                       >
-                        <span>Apply</span>
-                        <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                      </Link>
+                        <Icon className="h-5 w-5" />
+                      </div>
+                      <h3 className="text-lg font-bold text-[#111111]">
+                        {card.title}
+                      </h3>
+                      <p className="mt-2.5 text-[0.88rem] leading-[1.7] text-[#6b7280]">
+                        {card.copy}
+                      </p>
                     </div>
-                  </div>
-                </Reveal>
-              ))}
+                  </Reveal>
+                );
+              })}
             </div>
           </div>
         </section>
 
-        <FinalCtaSection />
+        <CareersInteractive />
+
+        {/* CULTURE QUOTE (#culture) */}
+        <section id="culture" className="bg-[#1B5E38] py-20 text-white">
+          <div className="mx-auto max-w-[1180px] px-7">
+            <div className="mb-8 text-center">
+              <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 font-[family-name:var(--font-mono)] text-[0.72rem] font-semibold uppercase tracking-[0.15em] text-white/85">
+                <span className="h-[5px] w-[5px] rounded-full bg-[#D4922A]" />
+                <span>Our Culture</span>
+              </div>
+            </div>
+
+            <div className="mx-auto max-w-[680px] text-center font-[family-name:var(--font-serif)] text-[clamp(1.3rem,2.5vw,1.9rem)] italic leading-[1.55] text-white/90">
+              &ldquo;We don&apos;t hire people to fit a role — we build roles
+              around{" "}
+              <strong className="not-italic text-[#D4922A]">
+                exceptional people.
+              </strong>{" "}
+              If you&apos;re driven, creative, and genuinely care about quality,
+              there&apos;s a place for you here.&rdquo;
+            </div>
+
+            <div className="mt-10 text-center">
+              <a
+                href="#apply-careers"
+                className="inline-flex items-center gap-2 rounded-[9px] border-2 border-white/30 bg-white px-7 py-3 text-[0.9rem] font-semibold text-[#1B5E38] transition-all hover:-translate-y-0.5 hover:bg-[#eaf4ee]"
+              >
+                Apply Now &rarr;
+              </a>
+            </div>
+          </div>
+        </section>
       </main>
       <Footer />
     </>

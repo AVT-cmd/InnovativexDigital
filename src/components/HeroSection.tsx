@@ -3,91 +3,116 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Globe,
-  Magnet,
-  Palette,
-  Pause,
-  Play,
-  Search,
-  Share2,
-  TrendingUp,
-  Volume2,
-  VolumeX,
-} from "lucide-react";
-import { MagneticButton } from "@/components/MagneticButton";
+import { Pause, Play, Volume2, VolumeX } from "lucide-react";
 
-const EASE = [0.22, 1, 0.36, 1] as const;
-const CHAPTER_DURATION_MS = 8500;
-
-const SHOWREEL_CHAPTERS = [
+const HERO_VIDEOS = [
   {
     id: "01",
-    tab: "SEO & Strategy",
-    eyebrow: "Innovate X Digital · 01 Search & Strategy",
-    headlineStart: "Rank where your customers",
-    headlineAccent: "are searching",
-    description:
-      "Technical SEO, local search authority, and audience strategy built to turn everyday search intent into compounding inbound growth.",
-    poster: "/images/reel-strategy.jpg",
+    label: "Strategy",
     video1080: "https://assets.mixkit.co/videos/41277/41277-1080.mp4",
     video720: "https://assets.mixkit.co/videos/41277/41277-720.mp4",
-    alt: "Innovate X Digital strategist analyzing marketing and YouTube growth graphics",
   },
   {
     id: "02",
-    tab: "Content & Reels",
-    eyebrow: "Innovate X Digital · 02 Content & Creative",
-    headlineStart: "Stories and reels that",
-    headlineAccent: "stop the scroll",
-    description:
-      "Commercial product shoots, short-form video production, and cohesive brand identity crafted to build instant recall across social platforms.",
-    poster: "/images/reel-content.jpg",
+    label: "Content",
     video1080: "https://assets.mixkit.co/videos/41289/41289-1080.mp4",
     video720: "https://assets.mixkit.co/videos/41289/41289-720.mp4",
-    alt: "Creator recording short-form reels and video content in studio",
   },
   {
     id: "03",
-    tab: "Performance & Web",
-    eyebrow: "Innovate X Digital · 03 Performance & Web",
-    headlineStart: "Websites and ads built",
-    headlineAccent: "to convert",
-    description:
-      "High-speed modern websites, Google & YouTube Ads, and conversion-focused landing funnels engineered for measurable ROI.",
-    poster: "/images/reel-performance.jpg",
+    label: "Web & Growth",
     video1080: "https://assets.mixkit.co/videos/4908/4908-1080.mp4",
     video720: "https://assets.mixkit.co/videos/4908/4908-720.mp4",
-    alt: "Digital marketer managing web campaigns and social networks on laptop",
   },
 ] as const;
 
-const MARQUEE_ITEMS = [
-  { label: "Search Engine Optimization", tag: "SEO", icon: Search },
-  { label: "Performance Marketing & Google Ads", tag: "PPC", icon: TrendingUp },
-  { label: "Website Design & Development", tag: "Web", icon: Globe },
-  { label: "Social Media Marketing", tag: "Social", icon: Share2 },
-  { label: "Branding & Creative", tag: "Brand", icon: Palette },
-  { label: "Content & Lead Generation", tag: "Leads", icon: Magnet },
+const ROTATING_LINES = [
+  "Meet Strategy",
+  "Build Business",
+  "Drive Growth",
+  "Create Impact",
 ] as const;
+
+const MARQUEE_TAGS = [
+  "Brand Storytelling",
+  "Content Strategy",
+  "SEO & Search Growth",
+  "Creator Monetisation",
+  "Video Production",
+  "Performance Marketing",
+  "Web Design & Dev",
+  "Brand Partnerships",
+] as const;
+
+const STATS_ITEMS = [
+  { target: 6, suffix: "+", label: "Core Capabilities" },
+  { target: 4, suffix: "", label: "Specialist Verticals" },
+  { target: 5, suffix: "", label: "Growth Delivery Phases" },
+  { target: 100, suffix: "%", label: "Outcome Driven" },
+] as const;
+
+function AnimatedStat({
+  target,
+  suffix,
+  start,
+}: {
+  target: number;
+  suffix: string;
+  start: boolean;
+}) {
+  const [val, setVal] = useState(0);
+
+  useEffect(() => {
+    if (!start) return;
+    let frame = 0;
+    const totalFrames = 36;
+    const timer = window.setInterval(() => {
+      frame += 1;
+      const progress = Math.min(1, frame / totalFrames);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setVal(Math.round(target * eased));
+      if (frame >= totalFrames) {
+        window.clearInterval(timer);
+      }
+    }, 24);
+    return () => window.clearInterval(timer);
+  }, [start, target]);
+
+  return (
+    <span className="block font-[family-name:var(--font-serif)] text-[clamp(2.2rem,3.5vw,3rem)] font-bold leading-none text-white">
+      {val}
+      <span className="text-[#D4922A]">{suffix}</span>
+    </span>
+  );
+}
 
 export function HeroSection() {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const statsRef = useRef<HTMLDivElement>(null);
 
-  const [chapterIndex, setChapterIndex] = useState(0);
+  const [videoIndex, setVideoIndex] = useState(0);
+  const [wordIndex, setWordIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(true);
+  const [statsVisible, setStatsVisible] = useState(false);
 
-  const activeChapter = SHOWREEL_CHAPTERS[chapterIndex];
+  const activeVideo = HERO_VIDEOS[videoIndex];
 
+  // Rotating serif italic headline word (matching Narrativex heroWord slider)
+  useEffect(() => {
+    const wordTimer = window.setInterval(() => {
+      setWordIndex((prev) => (prev + 1) % ROTATING_LINES.length);
+    }, 2600);
+    return () => window.clearInterval(wordTimer);
+  }, []);
+
+  // Auto-rotate the 3 verified 1080p HD videos
   useEffect(() => {
     if (!isPlaying) return;
-    const timer = window.setInterval(() => {
-      setChapterIndex((prev) => (prev + 1) % SHOWREEL_CHAPTERS.length);
-    }, CHAPTER_DURATION_MS);
-    return () => window.clearInterval(timer);
+    const videoTimer = window.setInterval(() => {
+      setVideoIndex((prev) => (prev + 1) % HERO_VIDEOS.length);
+    }, 9000);
+    return () => window.clearInterval(videoTimer);
   }, [isPlaying]);
 
   useEffect(() => {
@@ -95,240 +120,225 @@ export function HeroSection() {
     if (!v) return;
     v.load();
     if (isPlaying) {
-      v.play().catch(() => { });
+      v.play().catch(() => {});
     }
-  }, [chapterIndex, isPlaying]);
+  }, [videoIndex, isPlaying]);
+
+  // Count-up trigger on intersection
+  useEffect(() => {
+    const el = statsRef.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setStatsVisible(true);
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
 
   const togglePlay = () => {
     const v = videoRef.current;
     if (v) {
-      if (isPlaying) {
-        v.pause();
-      } else {
-        v.play().catch(() => { });
-      }
+      if (isPlaying) v.pause();
+      else v.play().catch(() => {});
     }
-    setIsPlaying((prev) => !prev);
+    setIsPlaying((p) => !p);
   };
 
   const toggleMute = () => {
     const v = videoRef.current;
-    if (v) {
-      v.muted = !isMuted;
-    }
-    setIsMuted((prev) => !prev);
+    if (v) v.muted = !isMuted;
+    setIsMuted((m) => !m);
   };
 
   return (
-    <section id="top" className="relative overflow-hidden bg-white">
-      {/* Full-Bleed 1080p HD Video Hero Stage — Exact 100% Viewport Fit */}
-      <div className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden pt-24 pb-10 sm:pt-28 lg:h-[100svh] lg:pb-12">
-        {/* BACKGROUND LAYER: 3 Verified 1080p Full HD Digital Marketing Videos */}
+    <>
+      {/* ── HERO ── */}
+      <section
+        id="hero"
+        className="relative flex min-h-screen items-center overflow-hidden bg-[#05120a]"
+      >
+        {/* Background: Only the 3 Verified 1080p Full HD Videos */}
+        <video
+          ref={videoRef}
+          key={activeVideo.video1080}
+          autoPlay
+          muted={isMuted}
+          loop
+          playsInline
+          preload="auto"
+          className="absolute inset-0 z-0 h-full w-full object-cover object-center"
+        >
+          <source src={activeVideo.video1080} type="video/mp4" />
+          <source src={activeVideo.video720} type="video/mp4" />
+        </video>
+
+        {/* Rich Forest Gradient Overlay Matching Reference Site */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-white"
-        >
-          <video
-            ref={videoRef}
-            key={activeChapter.video1080}
-            autoPlay
-            loop
-            muted={isMuted}
-            playsInline
-            preload="auto"
-            className="absolute inset-0 h-full w-full object-cover object-center"
-          >
-            <source src={activeChapter.video1080} type="video/mp4" />
-            <source src={activeChapter.video720} type="video/mp4" />
-          </video>
+          className="absolute inset-0 z-[1]"
+          style={{
+            background:
+              "linear-gradient(135deg, rgba(5,18,10,0.84) 0%, rgba(10,30,18,0.74) 50%, rgba(5,18,10,0.80) 100%)",
+          }}
+        />
 
-          {/* Clean Directional Bottom-Left White Gradient — Keeps 1080p HD Video Crystal Clear */}
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(180deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.04) 24%, rgba(255,255,255,0.22) 56%, rgba(255,255,255,0.93) 92%, rgba(255,255,255,0.99) 100%)",
-            }}
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "radial-gradient(ellipse 68% 58% at 18% 85%, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0) 75%)",
-            }}
-          />
-        </div>
+        {/* Foreground Content */}
+        <div className="relative z-[2] w-full max-w-[960px] px-6 pb-28 pt-36 sm:px-10 md:px-20 md:pb-36 md:pt-40">
+          <div className="mb-10 inline-flex w-fit items-center gap-2.5 rounded-full border border-white/14 bg-white/[0.07] px-[18px] py-[7px] font-[family-name:var(--font-mono)] text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-white/75 backdrop-blur-sm">
+            <span className="animate-livepulse h-[7px] w-[7px] rounded-full bg-[#4ade80]" />
+            <span>
+              Hyderabad&apos;s Digital Marketing, Content &amp; Creator Agency
+            </span>
+          </div>
 
-        {/* Floating Brand HD Showreel Stamp (Upper Right) */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute right-6 top-24 z-10 hidden items-center gap-2 rounded-full border border-[#1D6F42]/15 bg-white/90 px-3.5 py-1.5 shadow-sm backdrop-blur-md md:inline-flex lg:right-10"
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/logo-mark.png"
-            alt=""
-            width={18}
-            height={18}
-            className="h-4 w-4 object-contain"
-          />
-          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#111315]">
-            Innovate X Digital · Full HD 1080p
-          </span>
-        </div>
-
-        {/* FOREGROUND CONTENT: Lower-Left Editorial Typography Synced to Active 1080p Scene */}
-        <div className="relative z-10 mx-auto w-full max-w-[1320px] px-6 md:px-10">
-          <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
-            {/* Left 8 Columns */}
-            <div className="lg:col-span-8">
+          <h1 className="font-[family-name:var(--font-serif)] text-[clamp(3.1rem,6.5vw,6rem)] font-semibold leading-[1.04] tracking-[-0.02em] text-white">
+            <span className="block">Where Stories</span>
+            <span className="relative block h-[1.22em] overflow-hidden">
               <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeChapter.id}
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.45, ease: EASE }}
+                <motion.span
+                  key={ROTATING_LINES[wordIndex]}
+                  initial={{ y: "105%", opacity: 0 }}
+                  animate={{ y: "0%", opacity: 1 }}
+                  exit={{ y: "-105%", opacity: 0 }}
+                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                  className="block whitespace-nowrap italic text-[#D4922A]"
                 >
-                  <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#EAF7EF] px-4 py-1.5 shadow-sm">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#D97706]" />
-                    <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#1D6F42] sm:text-[11px]">
-                      {activeChapter.eyebrow}
-                    </span>
-                  </div>
-
-                  <h1 className="max-w-[780px] font-[family-name:var(--font-serif)] text-4xl font-bold leading-[1.06] tracking-[-0.02em] text-[#111315] sm:text-5xl lg:text-[4rem]">
-                    {activeChapter.headlineStart}{" "}
-                    <span className="text-[#1D6F42]">
-                      {activeChapter.headlineAccent}
-                    </span>
-                    <span className="text-[#2DB563]">.</span>
-                  </h1>
-
-                  <p className="mt-4 max-w-[580px] text-sm font-medium leading-relaxed text-[#4B5563] sm:text-base md:text-lg">
-                    {activeChapter.description}
-                  </p>
-                </motion.div>
+                  {ROTATING_LINES[wordIndex]}
+                </motion.span>
               </AnimatePresence>
+            </span>
+            <span className="mt-4 block font-[family-name:var(--font-sans)] text-[clamp(1rem,1.8vw,1.25rem)] font-normal tracking-[0.01em] text-white/55">
+              For the brands, creators, and talent ready to grow.
+            </span>
+          </h1>
 
-              <div className="mt-7 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-3.5">
-                <MagneticButton className="w-full sm:w-auto">
-                  <Link
-                    href="/contact"
-                    className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#1D6F42] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_10px_26px_rgba(29,111,66,0.26)] transition-all duration-300 hover:bg-[#155733] sm:w-auto sm:text-base"
-                  >
-                    <span>Get Started</span>
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                  </Link>
-                </MagneticButton>
+          <div className="mt-12">
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-2.5 rounded-[9px] border-2 border-[#D4922A] bg-[#D4922A] px-7 py-3.5 text-[0.9rem] font-semibold tracking-[0.01em] text-white shadow-[0_4px_14px_rgba(212,146,42,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#b87a22] hover:bg-[#b87a22] hover:shadow-[0_8px_28px_rgba(212,146,42,0.35)]"
+            >
+              <span>Book a Free Strategy Call &rarr;</span>
+            </Link>
+          </div>
+        </div>
 
-                <MagneticButton strength={0.14} className="w-full sm:w-auto">
-                  <Link
-                    href="/services"
-                    className="group inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#111315]/15 bg-white/95 px-7 py-3.5 text-sm font-semibold text-[#111315] shadow-sm backdrop-blur-md transition-all duration-300 hover:border-[#1D6F42] hover:text-[#1D6F42] sm:w-auto sm:text-base"
-                  >
-                    <span>Explore Services</span>
-                    <ArrowUpRight className="h-4 w-4 text-[#1D6F42] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </Link>
-                </MagneticButton>
+        {/* Bottom-Left Animated Scroll Cue */}
+        <div
+          aria-hidden="true"
+          className="animate-scrollbounce absolute bottom-9 left-1/2 z-[2] flex -translate-x-1/2 flex-col items-center gap-2 font-[family-name:var(--font-mono)] text-[0.65rem] uppercase tracking-[0.14em] text-white/35 md:left-20 md:translate-x-0"
+        >
+          <div className="h-8 w-px bg-gradient-to-b from-transparent to-white/35" />
+          <span>Scroll</span>
+        </div>
+
+        {/* Subtle Video Controls (Bottom Right) */}
+        <div className="absolute bottom-14 right-6 z-[4] hidden items-center gap-1.5 sm:flex md:right-10">
+          {HERO_VIDEOS.map((vid, idx) => (
+            <button
+              key={vid.id}
+              type="button"
+              onClick={() => setVideoIndex(idx)}
+              className={`rounded-full px-2.5 py-1 font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-wider transition-all ${
+                idx === videoIndex
+                  ? "bg-white/25 text-white"
+                  : "bg-white/10 text-white/55 hover:bg-white/20 hover:text-white"
+              }`}
+            >
+              {vid.id} · {vid.label}
+            </button>
+          ))}
+          <button
+            type="button"
+            onClick={togglePlay}
+            aria-label={isPlaying ? "Pause video" : "Play video"}
+            className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/12 text-white/80 backdrop-blur-sm transition hover:bg-white/25"
+          >
+            {isPlaying ? (
+              <Pause className="h-3.5 w-3.5" />
+            ) : (
+              <Play className="ml-0.5 h-3.5 w-3.5" />
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={toggleMute}
+            aria-label={isMuted ? "Unmute video" : "Mute video"}
+            className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/12 text-white/80 backdrop-blur-sm transition hover:bg-white/25"
+          >
+            {isMuted ? (
+              <VolumeX className="h-3.5 w-3.5" />
+            ) : (
+              <Volume2 className="h-3.5 w-3.5" />
+            )}
+          </button>
+        </div>
+
+        {/* Curved SVG Bottom Wave Flowing Into Green Marquee Bar */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-px inset-x-0 z-[3] overflow-hidden leading-none"
+        >
+          <svg
+            viewBox="0 0 1440 56"
+            fill="none"
+            preserveAspectRatio="none"
+            className="h-12 w-full md:h-14"
+          >
+            <path
+              d="M0,40 C360,80 1080,0 1440,40 L1440,56 L0,56 Z"
+              fill="#1B5E38"
+            />
+          </svg>
+        </div>
+      </section>
+
+      {/* ── GREEN MARQUEE BAR ── */}
+      <div className="overflow-hidden bg-[#1B5E38] py-[13px]">
+        <div className="animate-marquee flex w-max gap-[52px] whitespace-nowrap">
+          {[...MARQUEE_TAGS, ...MARQUEE_TAGS].map((tag, idx) => (
+            <span
+              key={`${tag}-${idx}`}
+              className="inline-flex items-center gap-2.5 font-[family-name:var(--font-mono)] text-[0.82rem] font-medium tracking-[0.04em] text-white/85"
+            >
+              <span>{tag}</span>
+              <span className="text-[0.9rem] text-[#D4922A]">&#x2736;</span>
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* ── CHARCOAL STATS BAR ── */}
+      <div ref={statsRef} className="bg-[#111111]">
+        <div className="mx-auto max-w-[1180px] px-7">
+          <div className="grid grid-cols-2 lg:grid-cols-4">
+            {STATS_ITEMS.map((stat, idx) => (
+              <div
+                key={stat.label}
+                className={`border-white/[0.07] px-5 py-10 text-center ${
+                  idx % 2 === 0 ? "border-r" : "lg:border-r"
+                } ${idx < 2 ? "border-b lg:border-b-0" : ""} ${
+                  idx === STATS_ITEMS.length - 1 ? "lg:border-r-0" : ""
+                }`}
+              >
+                <AnimatedStat
+                  target={stat.target}
+                  suffix={stat.suffix}
+                  start={statsVisible}
+                />
+                <div className="mt-2 font-[family-name:var(--font-mono)] text-[0.78rem] uppercase tracking-[0.06em] text-white/45">
+                  {stat.label}
+                </div>
               </div>
-            </div>
-
-            {/* Right 4 Columns: Interactive 1080p Chapter Switcher & Media Controls */}
-            <div className="flex flex-wrap items-center justify-start gap-2 lg:col-span-4 lg:justify-end">
-              {SHOWREEL_CHAPTERS.map((chapter, idx) => {
-                const isActive = idx === chapterIndex;
-                return (
-                  <button
-                    key={chapter.id}
-                    type="button"
-                    onClick={() => setChapterIndex(idx)}
-                    className={`rounded-xl px-3.5 py-2 font-mono text-[11px] font-semibold uppercase tracking-wider shadow-sm backdrop-blur-md transition-all ${
-                      isActive
-                        ? "bg-[#1D6F42] text-white"
-                        : "border border-[#111315]/14 bg-white/92 text-[#111315] hover:border-[#1D6F42] hover:bg-white"
-                    }`}
-                  >
-                    {chapter.id} · {chapter.tab}
-                  </button>
-                );
-              })}
-
-              <button
-                type="button"
-                onClick={togglePlay}
-                aria-label={
-                  isPlaying ? "Pause background video" : "Play background video"
-                }
-                className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#111315]/14 bg-white/92 text-[#111315] shadow-sm backdrop-blur-md transition-all hover:bg-[#1D6F42] hover:text-white"
-              >
-                {isPlaying ? (
-                  <Pause className="h-4 w-4" />
-                ) : (
-                  <Play className="ml-0.5 h-4 w-4" />
-                )}
-              </button>
-
-              <button
-                type="button"
-                onClick={toggleMute}
-                aria-label={
-                  isMuted ? "Unmute background video" : "Mute background video"
-                }
-                className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#111315]/14 bg-white/92 text-[#111315] shadow-sm backdrop-blur-md transition-all hover:bg-[#1D6F42] hover:text-white"
-              >
-                {isMuted ? (
-                  <VolumeX className="h-4 w-4" />
-                ) : (
-                  <Volume2 className="h-4 w-4" />
-                )}
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Live Emerald Chapter Progress Rail */}
-        <div className="absolute inset-x-0 bottom-0 z-20 h-1 bg-[#111315]/10">
-          <motion.div
-            key={`${activeChapter.id}-${isPlaying}`}
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: isPlaying ? 1 : 0 }}
-            transition={{
-              duration: CHAPTER_DURATION_MS / 1000,
-              ease: "linear",
-            }}
-            className="h-full origin-left bg-[#1D6F42]"
-          />
-        </div>
-      </div>
-
-      {/* Kinetic Service Ribbon (Pauses on Hover) */}
-      <div className="group relative overflow-hidden border-y border-[#111315]/[0.07] bg-[#F4FAF6] py-5">
-        <div className="[mask-image:linear-gradient(to_right,transparent,black_7%,black_93%,transparent)]">
-          <div className="animate-marquee flex w-max items-center gap-4 whitespace-nowrap group-hover:[animation-play-state:paused]">
-            {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => {
-              const Icon = item.icon;
-              return (
-                <Link
-                  key={`${item.label}-${idx}`}
-                  href="/services"
-                  className="group/pill inline-flex items-center gap-3 rounded-xl border border-[#111315]/[0.08] bg-white py-2.5 pl-3 pr-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#1D6F42] hover:bg-[#1D6F42]"
-                >
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF7EF] text-[#1D6F42] transition-colors duration-300 group-hover/pill:bg-white/20 group-hover/pill:text-white">
-                    <Icon className="h-4 w-4" />
-                  </span>
-                  <span className="font-[family-name:var(--font-display)] text-sm font-semibold tracking-[-0.01em] text-[#111315] transition-colors duration-300 group-hover/pill:text-white">
-                    {item.label}
-                  </span>
-                  <span className="rounded-md bg-[#F4FAF6] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#1D6F42] transition-colors duration-300 group-hover/pill:bg-white/20 group-hover/pill:text-white">
-                    {item.tag}
-                  </span>
-                </Link>
-              );
-            })}
+            ))}
           </div>
         </div>
       </div>
-    </section>
+    </>
   );
 }

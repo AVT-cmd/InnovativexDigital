@@ -1,102 +1,250 @@
-import Link from "next/link";
-import { ArrowRight, Building2, Sparkles, Users } from "lucide-react";
-import { Reveal } from "@/components/Reveal";
-import { Tilt3DCard } from "@/components/Tilt3DCard";
+"use client";
 
-const AUDIENCE_PILLARS = [
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { AnimatePresence, motion } from "motion/react";
+
+const PANELS = [
   {
-    icon: Building2,
-    iconBg: "bg-[#E0EDFF]",
-    iconColor: "text-[#2563EB]",
-    title: "For Brands & Businesses",
-    description:
-      "End-to-end SEO, performance marketing, short-form reels, and flagship websites designed to drive real commercial pipeline.",
-    href: "/services",
-    cta: "Explore Brand Services",
+    id: "01",
+    tab: "Who Are We",
+    eyebrow: "Our Story",
+    headingPrefix: "Built to Bridge",
+    headingLine2: "Creativity & ",
+    headingItalic: "Commerce",
+    body: "Innovate X Digital is a Hyderabad-based digital marketing, content, and creator management agency. We partner with brands, independent creators, and creative talent across healthcare, food & beverage, women & fashion, tech, and performance growth.",
+    tags: ["Brand Storytelling", "SEO & Performance", "Creator Growth"],
+    ctaText: "Learn More About Us →",
+    ctaHref: "/about",
+    ctaStyle: "primary" as const,
   },
   {
-    icon: Sparkles,
-    iconBg: "bg-[#EAF7EF]",
-    iconColor: "text-[#1D6F42]",
-    title: "For Creators & Influencers",
-    description:
-      "Positioning, content systems, and structured brand-deal monetization through our free-to-apply Creator Program.",
-    href: "/creator-program",
-    cta: "Join Creator Program",
+    id: "02",
+    tab: "Our Vision",
+    eyebrow: "Our Vision",
+    headingPrefix: '"Close the gap between',
+    headingLine2: "",
+    headingItalic: "great content & real growth.",
+    headingEnd: '"',
+    body: "We believe every brand has a story worth telling and every creator has a business worth building. Creative excellence and commercial performance are not in conflict — they are inseparable.",
+    tags: ["Story-Led Strategy", "Digital Flagships", "Long-Term Impact"],
+    ctaText: "Our Full Story →",
+    ctaHref: "/about",
+    ctaStyle: "primary" as const,
   },
   {
-    icon: Users,
-    iconBg: "bg-[#FEF3C7]",
-    iconColor: "text-[#D97706]",
-    title: "For Creative Talent",
-    description:
-      "Mentorship and real studio careers for video editors, writers, designers, strategists, and camera professionals.",
-    href: "/careers",
-    cta: "View Open Roles",
+    id: "03",
+    tab: "Our Pledge",
+    eyebrow: "Our Pledge",
+    headingPrefix: "We Show Up. We Deliver.",
+    headingLine2: "",
+    headingItalic: "We Stay Accountable.",
+    body: "We treat every brand like our own, every creator like a long-term partner, and every website or campaign as an investment in your future — not just a deliverable. Results you can measure. Stories you will remember.",
+    tags: ["Measurable Results", "Full Accountability", "Genuine Partnership"],
+    ctaText: "Book a Free Strategy Call →",
+    ctaHref: "/contact",
+    ctaStyle: "gold" as const,
   },
 ] as const;
 
+const DURATION_MS = 5000;
+
 export function BrandIntroSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setInView(true);
+        }
+      },
+      { threshold: 0.25 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!inView || paused) return;
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % PANELS.length);
+    }, DURATION_MS);
+    return () => window.clearInterval(timer);
+  }, [inView, paused]);
+
+  const panel = PANELS[activeIndex];
+
   return (
-    <section id="about" className="relative bg-white py-20 sm:py-24">
-      <div className="mx-auto max-w-[1320px] px-6 md:px-10">
-        <Reveal>
-          <div className="mx-auto max-w-[760px] text-center">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-[#EAF7EF] px-4 py-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#D97706]" />
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1D6F42]">
-                Who We Build For
-              </span>
+    <section
+      ref={sectionRef}
+      id="about"
+      className="overflow-hidden bg-white py-20 sm:py-28"
+    >
+      <div className="mx-auto max-w-[1180px] px-7">
+        <div className="grid min-h-[580px] grid-cols-1 overflow-hidden rounded-[28px] border-[1.5px] border-[#e5e7eb] shadow-[0_24px_80px_rgba(27,94,56,0.10),0_2px_8px_rgba(0,0,0,0.04)] lg:grid-cols-[340px_1fr]">
+          {/* LEFT DARK FOREST PANEL */}
+          <div className="relative flex flex-col overflow-hidden bg-[#0d3320] px-7 py-10 sm:px-10 sm:py-14">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-20 -top-20 hidden h-[260px] w-[260px] rounded-full bg-white/[0.03] lg:block"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-14 -left-14 hidden h-[200px] w-[200px] rounded-full bg-white/[0.025] lg:block"
+            />
+
+            <div className="mb-6 font-[family-name:var(--font-mono)] text-[0.62rem] uppercase tracking-[0.18em] text-white/35 lg:mb-12">
+              Innovate X Digital &middot; Hyderabad
             </div>
 
-            <h2 className="font-[family-name:var(--font-serif)] text-4xl font-bold leading-[1.1] tracking-[-0.02em] text-[#111315] sm:text-5xl">
-              Closing The Gap Between{" "}
-              <span className="text-[#1D6F42]">Creativity &amp; Growth</span>
-            </h2>
-
-            <p className="mt-4 text-base leading-relaxed text-[#64748B] sm:text-lg">
-              Innovate X Digital unites creative storytelling, search authority,
-              and modern web engineering under one roof — built for brands,
-              creators, and emerging talent.
-            </p>
-          </div>
-        </Reveal>
-
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {AUDIENCE_PILLARS.map((pillar, idx) => {
-            const Icon = pillar.icon;
-            return (
-              <Reveal key={pillar.title} delay={0.06 * idx}>
-                <Tilt3DCard maxTilt={6} className="h-full rounded-2xl">
-                  <div className="group flex h-full flex-col justify-between rounded-2xl border border-[#E5EAE7] bg-white p-8 shadow-sm transition-all duration-300 hover:border-[#1D6F42] hover:shadow-[0_18px_40px_rgba(29,111,66,0.1)]">
-                    <div>
+            <div className="grid grid-cols-3 gap-2 lg:flex lg:flex-1 lg:flex-col lg:gap-1">
+              {PANELS.map((item, idx) => {
+                const isActive = idx === activeIndex;
+                return (
+                  <div
+                    key={item.id}
+                    onMouseEnter={() => {
+                      if (isActive) setPaused(true);
+                    }}
+                    onMouseLeave={() => {
+                      if (isActive) setPaused(false);
+                    }}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setActiveIndex(idx)}
+                      className={`group relative flex w-full items-center gap-3 rounded-[14px] px-3.5 py-3.5 text-left transition-colors duration-300 lg:gap-4 lg:px-5 lg:py-[18px] ${
+                        isActive
+                          ? "bg-white/[0.09]"
+                          : "hover:bg-white/[0.05]"
+                      }`}
+                    >
                       <span
-                        className={`inline-flex h-12 w-12 items-center justify-center rounded-xl ${pillar.iconBg} ${pillar.iconColor}`}
+                        className={`hidden min-w-[18px] font-[family-name:var(--font-mono)] text-[0.6rem] tracking-[0.1em] transition-colors lg:inline ${
+                          isActive ? "text-[#4ade80]" : "text-white/25"
+                        }`}
                       >
-                        <Icon className="h-6 w-6" />
+                        {item.id}
                       </span>
-                      <h3 className="mt-6 font-[family-name:var(--font-display)] text-xl font-bold text-[#111315]">
-                        {pillar.title}
-                      </h3>
-                      <p className="mt-3 text-sm leading-relaxed text-[#64748B] sm:text-[15px]">
-                        {pillar.description}
-                      </p>
-                    </div>
 
-                    <div className="mt-6 pt-4">
-                      <Link
-                        href={pillar.href}
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1D6F42] transition-colors hover:text-[#155733]"
+                      <span
+                        className={`flex-1 font-[family-name:var(--font-serif)] text-lg font-semibold leading-none tracking-[-0.02em] transition-colors lg:text-[1.55rem] ${
+                          isActive ? "text-white" : "text-white/30"
+                        }`}
                       >
-                        <span>{pillar.cta}</span>
-                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                      </Link>
+                        {item.tab}
+                      </span>
+
+                      <span
+                        className={`hidden h-7 w-7 shrink-0 items-center justify-center rounded-full border text-xs transition-all lg:inline-flex ${
+                          isActive
+                            ? "border-[#4ade80] bg-[#4ade80] text-[#0d3320]"
+                            : "border-white/12 text-white/20"
+                        }`}
+                      >
+                        &rarr;
+                      </span>
+                    </button>
+
+                    {/* Animated Progress Rail Under Active Tab */}
+                    <div
+                      className={`mx-5 mb-2.5 ml-[54px] hidden h-[2px] overflow-hidden rounded-sm bg-white/[0.08] transition-opacity lg:block ${
+                        isActive ? "opacity-100" : "opacity-0"
+                      }`}
+                    >
+                      {isActive && (
+                        <motion.div
+                          key={`${item.id}-${activeIndex}-${paused}`}
+                          initial={{ scaleX: 0 }}
+                          animate={{ scaleX: paused ? 0.5 : 1 }}
+                          transition={{
+                            duration: DURATION_MS / 1000,
+                            ease: "linear",
+                          }}
+                          className="h-full w-full origin-left bg-[#4ade80]"
+                        />
+                      )}
                     </div>
                   </div>
-                </Tilt3DCard>
-              </Reveal>
-            );
-          })}
+                );
+              })}
+            </div>
+
+            <div className="mt-8 hidden pt-8 font-[family-name:var(--font-mono)] text-[0.62rem] tracking-[0.08em] text-white/25 lg:block">
+              Content &middot; Strategy &middot; Web &middot; Growth
+            </div>
+          </div>
+
+          {/* RIGHT WHITE ANIMATED PANEL */}
+          <div className="relative flex min-h-[470px] flex-col justify-center overflow-hidden bg-white p-8 sm:p-14 lg:px-16 lg:py-[60px]">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={panel.id}
+                initial={{ opacity: 0, y: 32 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -24 }}
+                transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+                className="relative z-10"
+              >
+                <div className="mb-4 flex items-center gap-2.5 font-[family-name:var(--font-mono)] text-[0.66rem] uppercase tracking-[0.15em] text-[#1B5E38]">
+                  <span className="inline-block h-[2px] w-7 rounded-sm bg-[#1B5E38]" />
+                  <span>{panel.eyebrow}</span>
+                </div>
+
+                <h2 className="font-[family-name:var(--font-serif)] text-[clamp(1.85rem,3vw,2.65rem)] font-semibold leading-[1.18] tracking-[-0.025em] text-[#111111]">
+                  {panel.headingPrefix}
+                  <br />
+                  {panel.headingLine2}
+                  <em className="italic text-[#1B5E38]">
+                    {panel.headingItalic}
+                  </em>
+                  {"headingEnd" in panel ? panel.headingEnd : ""}
+                </h2>
+
+                <div className="my-6 h-px w-10 bg-[#e5e7eb]" />
+
+                <p className="mb-7 max-w-[460px] text-[0.96rem] leading-[1.85] text-[#6b7280]">
+                  {panel.body}
+                </p>
+
+                <div className="mb-9 flex flex-wrap gap-2">
+                  {panel.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full border border-[#1B5E38]/12 bg-[#eaf4ee] px-3.5 py-1.5 font-[family-name:var(--font-mono)] text-[0.74rem] font-semibold tracking-[0.04em] text-[#1B5E38] transition-colors hover:border-[#1B5E38] hover:bg-[#1B5E38] hover:text-white"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                <Link
+                  href={panel.ctaHref}
+                  className={`inline-flex items-center gap-2 rounded-[9px] border-2 px-7 py-3 text-[0.9rem] font-semibold transition-all duration-200 hover:-translate-y-0.5 ${
+                    panel.ctaStyle === "gold"
+                      ? "border-[#D4922A] bg-[#D4922A] text-white shadow-[0_4px_14px_rgba(212,146,42,0.24)] hover:bg-[#b87a22]"
+                      : "border-[#1B5E38] bg-[#1B5E38] text-white shadow-[0_4px_14px_rgba(27,94,56,0.22)] hover:bg-[#133f28]"
+                  }`}
+                >
+                  {panel.ctaText}
+                </Link>
+              </motion.div>
+            </AnimatePresence>
+
+            {/* Oversized Faint Watermark Number */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-6 right-8 select-none font-[family-name:var(--font-serif)] text-[6rem] font-bold leading-none tracking-[-0.05em] text-[#1B5E38]/[0.05] lg:text-[9rem]"
+            >
+              {panel.id}
+            </div>
+          </div>
         </div>
       </div>
     </section>

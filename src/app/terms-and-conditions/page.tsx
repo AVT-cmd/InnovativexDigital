@@ -14,7 +14,7 @@ export default function TermsPage() {
     <>
       <main id="main-content">
         <PageHeader
-          eyebrow="Legal"
+          breadcrumb="Terms & Conditions"
           titlePrefix="Terms &"
           titleItalic="Conditions"
           description={`Terms governing access to ${SITE_CONFIG.url} and digital services provided by ${SITE_CONFIG.name}.`}

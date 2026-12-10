@@ -1,133 +1,138 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Layers, Play } from "lucide-react";
+import { Layers, Play } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 
-const INSTAGRAM_POSTS = [
+const COL_UP_CARDS = [
   {
-    id: "reel-1",
-    type: "reel",
-    label: "Brand Reel · 01",
-    title: "Short-Form Storytelling",
-    subtitle: "High-retention brand film & reel production",
-    image: "/images/reel-content.jpg",
-    tall: true,
+    src: "/images/reel-content.jpg",
+    title: "Short-Form Reels Studio",
+    type: "reel" as const,
   },
   {
-    id: "post-2",
-    type: "carousel",
-    label: "Growth Strategy · 02",
-    title: "Search & Brand Authority",
-    subtitle: "Data-backed digital campaigns that convert",
-    image: "/images/reel-strategy.jpg",
-    tall: false,
+    src: "/images/reel-strategy.jpg",
+    title: "Search & Brand Strategy",
+    type: "carousel" as const,
   },
   {
-    id: "reel-3",
-    type: "reel",
-    label: "Performance · 03",
-    title: "Web & Paid Media Studio",
-    subtitle: "Next.js flagships & high-ROAS funnels",
-    image: "/images/reel-performance.jpg",
-    tall: false,
+    src: "/images/reel-performance.jpg",
+    title: "Conversion Web Engineering",
+    type: "reel" as const,
+  },
+] as const;
+
+const COL_DOWN_CARDS = [
+  {
+    src: "/images/reel-performance.jpg",
+    title: "Google & YouTube Growth",
+    type: "carousel" as const,
   },
   {
-    id: "post-4",
-    type: "carousel",
-    label: "Creator Program · 04",
-    title: "Creator & Talent Launchpad",
-    subtitle: "Identity, reels, and audience velocity",
-    image: null,
-    tall: true,
+    src: "/images/reel-content.jpg",
+    title: "Creator Production Set",
+    type: "reel" as const,
+  },
+  {
+    src: "/images/reel-strategy.jpg",
+    title: "Audience Analytics",
+    type: "carousel" as const,
   },
 ] as const;
 
 export function InstagramStorySection() {
   return (
-    <section className="relative border-t border-[#111315]/[0.06] bg-[#F4FAF6] py-20 sm:py-24">
-      <div className="mx-auto max-w-[1320px] px-6 md:px-10">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-          {/* Left Column: Exact Narrativex Stay Connected / Follow Our Story */}
-          <div className="lg:col-span-5">
+    <section id="social-home" className="bg-[#f4faf6] py-20">
+      <div className="mx-auto max-w-[1180px] px-7">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
+          {/* Left Copy Column */}
+          <div>
             <Reveal>
-              <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-[#EAF7EF] px-4 py-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#D97706]" />
-                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1D6F42]">
-                  Stay Connected
-                </span>
+              <div className="mb-[18px] inline-flex items-center gap-2 rounded-full bg-[#eaf4ee] px-3.5 py-1.5 font-[family-name:var(--font-mono)] text-[0.72rem] font-semibold uppercase tracking-[0.15em] text-[#1B5E38]">
+                <span className="h-[5px] w-[5px] rounded-full bg-[#D4922A]" />
+                <span>Stay Connected</span>
               </div>
 
-              <h2 className="font-[family-name:var(--font-serif)] text-4xl font-bold leading-[1.08] tracking-[-0.02em] text-[#111315] sm:text-5xl">
-                Follow Our <span className="text-[#1D6F42]">Story</span>
+              <h2 className="font-[family-name:var(--font-serif)] text-[clamp(2rem,3.5vw,3rem)] font-semibold leading-[1.18] text-[#111111]">
+                Follow Our <span className="gradient-text">Story</span>
               </h2>
 
-              <p className="mt-5 max-w-[440px] text-base leading-relaxed text-[#64748B]">
+              <p className="mb-7 mt-3.5 max-w-[460px] text-[1.02rem] leading-[1.78] text-[#6b7280]">
                 Behind the work, the wins, and the words — it all lives on our
                 Instagram. Join the community building the future of creative
                 media and digital growth.
               </p>
 
-              <div className="mt-8">
-                <Link
-                  href="/contact"
-                  className="group inline-flex items-center gap-2.5 rounded-xl bg-[#1D6F42] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_10px_24px_rgba(29,111,66,0.24)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#155733]"
-                >
-                  <span>Follow @innovatexdigital</span>
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                </Link>
-              </div>
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 rounded-[9px] border-2 border-[#1B5E38] bg-[#1B5E38] px-7 py-3 text-[0.9rem] font-semibold text-white shadow-[0_4px_14px_rgba(27,94,56,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#133f28]"
+              >
+                Follow @innovatexdigital &rarr;
+              </Link>
             </Reveal>
           </div>
 
-          {/* Right Column: Staggered 2-Column Reels / Posts Masonry Grid */}
-          <div className="lg:col-span-7">
-            <div className="grid grid-cols-2 gap-4 sm:gap-5">
-              {INSTAGRAM_POSTS.map((post, idx) => (
-                <Reveal key={post.id} delay={0.06 * idx}>
+          {/* Right Dual Counter-Scrolling Vertical Columns Matching Narrativex */}
+          <div className="flex h-[560px] gap-3 overflow-hidden">
+            {/* Column 1 Scrolling Up */}
+            <div className="flex-1 overflow-hidden">
+              <div className="animate-col-up flex flex-col gap-3">
+                {[...COL_UP_CARDS, ...COL_UP_CARDS].map((card, idx) => (
                   <div
-                    className={`group relative overflow-hidden rounded-2xl border border-[#111315]/[0.08] bg-gradient-to-br from-[#1D6F42] to-[#2DB563] text-white shadow-md transition-transform duration-300 hover:-translate-y-1 ${
-                      post.tall ? "aspect-[4/5]" : "aspect-[4/4]"
-                    } ${idx % 2 === 1 ? "sm:translate-y-4" : ""}`}
+                    key={`up-${idx}`}
+                    className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border-[1.5px] border-[#e5e7eb]"
                   >
-                    {post.image && (
-                      <>
-                        <Image
-                          src={post.image}
-                          alt={post.title}
-                          fill
-                          sizes="(max-width: 768px) 50vw, 35vw"
-                          className="object-cover transition-transform duration-500 group-hover:scale-105"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/15" />
-                      </>
-                    )}
-
-                    <div className="relative z-10 flex h-full flex-col justify-between p-5 sm:p-6">
-                      <div className="flex items-center justify-between">
-                        <span className="rounded-full bg-black/35 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
-                          {post.label}
-                        </span>
-                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-white text-[#111315] shadow-sm">
-                          {post.type === "reel" ? (
-                            <Play className="ml-0.5 h-4 w-4 fill-[#111315]" />
-                          ) : (
-                            <Layers className="h-4 w-4" />
-                          )}
-                        </span>
-                      </div>
-
-                      <div>
-                        <h3 className="font-[family-name:var(--font-serif)] text-lg font-bold leading-tight sm:text-2xl">
-                          {post.title}
-                        </h3>
-                        <p className="mt-1.5 text-xs text-white/90 sm:text-sm">
-                          {post.subtitle}
-                        </p>
-                      </div>
-                    </div>
+                    <Image
+                      src={card.src}
+                      alt={card.title}
+                      fill
+                      sizes="(max-width: 1024px) 50vw, 25vw"
+                      className="object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/15" />
+                    <span className="absolute right-2.5 top-2.5 inline-flex h-7 w-7 items-center justify-center rounded-md bg-white/90 text-[#111111] shadow-sm">
+                      {card.type === "reel" ? (
+                        <Play className="ml-0.5 h-3.5 w-3.5 fill-[#111111]" />
+                      ) : (
+                        <Layers className="h-3.5 w-3.5" />
+                      )}
+                    </span>
+                    <span className="absolute bottom-3 left-3 right-3 text-xs font-semibold text-white">
+                      {card.title}
+                    </span>
                   </div>
-                </Reveal>
-              ))}
+                ))}
+              </div>
+            </div>
+
+            {/* Column 2 Scrolling Down */}
+            <div className="flex-1 overflow-hidden">
+              <div className="animate-col-down flex flex-col gap-3">
+                {[...COL_DOWN_CARDS, ...COL_DOWN_CARDS].map((card, idx) => (
+                  <div
+                    key={`down-${idx}`}
+                    className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border-[1.5px] border-[#e5e7eb]"
+                  >
+                    <Image
+                      src={card.src}
+                      alt={card.title}
+                      fill
+                      sizes="(max-width: 1024px) 50vw, 25vw"
+                      className="object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/15" />
+                    <span className="absolute right-2.5 top-2.5 inline-flex h-7 w-7 items-center justify-center rounded-md bg-white/90 text-[#111111] shadow-sm">
+                      {card.type === "reel" ? (
+                        <Play className="ml-0.5 h-3.5 w-3.5 fill-[#111111]" />
+                      ) : (
+                        <Layers className="h-3.5 w-3.5" />
+                      )}
+                    </span>
+                    <span className="absolute bottom-3 left-3 right-3 text-xs font-semibold text-white">
+                      {card.title}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>

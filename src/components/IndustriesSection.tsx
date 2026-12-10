@@ -1,103 +1,137 @@
 import Link from "next/link";
 import { Clapperboard, Sparkles, Stethoscope, Utensils } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
-import { Tilt3DCard } from "@/components/Tilt3DCard";
 
 const NARRATIVEX_INDUSTRIES = [
   {
     id: "healthcare",
     name: "Healthcare & Doctors",
     description:
-      "Building trust through medically credible content, local search visibility, and patient-first digital presence.",
+      "Building trust through medically credible, patient-first content for clinics, hospitals, and personal medical brands.",
+    bullets: [
+      "Personal brand building",
+      "Patient education content",
+      "Search & clinic growth strategy",
+    ],
     icon: Stethoscope,
-    iconBg: "bg-[#DCEBFE]",
+    iconBg: "bg-[#dbeafe]",
     iconColor: "text-[#2563EB]",
   },
   {
     id: "food-beverage",
     name: "Food & Beverage",
     description:
-      "Turning restaurants, cloud kitchens, and hospitality brands into scroll-stopping local favourites.",
+      "Turning restaurants, cloud kitchens, and food brands into craveable content destinations that fill tables and drive orders.",
+    bullets: [
+      "Reel & video production",
+      "Brand storytelling",
+      "Social media growth",
+    ],
     icon: Utensils,
-    iconBg: "bg-[#FEF3C7]",
-    iconColor: "text-[#D97706]",
+    iconBg: "bg-[#fef3c7]",
+    iconColor: "text-[#D4922A]",
   },
   {
     id: "women-fashion",
     name: "Women & Fashion",
     description:
-      "Creating aspirational yet high-converting brand identity, reels, and D2C campaigns that sell.",
+      "Creating aspirational yet authentic content for boutiques, designers, and fashion labels that converts scroll into sales.",
+    bullets: [
+      "Lookbook & reel content",
+      "Brand identity",
+      "Performance & creator strategy",
+    ],
     icon: Sparkles,
-    iconBg: "bg-[#FCE7F3]",
+    iconBg: "bg-[#fce7f3]",
     iconColor: "text-[#DB2777]",
   },
   {
     id: "talent-creators",
     name: "Talent & Creator Management",
     description:
-      "Helping emerging creators, editors, and on-camera talent build sustainable personal brands and monetization.",
+      "Launching and scaling creators from follower counts to full businesses — with monetisation, brand deals, and personal brand strategy.",
+    bullets: [
+      "Creator monetisation",
+      "Brand partnerships",
+      "Audience growth",
+    ],
     icon: Clapperboard,
-    iconBg: "bg-[#E6F7EC]",
-    iconColor: "text-[#1D6F42]",
+    iconBg: "bg-[#f0fdf4]",
+    iconColor: "text-[#1B5E38]",
   },
 ] as const;
 
 export function IndustriesSection() {
   return (
-    <section
-      id="industries"
-      className="relative border-t border-[#111315]/[0.06] bg-white py-20 sm:py-24"
-    >
-      <div className="mx-auto max-w-[1320px] px-6 md:px-10">
+    <section id="industries" className="bg-white py-24">
+      <div className="mx-auto max-w-[1180px] px-7">
         <Reveal>
-          <div className="mx-auto max-w-[740px] text-center">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-[#EAF7EF] px-4 py-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#D97706]" />
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1D6F42]">
-                Where We Specialise
-              </span>
+          <div className="mx-auto mb-14 max-w-[640px] text-center">
+            <div className="mb-[18px] inline-flex items-center gap-2 rounded-full bg-[#eaf4ee] px-3.5 py-1.5 font-[family-name:var(--font-mono)] text-[0.72rem] font-semibold uppercase tracking-[0.15em] text-[#1B5E38]">
+              <span className="h-[5px] w-[5px] rounded-full bg-[#D4922A]" />
+              <span>Where We Specialise</span>
             </div>
 
-            <h2 className="font-[family-name:var(--font-serif)] text-4xl font-bold leading-[1.1] tracking-[-0.02em] text-[#111315] sm:text-5xl">
-              Industries We <span className="text-[#1D6F42]">Serve</span>
+            <h2 className="font-[family-name:var(--font-serif)] text-[clamp(2rem,3.5vw,3rem)] font-semibold leading-[1.18] text-[#111111]">
+              Industries We <span className="gradient-text">Serve</span>
             </h2>
 
-            <p className="mt-4 text-base leading-relaxed text-[#64748B] sm:text-lg">
+            <p className="mt-3.5 text-[1.02rem] leading-[1.78] text-[#6b7280]">
               We don&apos;t spread thin across every vertical. We go narrow and
               deep — where story-led content drives real commercial outcomes.
             </p>
           </div>
         </Reveal>
 
-        {/* Exact 4-Column Pastel-Icon Card Grid Matching Narrativex Screenshot */}
-        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {NARRATIVEX_INDUSTRIES.map((industry, idx) => {
             const Icon = industry.icon;
             return (
-              <Reveal key={industry.id} delay={0.05 * idx}>
-                <Tilt3DCard maxTilt={6} className="h-full rounded-2xl">
-                  <Link
-                    href="/contact"
-                    className="group flex h-full flex-col rounded-2xl border border-[#E5EAE7] bg-white p-7 shadow-sm transition-all duration-300 hover:border-[#1D6F42] hover:shadow-[0_18px_40px_rgba(29,111,66,0.1)]"
+              <Reveal key={industry.id} delay={0.07 * idx}>
+                <div className="flex h-full flex-col gap-3.5 rounded-[20px] border-[1.5px] border-[#e5e7eb] bg-white px-7 pb-8 pt-9 transition-all duration-200 hover:-translate-y-1 hover:border-[#1B5E38] hover:shadow-[0_8px_32px_rgba(0,0,0,0.09)]">
+                  <div
+                    className={`flex h-14 w-14 items-center justify-center rounded-[14px] ${industry.iconBg} ${industry.iconColor}`}
                   >
-                    <span
-                      className={`inline-flex h-13 w-13 items-center justify-center rounded-2xl ${industry.iconBg} ${industry.iconColor}`}
-                    >
-                      <Icon className="h-6 w-6" />
-                    </span>
+                    <Icon className="h-6 w-6" />
+                  </div>
 
-                    <h3 className="mt-6 font-[family-name:var(--font-display)] text-lg font-bold tracking-[-0.01em] text-[#111315] transition-colors group-hover:text-[#1D6F42]">
-                      {industry.name}
-                    </h3>
+                  <h3 className="text-[1.1rem] font-bold leading-[1.3] text-[#111111]">
+                    {industry.name}
+                  </h3>
 
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#64748B]">
-                      {industry.description}
-                    </p>
-                  </Link>
-                </Tilt3DCard>
+                  <p className="text-[0.88rem] leading-[1.7] text-[#6b7280]">
+                    {industry.description}
+                  </p>
+
+                  <ul className="mt-auto flex flex-col gap-2 pt-2">
+                    {industry.bullets.map((b) => (
+                      <li
+                        key={b}
+                        className="relative pl-[18px] text-[0.82rem] font-semibold text-[#1B5E38]"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="absolute left-0 font-normal text-[#1B5E38]"
+                        >
+                          &rarr;
+                        </span>
+                        {b}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </Reveal>
             );
           })}
+        </div>
+
+        <div className="mt-13 text-center">
+          <Link
+            href="/contact"
+            className="inline-flex items-center gap-2 rounded-[9px] border-2 border-[#D4922A] bg-[#D4922A] px-7 py-3 text-[0.9rem] font-semibold text-white shadow-[0_4px_14px_rgba(212,146,42,0.24)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#b87a22]"
+          >
+            Book a Free Strategy Call &rarr;
+          </Link>
         </div>
       </div>
     </section>

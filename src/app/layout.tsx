@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Playfair_Display, Space_Grotesk } from "next/font/google";
+import { Cormorant_Garamond, DM_Mono, DM_Sans } from "next/font/google";
 import { BrandCursor } from "@/components/BrandCursor";
 import { IntroSplash } from "@/components/IntroSplash";
 import { MotionProvider } from "@/components/MotionProvider";
@@ -9,30 +9,30 @@ import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { SITE_CONFIG } from "@/lib/site-data";
 import "./globals.css";
 
-const playfairDisplay = Playfair_Display({
+const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
+  weight: ["400", "600", "700"],
   style: ["normal", "italic"],
   variable: "--font-instrument-serif",
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const dmSans = DM_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-space-grotesk",
   display: "swap",
 });
 
-const inter = Inter({
+const dmMono = DM_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500"],
   variable: "--font-inter",
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#FFFFFF",
+  themeColor: "#1B5E38",
   width: "device-width",
   initialScale: 1,
 };
@@ -40,7 +40,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
   title: {
-    default: `${SITE_CONFIG.name} — Digital Marketing & Creative Agency`,
+    default: `${SITE_CONFIG.name} | Content, Marketing & Creative Agency`,
     template: `%s | ${SITE_CONFIG.name}`,
   },
   description: SITE_CONFIG.description,
@@ -50,10 +50,11 @@ export const metadata: Metadata = {
   keywords: [
     "Innovate X Digital",
     "Digital Marketing Agency",
+    "Content Marketing Hyderabad",
     "SEO Agency Hyderabad",
     "Performance Marketing",
     "Web Design and Development",
-    "Social Media Marketing",
+    "Creator Program",
     "Branding Agency",
   ],
   openGraph: {
@@ -119,11 +120,11 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${playfairDisplay.variable} ${spaceGrotesk.variable} ${inter.variable}`}
+      className={`${cormorant.variable} ${dmSans.variable} ${dmMono.variable}`}
     >
       <body
         suppressHydrationWarning
-        className="min-h-screen bg-white text-[#111315] antialiased selection:bg-[#2DB563]/20 selection:text-[#111315]"
+        className="min-h-screen bg-white text-[#111111] antialiased selection:bg-[#1B5E38]/20 selection:text-[#111111]"
       >
         <script
           type="application/ld+json"

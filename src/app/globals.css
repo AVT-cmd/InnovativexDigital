@@ -1,47 +1,56 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Narrativex-Style Pure White & Soft Mint Palette + Innovate X Emerald */
-  --color-bg-primary: #FFFFFF;
-  --color-bg-secondary: #F4FAF6;
-  --color-bg-elevated: #FFFFFF;
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f4faf6;
+  --color-bg-elevated: #ffffff;
 
-  /* Crisp Ink Typography */
-  --color-text-primary: #111315;
-  --color-text-secondary: #52555A;
-  --color-text-muted: #6B7280;
+  --color-text-primary: #111111;
+  --color-text-secondary: #6b7280;
+  --color-text-muted: #6b7280;
 
-  /* Brand Forest & Emerald Green */
-  --color-accent: #1D6F42;
-  --color-accent-bright: #2DB563;
-  --color-accent-deep: #155733;
-  --color-accent-ink: #FFFFFF;
+  --color-accent: #1B5E38;
+  --color-accent-bright: #2d9e5f;
+  --color-accent-deep: #133f28;
+  --color-accent-ink: #ffffff;
 
-  /* Fonts */
   --font-serif: var(--font-instrument-serif), Georgia, serif;
   --font-display: var(--font-space-grotesk), system-ui, sans-serif;
-  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-sans: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-mono: var(--font-inter), 'Courier New', monospace;
 }
 
 :root {
   color-scheme: light;
-  --bg-primary: #FFFFFF;
-  --bg-secondary: #F4FAF6;
-  --bg-elevated: #FFFFFF;
-  --text-primary: #111315;
-  --text-secondary: #52555A;
-  --text-muted: #6B7280;
-  --accent: #1D6F42;
-  --accent-bright: #2DB563;
-  --accent-deep: #155733;
-  --border-subtle: rgba(17, 19, 21, 0.08);
-  --border-hover: rgba(29, 111, 66, 0.55);
+  --green: #1B5E38;
+  --green-dark: #133f28;
+  --green-forest: #0d3320;
+  --green-mid: #226b43;
+  --green-light: #eaf4ee;
+  --green-pale: #f4faf6;
+  --gold: #D4922A;
+  --gold-dark: #b87a22;
+  --gold-light: #fdf3e3;
+  --charcoal: #111111;
+  --gray: #6b7280;
+  --gray-light: #f7f8f6;
+  --border: #e5e7eb;
+
+  --bg-primary: #ffffff;
+  --bg-secondary: #f4faf6;
+  --bg-elevated: #ffffff;
+  --text-primary: #111111;
+  --text-secondary: #6b7280;
+  --text-muted: #6b7280;
+  --accent: #1B5E38;
+  --accent-bright: #2d9e5f;
+  --accent-deep: #133f28;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
+  background-color: #ffffff;
+  color: #111111;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -51,9 +60,9 @@ html {
 }
 
 body {
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
-  font-family: var(--font-sans);
+  background-color: #ffffff;
+  color: #111111;
+  font-family: var(--font-space-grotesk), system-ui, -apple-system, sans-serif;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -67,75 +76,33 @@ body {
 }
 
 ::selection {
-  background-color: rgba(45, 181, 99, 0.22);
-  color: #111315;
+  background-color: rgba(27, 94, 56, 0.18);
+  color: #111111;
 }
 
-/* Editorial Hairline Grid for Light Canvas */
-.bg-editorial-grid {
-  background-image:
-    linear-gradient(to right, rgba(17, 19, 21, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(17, 19, 21, 0.045) 1px, transparent 1px);
-  background-size: 88px 88px;
+.gradient-text {
+  background: linear-gradient(135deg, #1B5E38 0%, #2d9e5f 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
-/* 3D Scene Keyframes (GPU-composited transform/opacity only) */
-@keyframes floatSlow {
+/* Reference Animations & Loops */
+@keyframes livepulse {
   0%, 100% {
-    transform: translate3d(0, 0px, 0);
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.45);
   }
   50% {
-    transform: translate3d(0, -14px, 0);
+    box-shadow: 0 0 0 6px rgba(74, 222, 128, 0);
   }
 }
 
-@keyframes orbitSpin {
-  0% {
-    transform: rotateX(68deg) rotateY(-18deg) rotateZ(0deg);
-  }
-  100% {
-    transform: rotateX(68deg) rotateY(-18deg) rotateZ(360deg);
-  }
-}
-
-@keyframes orbitSpinReverse {
-  0% {
-    transform: rotateX(74deg) rotateY(24deg) rotateZ(360deg);
-  }
-  100% {
-    transform: rotateX(74deg) rotateY(24deg) rotateZ(0deg);
-  }
-}
-
-@keyframes monolithRotate {
-  0% {
-    transform: rotateX(-16deg) rotateY(0deg) rotateZ(-6deg);
-  }
-  50% {
-    transform: rotateX(-12deg) rotateY(180deg) rotateZ(-4deg);
-  }
-  100% {
-    transform: rotateX(-16deg) rotateY(360deg) rotateZ(-6deg);
-  }
-}
-
-@keyframes pulseSoft {
+@keyframes scrollbounce {
   0%, 100% {
-    opacity: 0.55;
-    transform: scale(1);
+    transform: translateY(0);
   }
   50% {
-    opacity: 0.9;
-    transform: scale(1.06);
-  }
-}
-
-@keyframes scrollLine {
-  0% {
-    transform: translateY(-100%);
-  }
-  100% {
-    transform: translateY(200%);
+    transform: translateY(8px);
   }
 }
 
@@ -148,49 +115,60 @@ body {
   }
 }
 
+@keyframes scrollUp {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes scrollDown {
+  0% {
+    transform: translate3d(0, -50%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-livepulse {
+  animation: livepulse 2s infinite;
+}
+
+.animate-scrollbounce {
+  animation: scrollbounce 2.4s ease-in-out infinite;
+}
+
 .animate-marquee {
-  animation: marquee 28s linear infinite;
+  animation: marquee 32s linear infinite;
 }
 
-.animate-float-slow {
-  animation: floatSlow 7s ease-in-out infinite;
+.animate-clients {
+  animation: marquee 42s linear infinite;
 }
 
-.animate-orbit-spin {
-  animation: orbitSpin 26s linear infinite;
+.animate-testimonials {
+  animation: marquee 48s linear infinite;
 }
 
-.animate-orbit-spin-reverse {
-  animation: orbitSpinReverse 34s linear infinite;
+.animate-col-up {
+  animation: scrollUp 24s linear infinite;
 }
 
-.animate-monolith-rotate {
-  animation: monolithRotate 28s linear infinite;
-}
-
-.animate-pulse-soft {
-  animation: pulseSoft 5s ease-in-out infinite;
-}
-
-.animate-scroll-line {
-  animation: scrollLine 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-}
-
-.preserve-3d {
-  transform-style: preserve-3d;
-}
-
-.perspective-stage {
-  perspective: 1200px;
+.animate-col-down {
+  animation: scrollDown 24s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-float-slow,
-  .animate-orbit-spin,
-  .animate-orbit-spin-reverse,
-  .animate-monolith-rotate,
-  .animate-pulse-soft,
-  .animate-scroll-line {
+  .animate-marquee,
+  .animate-clients,
+  .animate-testimonials,
+  .animate-col-up,
+  .animate-col-down,
+  .animate-livepulse,
+  .animate-scrollbounce {
     animation: none !important;
   }
 }
