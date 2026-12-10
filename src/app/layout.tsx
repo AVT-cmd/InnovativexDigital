@@ -47,6 +47,16 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  icons: {
+    icon: [
+      { url: "/images/logo-mark.png", sizes: "176x176", type: "image/png" },
+      { url: "/favicon.ico", sizes: "32x32 48x48" },
+    ],
+    shortcut: "/images/logo-mark.png",
+    apple: [
+      { url: "/images/logo-mark.png", sizes: "176x176", type: "image/png" },
+    ],
+  },
   keywords: [
     "Innovate X Digital",
     "Digital Marketing Agency",
