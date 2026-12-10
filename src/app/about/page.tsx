@@ -20,14 +20,47 @@ import {
   CORE_VALUES,
   MISSION_POINTS,
   RESULTS_WE_FOCUS_ON,
+  SITE_CONFIG,
   WHY_CHOOSE_US,
 } from "@/lib/site-data";
 
 export const metadata: Metadata = {
-  title: "About Us",
+  title: "About Us — Digital Marketing & Personal Branding Agency",
   description:
-    "Learn about Innovate X Digital — a full-service digital marketing and personal branding agency in Hyderabad with 11+ years experience and 180+ happy clients.",
+    "Learn about Innovate X Digital — a full-service digital marketing and personal branding agency in Kothaguda, Hyderabad with 11+ years experience and 180+ happy clients.",
   alternates: { canonical: "/about" },
+  openGraph: {
+    title: `About ${SITE_CONFIG.name} — +180 Happy Clients & +11 Years Experience`,
+    description:
+      "Strategy × Creativity × Technology × Performance — explore our mission, core values, and 21+ featured client brands.",
+    url: `${SITE_CONFIG.url}/about`,
+    images: [{ url: "/images/og-cover.png", width: 1200, height: 630 }],
+  },
+};
+
+const ABOUT_JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE_CONFIG.url },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "About Us",
+          item: `${SITE_CONFIG.url}/about`,
+        },
+      ],
+    },
+    {
+      "@type": "AboutPage",
+      name: `About ${SITE_CONFIG.name}`,
+      url: `${SITE_CONFIG.url}/about`,
+      description: SITE_CONFIG.description,
+      mainEntity: { "@id": `${SITE_CONFIG.url}/#organization` },
+    },
+  ],
 };
 
 const VALUE_ICONS = [
@@ -41,6 +74,10 @@ const VALUE_ICONS = [
 export default function AboutPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(ABOUT_JSON_LD) }}
+      />
       <main id="main-content">
         <PageHeader
           breadcrumb="About Us"

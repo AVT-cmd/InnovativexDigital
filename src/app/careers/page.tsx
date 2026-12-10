@@ -12,11 +12,20 @@ import { Footer } from "@/components/Footer";
 import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/Reveal";
 
+import { SITE_CONFIG } from "@/lib/site-data";
+
 export const metadata: Metadata = {
-  title: "Careers",
+  title: "Careers — Digital Marketing, Content & Creative Roles",
   description:
     "Explore remote, hybrid, and Hyderabad creative and digital marketing roles at Innovate X Digital: Copywriters, Video Editors, Cinematographers, Brand Strategists, and Performance Marketers.",
   alternates: { canonical: "/careers" },
+  openGraph: {
+    title: `Careers at ${SITE_CONFIG.name}`,
+    description:
+      "Join our Hyderabad & remote team across content, video production, brand strategy, and performance marketing.",
+    url: `${SITE_CONFIG.url}/careers`,
+    images: [{ url: "/images/og-cover.png", width: 1200, height: 630 }],
+  },
 };
 
 const WHY_CARDS = [

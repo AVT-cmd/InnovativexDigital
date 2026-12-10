@@ -17,11 +17,20 @@ import { Footer } from "@/components/Footer";
 import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/Reveal";
 
+import { SITE_CONFIG } from "@/lib/site-data";
+
 export const metadata: Metadata = {
-  title: "Creator Program",
+  title: "Creator Program — Monetisation & Brand Deals for Creators",
   description:
     "Join the Innovate X Digital Creator Program — free to apply for Indian and global creators (500 to 500,000 followers) seeking custom monetization strategies, brand deals, and operator mentorship.",
   alternates: { canonical: "/creator-program" },
+  openGraph: {
+    title: `Creator Program | ${SITE_CONFIG.name}`,
+    description:
+      "Turn your audience into a business — free to apply for creators from 500 to 500K followers.",
+    url: `${SITE_CONFIG.url}/creator-program`,
+    images: [{ url: "/images/og-cover.png", width: 1200, height: 630 }],
+  },
 };
 
 export default function CreatorProgramPage() {

@@ -217,7 +217,7 @@ export function Footer() {
           <p>
             &copy; {currentYear} {SITE_CONFIG.name}. All rights reserved.
           </p>
-          <div className="flex gap-5">
+          <div className="flex flex-wrap justify-center gap-5">
             <Link
               href="/privacy-policy"
               className="transition-colors hover:text-white/75"
@@ -229,6 +229,12 @@ export function Footer() {
               className="transition-colors hover:text-white/75"
             >
               Terms of Service
+            </Link>
+            <Link
+              href="/security-policy"
+              className="transition-colors hover:text-white/75"
+            >
+              Security Policy
             </Link>
           </div>
         </div>

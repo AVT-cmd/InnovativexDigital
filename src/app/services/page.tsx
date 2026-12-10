@@ -32,13 +32,53 @@ import {
 import { Footer } from "@/components/Footer";
 import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/Reveal";
-import { PROCESS_STEPS } from "@/lib/site-data";
+import { PROCESS_STEPS, SERVICES, SITE_CONFIG } from "@/lib/site-data";
 
 export const metadata: Metadata = {
-  title: "Our Services",
+  title: "Digital Marketing, Personal Branding & AI Tech Services",
   description:
-    "Explore Innovate X Digital services: Digital Growth (SEO & Performance Marketing), Personal Branding, Creative Studio, Tech + AI Solutions, and Talent Management.",
+    "Explore Innovate X Digital services in Hyderabad: Digital Growth (SEO & Performance Ads), Personal Branding for Founders & Doctors, Creative Studio, and Tech + AI Solutions.",
   alternates: { canonical: "/services" },
+  openGraph: {
+    title: `Our Services | ${SITE_CONFIG.name}`,
+    description:
+      "Digital Growth, Personal Branding, Creative Studio, and Tech + AI Solutions built for measurable ROI.",
+    url: `${SITE_CONFIG.url}/services`,
+    images: [{ url: "/images/og-cover.png", width: 1200, height: 630 }],
+  },
+};
+
+const SERVICES_JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE_CONFIG.url },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Our Services",
+          item: `${SITE_CONFIG.url}/services`,
+        },
+      ],
+    },
+    {
+      "@type": "ItemList",
+      name: `${SITE_CONFIG.name} Service Pillars`,
+      itemListElement: SERVICES.map((svc, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        item: {
+          "@type": "Service",
+          name: svc.title,
+          description: svc.description,
+          provider: { "@id": `${SITE_CONFIG.url}/#organization` },
+          areaServed: "India",
+        },
+      })),
+    },
+  ],
 };
 
 const PROCESS_ICONS = [Search, Compass, Palette, Rocket, BarChart3, TrendingUp] as const;
@@ -46,6 +86,10 @@ const PROCESS_ICONS = [Search, Compass, Palette, Rocket, BarChart3, TrendingUp] 
 export default function ServicesPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(SERVICES_JSON_LD) }}
+      />
       <main id="main-content">
         <PageHeader
           breadcrumb="Our Services"

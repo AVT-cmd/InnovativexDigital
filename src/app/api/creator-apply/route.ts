@@ -1,10 +1,12 @@
 import { NextResponse } from "next/server";
 import {
+  NO_STORE_HEADERS,
   checkRateLimit,
   generateReferenceId,
   getClientIp,
   isValidEmail,
   sanitizeText,
+  validateJsonMutationRequest,
 } from "@/lib/security";
 
 const ALLOWED_PLATFORMS = new Set([
@@ -16,6 +18,14 @@ const ALLOWED_PLATFORMS = new Set([
 
 export async function POST(request: Request) {
   try {
+    const guard = validateJsonMutationRequest(request);
+    if (!guard.ok) {
+      return NextResponse.json(
+        { ok: false, error: guard.error },
+        { status: guard.status, headers: NO_STORE_HEADERS }
+      );
+    }
+
     const ip = getClientIp(request);
     const rate = checkRateLimit(`creator:${ip}`, 5, 60_000);
     if (!rate.allowed) {
@@ -26,7 +36,10 @@ export async function POST(request: Request) {
         },
         {
           status: 429,
-          headers: { "Retry-After": String(rate.retryAfterSec) },
+          headers: {
+            ...NO_STORE_HEADERS,
+            "Retry-After": String(rate.retryAfterSec),
+          },
         }
       );
     }
@@ -34,12 +47,18 @@ export async function POST(request: Request) {
     const body = await request.json();
 
     // Honeypot spam trap
-    if (typeof body.companyUrl === "string" && body.companyUrl.trim().length > 0) {
-      return NextResponse.json({
-        ok: true,
-        referenceId: generateReferenceId("IXC"),
-        message: "Application received.",
-      });
+    if (
+      typeof body.companyUrl === "string" &&
+      body.companyUrl.trim().length > 0
+    ) {
+      return NextResponse.json(
+        {
+          ok: true,
+          referenceId: generateReferenceId("IXC"),
+          message: "Application received.",
+        },
+        { headers: NO_STORE_HEADERS }
+      );
     }
 
     const name = sanitizeText(body.name, 100);
@@ -55,21 +74,24 @@ export async function POST(request: Request) {
     if (name.length < 2) {
       return NextResponse.json(
         { ok: false, error: "Please enter your name." },
-        { status: 400 }
+        { status: 400, headers: NO_STORE_HEADERS }
       );
     }
 
     if (!isValidEmail(email)) {
       return NextResponse.json(
         { ok: false, error: "Please enter a valid email address." },
-        { status: 400 }
+        { status: 400, headers: NO_STORE_HEADERS }
       );
     }
 
     if (handle.length < 2) {
       return NextResponse.json(
-        { ok: false, error: "Please include your social handle or channel URL." },
-        { status: 400 }
+        {
+          ok: false,
+          error: "Please include your social handle or channel URL.",
+        },
+        { status: 400, headers: NO_STORE_HEADERS }
       );
     }
 
@@ -82,6 +104,7 @@ export async function POST(request: Request) {
       platform,
       handle,
       niche,
+      goalsLength: goals.length,
       receivedAt: new Date().toISOString(),
     });
 
@@ -92,12 +115,12 @@ export async function POST(request: Request) {
         message:
           "Creator Program application submitted! Our talent team reviews applications within 2 working days.",
       },
-      { status: 200 }
+      { status: 200, headers: NO_STORE_HEADERS }
     );
   } catch {
     return NextResponse.json(
       { ok: false, error: "Invalid application payload. Please try again." },
-      { status: 400 }
+      { status: 400, headers: NO_STORE_HEADERS }
     );
   }
 }
