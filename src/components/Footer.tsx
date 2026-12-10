@@ -61,15 +61,24 @@ export function Footer() {
               </a>
             </div>
 
-            {/* Rounded Phone Pill */}
+            {/* Rounded Phone & Email Pills */}
             <div className="mt-4 flex flex-col items-start gap-2.5">
-              <a
-                href={SITE_CONFIG.phoneHref}
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.08] px-[18px] py-2.5 text-[0.85rem] font-semibold text-white transition-colors hover:bg-white/[0.15]"
-              >
-                <Phone className="h-4 w-4 text-[#4ade80]" />
-                <span>{SITE_CONFIG.phone}</span>
-              </a>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <a
+                  href={SITE_CONFIG.phoneHref}
+                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.08] px-[18px] py-2.5 text-[0.84rem] font-semibold text-white transition-colors hover:border-[#4ade80]/50 hover:bg-white/[0.15]"
+                >
+                  <Phone className="h-4 w-4 text-[#4ade80]" />
+                  <span>{SITE_CONFIG.phone}</span>
+                </a>
+                <a
+                  href={`mailto:${SITE_CONFIG.email}`}
+                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.08] px-[18px] py-2.5 text-[0.84rem] font-semibold text-white transition-colors hover:border-[#D4922A]/60 hover:bg-white/[0.15]"
+                >
+                  <Mail className="h-4 w-4 text-[#D4922A]" />
+                  <span>{SITE_CONFIG.email}</span>
+                </a>
+              </div>
               <span className="inline-flex items-start gap-2 text-xs leading-relaxed text-white/40">
                 <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#D4922A]" />
                 <span>{SITE_CONFIG.address.full}</span>
