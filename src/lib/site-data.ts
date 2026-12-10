@@ -61,8 +61,7 @@ export const SITE_CONFIG = {
   description:
     "Innovate X Digital is a full-service digital marketing and personal branding agency in Hyderabad helping startups, SMEs, enterprises, entrepreneurs, creators, doctors, CEOs, and professionals establish a powerful digital presence.",
   url: "https://innovatexdigital.com",
-  email: "Hello@innovatexdigital.com",
-  secondaryEmail: "innovatexdigital7@gmail.com",
+  email: "innovativexdigital@gmail.com",
   phone: "+91 8074 951 015",
   phoneHref: "tel:+918074951015",
   whatsappNumber: "918074951015",

@@ -1,5 +1,5 @@
 # Innovate X Digital — RFC 9116 Security Disclosure
-Contact: mailto:Hello@innovatexdigital.com
+Contact: mailto:innovativexdigital@gmail.com
 Contact: https://innovatexdigital.com/contact
 Expires: 2027-12-31T23:59:59.000Z
 Preferred-Languages: en

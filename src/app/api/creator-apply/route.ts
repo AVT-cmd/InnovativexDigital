@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { buildEmailTemplate, sendAgencyEmail } from "@/lib/email";
 import {
   NO_STORE_HEADERS,
   checkRateLimit,
@@ -8,6 +9,8 @@ import {
   sanitizeText,
   validateJsonMutationRequest,
 } from "@/lib/security";
+
+export const runtime = "nodejs";
 
 const ALLOWED_PLATFORMS = new Set([
   "Instagram",
@@ -96,6 +99,50 @@ export async function POST(request: Request) {
     }
 
     const referenceId = generateReferenceId("IXC");
+    const receivedAt = new Date().toISOString();
+
+    const html = buildEmailTemplate({
+      badge: "Creator Program Application",
+      heading: `${name} — ${platform}`,
+      referenceId,
+      rows: [
+        { label: "Creator Name", value: name },
+        { label: "Email Address", value: email },
+        { label: "Primary Platform", value: platform },
+        { label: "Handle / Link", value: handle },
+        { label: "Content Type", value: niche || "Not specified" },
+        { label: "Received At", value: receivedAt },
+      ],
+      messageBody: goals,
+    });
+
+    const text = [
+      `New Creator Program Application (${referenceId})`,
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Platform: ${platform}`,
+      `Handle: ${handle}`,
+      `Content Type: ${niche || "Not specified"}`,
+      "",
+      "Goals:",
+      goals,
+    ].join("\n");
+
+    const delivery = await sendAgencyEmail({
+      subject: `[Innovate X Creator Program] ${name} (${handle})`,
+      replyTo: email,
+      text,
+      html,
+      fields: {
+        Reference: referenceId,
+        Name: name,
+        Email: email,
+        Platform: platform,
+        Handle: handle,
+        "Content Type": niche || "Not specified",
+        Goals: goals,
+      },
+    });
 
     console.info("[Innovate X Digital · Creator Program Application]", {
       referenceId,
@@ -104,16 +151,18 @@ export async function POST(request: Request) {
       platform,
       handle,
       niche,
-      goalsLength: goals.length,
-      receivedAt: new Date().toISOString(),
+      emailProvider: delivery.provider,
+      emailDelivered: delivery.delivered,
+      receivedAt,
     });
 
     return NextResponse.json(
       {
         ok: true,
         referenceId,
+        emailDelivered: delivery.delivered,
         message:
-          "Creator Program application submitted! Our talent team reviews applications within 2 working days.",
+          "Creator Program application sent to innovativexdigital@gmail.com! Our talent team reviews applications within 2 working days.",
       },
       { status: 200, headers: NO_STORE_HEADERS }
     );

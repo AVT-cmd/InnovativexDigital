@@ -13,7 +13,7 @@ Only the latest production deployment on `main` (`https://innovatexdigital.com` 
 
 We take the security of our website, client data, and digital infrastructure seriously. If you discover a security vulnerability, please report it responsibly:
 
-- **Primary Security Contact**: [Hello@innovatexdigital.com](mailto:Hello@innovatexdigital.com)
+- **Primary Security Contact**: [innovativexdigital@gmail.com](mailto:innovativexdigital@gmail.com)
 - **RFC 9116 Disclosure File**: `https://innovatexdigital.com/.well-known/security.txt`
 - **Public Policy Page**: `https://innovatexdigital.com/security-policy`
 

@@ -197,7 +197,7 @@ export function ContactInteractive() {
                       {SITE_CONFIG.email}
                     </p>
                     <span className="text-xs text-[#6b7280]">
-                      Alt: {SITE_CONFIG.secondaryEmail}
+                      We reply within 1–2 working days
                     </span>
                   </div>
                 </a>

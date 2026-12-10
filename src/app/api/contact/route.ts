@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { buildEmailTemplate, sendAgencyEmail } from "@/lib/email";
 import {
   NO_STORE_HEADERS,
   checkRateLimit,
@@ -8,6 +9,8 @@ import {
   sanitizeText,
   validateJsonMutationRequest,
 } from "@/lib/security";
+
+export const runtime = "nodejs";
 
 const ALLOWED_INQUIRY_TYPES = new Set([
   "Digital Growth (SEO & Performance Ads)",
@@ -105,6 +108,50 @@ export async function POST(request: Request) {
     }
 
     const referenceId = generateReferenceId("IXD");
+    const receivedAt = new Date().toISOString();
+
+    const html = buildEmailTemplate({
+      badge: "New Website Inquiry",
+      heading: `${inquiryType} — ${name}`,
+      referenceId,
+      rows: [
+        { label: "Full Name", value: name },
+        { label: "Email Address", value: email },
+        { label: "Enquiry Type", value: inquiryType },
+        ...(company ? [{ label: "Category / Role", value: company }] : []),
+        { label: "Received At", value: receivedAt },
+      ],
+      messageBody: message,
+    });
+
+    const text = [
+      `New Innovate X Digital Website Inquiry (${referenceId})`,
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Enquiry Type: ${inquiryType}`,
+      company ? `Category / Role: ${company}` : "",
+      `Received At: ${receivedAt}`,
+      "",
+      "Message:",
+      message,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    const delivery = await sendAgencyEmail({
+      subject: `[Innovate X Digital] ${inquiryType} from ${name} (${referenceId})`,
+      replyTo: email,
+      text,
+      html,
+      fields: {
+        Reference: referenceId,
+        Name: name,
+        Email: email,
+        "Enquiry Type": inquiryType,
+        Category: company || "General",
+        Message: message,
+      },
+    });
 
     console.info("[Innovate X Digital · Contact Inquiry]", {
       referenceId,
@@ -112,15 +159,18 @@ export async function POST(request: Request) {
       name,
       email,
       company,
-      receivedAt: new Date().toISOString(),
+      emailProvider: delivery.provider,
+      emailDelivered: delivery.delivered,
+      receivedAt,
     });
 
     return NextResponse.json(
       {
         ok: true,
         referenceId,
+        emailDelivered: delivery.delivered,
         message:
-          "Inquiry received. Our team responds within 1–2 working days (Mon–Sat, 10 AM – 6 PM IST).",
+          "Message sent to innovativexdigital@gmail.com! Our team responds within 1–2 working days (Mon–Sat, 10 AM – 6 PM IST).",
       },
       { status: 200, headers: NO_STORE_HEADERS }
     );
