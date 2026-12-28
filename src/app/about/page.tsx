@@ -4,9 +4,6 @@ import Link from "next/link";
 import {
   Award,
   Check,
-  ExternalLink,
-  Globe,
-  Instagram,
   Lightbulb,
   ShieldCheck,
   Sparkles,
@@ -324,45 +321,11 @@ export default function AboutPage() {
                   <div className="line-clamp-1 text-xs font-bold text-[#111111]">
                     {client.name}
                   </div>
-                  <div className="mt-0.5 line-clamp-1 text-[10px] text-[#6b7280]">
-                    {client.industry}
-                  </div>
-                  <div className="mt-2 flex items-center justify-center gap-1.5">
-                    {client.website && (
-                      <a
-                        href={client.website}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${client.name} website`}
-                        className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#eaf4ee] text-[#1B5E38] transition-colors hover:bg-[#1B5E38] hover:text-white"
-                      >
-                        <Globe className="h-3 w-3" />
-                      </a>
-                    )}
-                    {client.instagramUrl && (
-                      <a
-                        href={client.instagramUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${client.name} Instagram`}
-                        className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#fdf3e3] text-[#b87a22] transition-colors hover:bg-[#D4922A] hover:text-white"
-                      >
-                        <Instagram className="h-3 w-3" />
-                      </a>
-                    )}
-                  </div>
                 </div>
               ))}
             </div>
 
             <div className="mt-12 flex flex-wrap justify-center gap-3.5">
-              <Link
-                href="/#our-clients"
-                className="inline-flex items-center gap-2 rounded-[9px] border-2 border-[#1B5E38] bg-transparent px-6 py-3 text-[0.9rem] font-semibold text-[#1B5E38] transition-all hover:bg-[#1B5E38] hover:text-white"
-              >
-                <span>View Detailed Client Cards</span>
-                <ExternalLink className="h-4 w-4" />
-              </Link>
               <Link
                 href="/contact"
                 className="inline-flex items-center gap-2 rounded-[9px] border-2 border-[#D4922A] bg-[#D4922A] px-7 py-3 text-[0.9rem] font-semibold text-white shadow-[0_4px_14px_rgba(212,146,42,0.24)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#b87a22]"
