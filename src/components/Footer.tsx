@@ -110,6 +110,30 @@ export function Footer() {
               </li>
               <li>
                 <Link
+                  href="/#who-we-help"
+                  className="text-white/45 transition-colors hover:text-white/85"
+                >
+                  Who We Help
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/#packages"
+                  className="text-white/45 transition-colors hover:text-white/85"
+                >
+                  Our Packages
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/#instagram-audit"
+                  className="text-white/45 transition-colors hover:text-white/85"
+                >
+                  Free Instagram Audit
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/#our-clients"
                   className="text-white/45 transition-colors hover:text-white/85"
                 >

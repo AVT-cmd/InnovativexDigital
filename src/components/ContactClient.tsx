@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import {
   Briefcase,
@@ -97,6 +97,30 @@ export function ContactInteractive() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const currentTab = TABS.find((t) => t.id === activeTab) || TABS[0];
+
+  // Pre-fill tab, enquiry type & starter message when arriving from Who We Help or Packages CTAs
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const tabParam = params.get("tab");
+    const enquiryParam = params.get("enquiry");
+    const packageParam = params.get("package");
+
+    if (tabParam === "brand" || tabParam === "creator" || tabParam === "career") {
+      setActiveTab(tabParam);
+      const matchedTab = TABS.find((t) => t.id === tabParam);
+      if (matchedTab && !enquiryParam) {
+        setEnquiryType(matchedTab.defaultEnquiry);
+      }
+    }
+    if (enquiryParam) {
+      setEnquiryType(enquiryParam);
+    }
+    if (packageParam) {
+      setMessage(
+        `Hi Innovate X Digital team, I'd like a quote and details for the ${packageParam} package.`
+      );
+    }
+  }, []);
 
   const handleSelectTab = (tab: (typeof TABS)[number]) => {
     setActiveTab(tab.id);

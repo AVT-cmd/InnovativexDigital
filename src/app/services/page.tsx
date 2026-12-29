@@ -31,6 +31,7 @@ import {
 } from "lucide-react";
 import { Footer } from "@/components/Footer";
 import { PageHeader } from "@/components/PageHeader";
+import { PricingSection } from "@/components/PricingSection";
 import { Reveal } from "@/components/Reveal";
 import { PROCESS_STEPS, SERVICES, SITE_CONFIG } from "@/lib/site-data";
 
@@ -130,6 +131,12 @@ export default function ServicesPage() {
               className="rounded-lg px-3 py-1.5 font-[family-name:var(--font-mono)] text-xs font-semibold text-[#6b7280] transition-colors hover:bg-[#eaf4ee] hover:text-[#1B5E38]"
             >
               05 &middot; Talent &amp; Creators
+            </a>
+            <a
+              href="#packages"
+              className="rounded-lg px-3 py-1.5 font-[family-name:var(--font-mono)] text-xs font-semibold text-[#1B5E38] transition-colors hover:bg-[#eaf4ee]"
+            >
+              Packages &rarr;
             </a>
           </div>
         </div>
@@ -748,6 +755,9 @@ export default function ServicesPage() {
             </div>
           </div>
         </section>
+
+        {/* PRICING & PACKAGES */}
+        <PricingSection compact />
 
         {/* OUR 6-STEP PROCESS (Slide 12: UNDERSTAND → STRATEGIZE → CREATE → LAUNCH → OPTIMIZE → SCALE) */}
         <section id="how-we-work" className="bg-[#133f28] py-24 text-white">

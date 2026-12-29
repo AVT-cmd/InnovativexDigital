@@ -5,6 +5,7 @@ import { IntroSplash } from "@/components/IntroSplash";
 import { MotionProvider } from "@/components/MotionProvider";
 import { Navbar } from "@/components/Navbar";
 import { ScrollProgressBar } from "@/components/ScrollProgressBar";
+import { StrategyCallProvider } from "@/components/StrategyCallContext";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { SERVICES, SITE_CONFIG } from "@/lib/site-data";
 import "./globals.css";
@@ -233,12 +234,14 @@ export default function RootLayout({
           }}
         />
         <MotionProvider>
-          <IntroSplash />
-          <ScrollProgressBar />
-          <BrandCursor />
-          <Navbar />
-          {children}
-          <WhatsAppFloat />
+          <StrategyCallProvider>
+            <IntroSplash />
+            <ScrollProgressBar />
+            <BrandCursor />
+            <Navbar />
+            {children}
+            <WhatsAppFloat />
+          </StrategyCallProvider>
         </MotionProvider>
       </body>
     </html>

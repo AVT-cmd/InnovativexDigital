@@ -1,12 +1,19 @@
 import nodemailer from "nodemailer";
 import { SITE_CONFIG } from "@/lib/site-data";
 
+export interface EmailAttachment {
+  filename: string;
+  content: string;
+  contentType?: string;
+}
+
 export interface SendAgencyEmailParams {
   subject: string;
   replyTo?: string;
   text: string;
   html: string;
   fields: Record<string, string>;
+  attachments?: EmailAttachment[];
 }
 
 export interface SendUserConfirmationParams {
@@ -14,6 +21,7 @@ export interface SendUserConfirmationParams {
   subject: string;
   text: string;
   html: string;
+  attachments?: EmailAttachment[];
 }
 
 export interface EmailDeliveryResult {
@@ -283,6 +291,7 @@ export async function sendAgencyEmail(
         subject: params.subject,
         text: params.text,
         html: params.html,
+        ...(params.attachments ? { attachments: params.attachments } : {}),
       });
 
       return { delivered: true, provider: "smtp" };
@@ -387,6 +396,7 @@ export async function sendUserConfirmationEmail(
         subject: params.subject,
         text: params.text,
         html: params.html,
+        ...(params.attachments ? { attachments: params.attachments } : {}),
       });
 
       return { delivered: true, provider: "smtp" };
@@ -474,6 +484,9 @@ export async function sendDualEmails(
         subject: agencyParams.subject,
         text: agencyParams.text,
         html: agencyParams.html,
+        ...(agencyParams.attachments
+          ? { attachments: agencyParams.attachments }
+          : {}),
       });
       agency = { delivered: true, provider: "smtp" };
     } catch (err) {
@@ -492,6 +505,9 @@ export async function sendDualEmails(
         subject: userParams.subject,
         text: userParams.text,
         html: userParams.html,
+        ...(userParams.attachments
+          ? { attachments: userParams.attachments }
+          : {}),
       });
       user = { delivered: true, provider: "smtp" };
     } catch (err) {

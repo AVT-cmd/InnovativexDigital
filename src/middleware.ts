@@ -38,13 +38,23 @@ export function middleware(request: NextRequest) {
 
   // Enforce Same-Origin & JSON limits on mutating API routes
   if (lowerPath.startsWith("/api/")) {
+    const isBookingAvailabilityGet =
+      lowerPath === "/api/strategy-call" && request.method === "GET";
+
+    if (isBookingAvailabilityGet) {
+      return NextResponse.next();
+    }
+
     if (!["POST", "OPTIONS"].includes(request.method)) {
       return NextResponse.json(
         { ok: false, error: "Method Not Allowed" },
         {
           status: 405,
           headers: {
-            Allow: "POST, OPTIONS",
+            Allow:
+              lowerPath === "/api/strategy-call"
+                ? "GET, POST, OPTIONS"
+                : "POST, OPTIONS",
             "Cache-Control": "no-store",
             "X-Robots-Tag": "noindex, nofollow",
           },

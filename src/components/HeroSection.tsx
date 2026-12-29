@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { Pause, Play, Volume2, VolumeX } from "lucide-react";
+import { useStrategyCall } from "@/components/StrategyCallContext";
 
 const HERO_VIDEOS = [
   {
@@ -88,6 +89,7 @@ function AnimatedStat({
 }
 
 export function HeroSection() {
+  const { openBooking } = useStrategyCall();
   const videoRef = useRef<HTMLVideoElement>(null);
   const statsRef = useRef<HTMLDivElement>(null);
 
@@ -215,12 +217,13 @@ export function HeroSection() {
           </h1>
 
           <div className="mt-11 flex flex-wrap items-center gap-3.5">
-            <Link
-              href="/contact"
+            <button
+              type="button"
+              onClick={() => openBooking("General Strategy Call")}
               className="inline-flex items-center gap-2.5 rounded-[9px] border-2 border-[#D4922A] bg-[#D4922A] px-7 py-3.5 text-[0.9rem] font-semibold tracking-[0.01em] text-white shadow-[0_4px_14px_rgba(212,146,42,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#b87a22] hover:bg-[#b87a22] hover:shadow-[0_8px_28px_rgba(212,146,42,0.35)]"
             >
               <span>Book a Free Strategy Call &rarr;</span>
-            </Link>
+            </button>
             <Link
               href="#our-clients"
               className="inline-flex items-center gap-2 rounded-[9px] border-2 border-white/25 bg-white/[0.08] px-6 py-3.5 text-[0.9rem] font-semibold text-white backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-white/50 hover:bg-white/[0.16]"

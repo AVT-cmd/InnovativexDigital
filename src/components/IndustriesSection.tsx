@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { Building2, Clapperboard, Stethoscope, Utensils } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
+import { StrategyCallButton } from "@/components/StrategyCallContext";
 import { ALL_INDUSTRIES } from "@/lib/site-data";
 
 const FEATURED_INDUSTRIES = [
@@ -150,12 +150,12 @@ export function IndustriesSection() {
         </Reveal>
 
         <div className="mt-12 text-center">
-          <Link
-            href="/contact"
+          <StrategyCallButton
+            topic="Industry Growth Strategy"
             className="inline-flex items-center gap-2 rounded-[9px] border-2 border-[#D4922A] bg-[#D4922A] px-7 py-3 text-[0.9rem] font-semibold text-white shadow-[0_4px_14px_rgba(212,146,42,0.24)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#b87a22]"
           >
             Book a Free Strategy Call &rarr;
-          </Link>
+          </StrategyCallButton>
         </div>
       </div>
     </section>

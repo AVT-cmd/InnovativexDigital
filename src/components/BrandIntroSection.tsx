@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
+import { useStrategyCall } from "@/components/StrategyCallContext";
 
 const PANELS = [
   {
@@ -62,6 +63,7 @@ const PANELS = [
 const DURATION_MS = 5000;
 
 export function BrandIntroSection() {
+  const { openBooking } = useStrategyCall();
   const sectionRef = useRef<HTMLElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -234,16 +236,22 @@ export function BrandIntroSection() {
                   ))}
                 </div>
 
-                <Link
-                  href={panel.ctaHref}
-                  className={`inline-flex items-center gap-2 rounded-[9px] border-2 px-7 py-3 text-[0.9rem] font-semibold transition-all duration-200 hover:-translate-y-0.5 ${
-                    panel.ctaStyle === "gold"
-                      ? "border-[#D4922A] bg-[#D4922A] text-white shadow-[0_4px_14px_rgba(212,146,42,0.24)] hover:bg-[#b87a22]"
-                      : "border-[#1B5E38] bg-[#1B5E38] text-white shadow-[0_4px_14px_rgba(27,94,56,0.22)] hover:bg-[#133f28]"
-                  }`}
-                >
-                  {panel.ctaText}
-                </Link>
+                {panel.id === "03" ? (
+                  <button
+                    type="button"
+                    onClick={() => openBooking("Growth Partnership Strategy")}
+                    className="inline-flex items-center gap-2 rounded-[9px] border-2 border-[#D4922A] bg-[#D4922A] px-7 py-3 text-[0.9rem] font-semibold text-white shadow-[0_4px_14px_rgba(212,146,42,0.24)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#b87a22]"
+                  >
+                    {panel.ctaText}
+                  </button>
+                ) : (
+                  <Link
+                    href={panel.ctaHref}
+                    className="inline-flex items-center gap-2 rounded-[9px] border-2 border-[#1B5E38] bg-[#1B5E38] px-7 py-3 text-[0.9rem] font-semibold text-white shadow-[0_4px_14px_rgba(27,94,56,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#133f28]"
+                  >
+                    {panel.ctaText}
+                  </Link>
+                )}
               </motion.div>
             </AnimatePresence>
 
