@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   title: "Creator Program — Monetisation & Brand Deals for Creators",
   description:
     "Join the Innovate X Digital Creator Program — free to apply for Indian and global creators (500 to 500,000 followers) seeking custom monetization strategies, brand deals, and operator mentorship.",
-  alternates: { canonical: "/creator-program" },
+  alternates: { canonical: `${SITE_CONFIG.url}/creator-program` },
   openGraph: {
     title: `Creator Program | ${SITE_CONFIG.name}`,
     description:

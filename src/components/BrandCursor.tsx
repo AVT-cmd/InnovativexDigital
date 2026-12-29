@@ -34,10 +34,8 @@ interface Ripple {
 /**
  * Creative Signature Brand Cursor for Innovate X Digital
  * - Velocity-tilting emerald X-arrow logo pointer
- * - 60fps silky tapered emerald comet ribbon + micro-sparks on fast motion
- * - Rotating orbital calibration ring that morphs with contextual action badges on hover
- * - Radial emerald shockwave ripple + spark burst on every click
- * Automatically disabled on touch devices and when prefers-reduced-motion is enabled.
+ * - On-demand canvas loop (0% idle CPU/battery) for comet ribbon, micro-sparks & click ripples
+ * - Automatically disabled on touch devices and when prefers-reduced-motion is enabled.
  */
 export function BrandCursor() {
   const prefersReducedMotion = useReducedMotion();
@@ -48,21 +46,19 @@ export function BrandCursor() {
   const [hoverLabel, setHoverLabel] = useState<string | null>(null);
   const [pressed, setPressed] = useState(false);
 
-  // Instant logo pointer position
   const pointerX = useMotionValue(-120);
   const pointerY = useMotionValue(-120);
   const rawTilt = useMotionValue(0);
 
-  // Spring-lagged outer orbital ring & smooth velocity tilt
   const ringX = useSpring(pointerX, { stiffness: 260, damping: 24, mass: 0.45 });
   const ringY = useSpring(pointerY, { stiffness: 260, damping: 24, mass: 0.45 });
   const tilt = useSpring(rawTilt, { stiffness: 200, damping: 18 });
 
-  // Canvas trail, sparks, and click ripples stored in refs for 60fps zero-rerender performance
   const trailRef = useRef<TrailPoint[]>([]);
   const sparksRef = useRef<Spark[]>([]);
   const ripplesRef = useRef<Ripple[]>([]);
   const lastPosRef = useRef({ x: -120, y: -120 });
+  const startLoopRef = useRef<() => void>(() => {});
 
   useEffect(() => {
     if (prefersReducedMotion) return;
@@ -86,13 +82,11 @@ export function BrandCursor() {
       }
       setVisible(true);
 
-      // Push point into silky comet ribbon
       trailRef.current.push({ x, y, life: 1 });
       if (trailRef.current.length > 26) {
         trailRef.current.shift();
       }
 
-      // Emit subtle emerald micro-sparks on fast sweeps
       if (speed > 18 && sparksRef.current.length < 28) {
         sparksRef.current.push({
           x,
@@ -104,7 +98,8 @@ export function BrandCursor() {
         });
       }
 
-      // Detect contextual interactive target label
+      startLoopRef.current();
+
       const target = e.target as HTMLElement | null;
       const interactiveEl = target?.closest(
         "a, button, [role='button'], input, textarea, select"
@@ -112,11 +107,22 @@ export function BrandCursor() {
 
       if (interactiveEl) {
         const text = (interactiveEl.textContent || "").toLowerCase();
-        if (interactiveEl.tagName === "INPUT" || interactiveEl.tagName === "TEXTAREA") {
+        if (
+          interactiveEl.tagName === "INPUT" ||
+          interactiveEl.tagName === "TEXTAREA"
+        ) {
           setHoverLabel("TYPE");
-        } else if (text.includes("talk") || text.includes("call") || text.includes("contact")) {
+        } else if (
+          text.includes("talk") ||
+          text.includes("call") ||
+          text.includes("contact")
+        ) {
           setHoverLabel("TALK");
-        } else if (text.includes("work") || text.includes("case") || text.includes("explore")) {
+        } else if (
+          text.includes("work") ||
+          text.includes("case") ||
+          text.includes("explore")
+        ) {
           setHoverLabel("VIEW");
         } else {
           setHoverLabel("CLICK");
@@ -130,10 +136,8 @@ export function BrandCursor() {
       setPressed(true);
       const { clientX: x, clientY: y } = e;
 
-      // Spawn radial emerald shockwave ripple
       ripplesRef.current.push({ x, y, radius: 8, alpha: 0.85 });
 
-      // Spawn 7-spark celebratory emerald click burst
       for (let i = 0; i < 7; i++) {
         const angle = (i / 7) * Math.PI * 2 + Math.random() * 0.4;
         const velocity = 2.2 + Math.random() * 2.4;
@@ -146,6 +150,8 @@ export function BrandCursor() {
           size: 2.2 + Math.random() * 1.6,
         });
       }
+
+      startLoopRef.current();
     };
 
     const handleUp = () => setPressed(false);
@@ -171,7 +177,7 @@ export function BrandCursor() {
     };
   }, [prefersReducedMotion, pointerX, pointerY, rawTilt]);
 
-  // 60fps Canvas Loop for Tapered Comet Trail, Micro-Sparks & Click Shockwaves
+  // On-demand canvas loop: runs only while trail, sparks, or ripples are active
   useEffect(() => {
     if (!enabled) return;
     const canvas = canvasRef.current;
@@ -180,6 +186,7 @@ export function BrandCursor() {
     if (!ctx) return;
 
     let animId = 0;
+    let running = false;
 
     const syncSize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -193,22 +200,18 @@ export function BrandCursor() {
     };
 
     syncSize();
-    window.addEventListener("resize", syncSize);
+    window.addEventListener("resize", syncSize, { passive: true });
 
     const render = () => {
-      syncSize();
       ctx.save();
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.restore();
 
-      // 1. Draw silky tapered emerald comet ribbon
       const trail = trailRef.current;
       for (let i = trail.length - 1; i >= 0; i--) {
         trail[i].life -= 0.055;
-        if (trail[i].life <= 0) {
-          trail.splice(i, 1);
-        }
+        if (trail[i].life <= 0) trail.splice(i, 1);
       }
 
       if (trail.length > 2) {
@@ -226,7 +229,6 @@ export function BrandCursor() {
         }
       }
 
-      // 2. Draw floating emerald sparks
       const sparks = sparksRef.current;
       for (let i = sparks.length - 1; i >= 0; i--) {
         const s = sparks[i];
@@ -245,7 +247,6 @@ export function BrandCursor() {
         ctx.fill();
       }
 
-      // 3. Draw click shockwave ripples
       const ripples = ripplesRef.current;
       for (let i = ripples.length - 1; i >= 0; i--) {
         const r = ripples[i];
@@ -262,11 +263,22 @@ export function BrandCursor() {
         ctx.stroke();
       }
 
+      if (trail.length > 0 || sparks.length > 0 || ripples.length > 0) {
+        animId = window.requestAnimationFrame(render);
+      } else {
+        running = false;
+      }
+    };
+
+    startLoopRef.current = () => {
+      if (running) return;
+      running = true;
       animId = window.requestAnimationFrame(render);
     };
 
-    animId = window.requestAnimationFrame(render);
     return () => {
+      running = false;
+      startLoopRef.current = () => {};
       window.cancelAnimationFrame(animId);
       window.removeEventListener("resize", syncSize);
     };
@@ -281,10 +293,8 @@ export function BrandCursor() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-[9999] overflow-hidden"
     >
-      {/* 60fps Comet Trail, Sparks & Click Ripples Layer */}
       <canvas ref={canvasRef} className="fixed inset-0 h-full w-full" />
 
-      {/* Rotating Orbital Calibration Ring + Contextual Hover Pill */}
       <motion.div
         style={{ x: ringX, y: ringY }}
         animate={{
@@ -294,7 +304,6 @@ export function BrandCursor() {
         transition={{ duration: 0.2, ease: "easeOut" }}
         className="fixed left-0 top-0 -ml-6 -mt-6 flex h-12 w-12 items-center justify-center"
       >
-        {/* Slowly Rotating Dashed Emerald Orbit */}
         <motion.div
           animate={{ rotate: 360 }}
           transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
@@ -308,7 +317,6 @@ export function BrandCursor() {
           <span className="absolute -bottom-0.5 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-[#146C3A]" />
         </motion.div>
 
-        {/* Smart Contextual Action Badge on Hover */}
         <AnimatePresence>
           {hoverLabel && visible && (
             <motion.span
@@ -324,7 +332,6 @@ export function BrandCursor() {
         </AnimatePresence>
       </motion.div>
 
-      {/* Velocity-Tilting Innovate X-Arrow Logo Mark Pointer */}
       <motion.div
         style={{ x: pointerX, y: pointerY, rotate: tilt }}
         animate={{

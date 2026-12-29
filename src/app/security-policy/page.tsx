@@ -7,7 +7,13 @@ import { SITE_CONFIG } from "@/lib/site-data";
 export const metadata: Metadata = {
   title: "Security & Responsible Disclosure Policy",
   description: `Security architecture and RFC 9116 responsible vulnerability disclosure guidelines for ${SITE_CONFIG.name}.`,
-  alternates: { canonical: "/security-policy" },
+  alternates: { canonical: `${SITE_CONFIG.url}/security-policy` },
+  openGraph: {
+    title: `Security Policy | ${SITE_CONFIG.name}`,
+    description: `Security architecture and RFC 9116 responsible vulnerability disclosure guidelines for ${SITE_CONFIG.name}.`,
+    url: `${SITE_CONFIG.url}/security-policy`,
+    images: [{ url: "/images/og-cover.png", width: 1200, height: 630 }],
+  },
 };
 
 export default function SecurityPolicyPage() {
@@ -55,7 +61,7 @@ export default function SecurityPolicyPage() {
               </h2>
               <p className="mt-3">
                 If you identify a potential security vulnerability on{" "}
-                <code>innovatexdigital.com</code>, please email{" "}
+                <code>{SITE_CONFIG.domain}</code>, please email{" "}
                 <a
                   href={`mailto:${SITE_CONFIG.email}`}
                   className="font-semibold text-[#1B5E38] underline underline-offset-4"

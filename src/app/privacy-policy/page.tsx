@@ -6,7 +6,13 @@ import { SITE_CONFIG } from "@/lib/site-data";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description: `Privacy Policy for ${SITE_CONFIG.name}. Learn how we handle contact inquiries, creator applications, and newsletter subscriptions.`,
-  alternates: { canonical: "/privacy-policy" },
+  alternates: { canonical: `${SITE_CONFIG.url}/privacy-policy` },
+  openGraph: {
+    title: `Privacy Policy | ${SITE_CONFIG.name}`,
+    description: `Privacy Policy for ${SITE_CONFIG.name}. Learn how we handle contact inquiries, creator applications, and newsletter subscriptions.`,
+    url: `${SITE_CONFIG.url}/privacy-policy`,
+    images: [{ url: "/images/og-cover.png", width: 1200, height: 630 }],
+  },
 };
 
 export default function PrivacyPolicyPage() {

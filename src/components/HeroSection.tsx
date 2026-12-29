@@ -56,26 +56,46 @@ function AnimatedStat({
   suffix: string;
   start: boolean;
 }) {
-  const [val, setVal] = useState(0);
+  // Initialize with exact final target so SSR, slow JS, and no-JS visitors never see 0
+  const [val, setVal] = useState<number>(target);
+  const hasAnimatedRef = useRef(false);
 
   useEffect(() => {
-    if (!start) return;
-    let frame = 0;
-    const totalFrames = 36;
-    const timer = window.setInterval(() => {
-      frame += 1;
-      const progress = Math.min(1, frame / totalFrames);
+    if (!start || hasAnimatedRef.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      hasAnimatedRef.current = true;
+      setVal(target);
+      return;
+    }
+
+    hasAnimatedRef.current = true;
+    const fromVal = target >= 10 ? Math.max(1, Math.round(target * 0.25)) : 1;
+    const durationMs = 720;
+    const startTime = performance.now();
+    let rafId = 0;
+
+    setVal(fromVal);
+
+    const step = (now: number) => {
+      const progress = Math.min(1, (now - startTime) / durationMs);
       const eased = 1 - Math.pow(1 - progress, 3);
-      setVal(Math.round(target * eased));
-      if (frame >= totalFrames) {
-        window.clearInterval(timer);
+      setVal(Math.round(fromVal + (target - fromVal) * eased));
+      if (progress < 1) {
+        rafId = window.requestAnimationFrame(step);
+      } else {
+        setVal(target);
       }
-    }, 24);
-    return () => window.clearInterval(timer);
+    };
+
+    rafId = window.requestAnimationFrame(step);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      setVal(target);
+    };
   }, [start, target]);
 
   return (
-    <span className="block font-[family-name:var(--font-serif)] text-[clamp(2.2rem,3.5vw,3rem)] font-bold leading-none text-white">
+    <span className="block min-h-[1em] font-[family-name:var(--font-serif)] text-[clamp(2.2rem,3.5vw,3rem)] font-bold leading-none text-white tabular-nums">
       {val}
       <span className="text-[#D4922A]">{suffix}</span>
     </span>
@@ -291,7 +311,7 @@ export function HeroSection() {
             <h1 className="font-[family-name:var(--font-serif)] text-[clamp(2.9rem,5.6vw,5.25rem)] font-semibold leading-[1.04] tracking-[-0.02em] text-white">
               <span className="block">Digital Strategy &amp; Craft</span>
               <span className="relative block h-[1.22em] overflow-hidden">
-                <AnimatePresence mode="wait">
+                <AnimatePresence mode="wait" initial={false}>
                   <motion.span
                     key={ROTATING_LINES[wordIndex]}
                     initial={{ y: "105%", opacity: 0 }}
@@ -370,7 +390,7 @@ export function HeroSection() {
                   href={activeScene.href}
                   className={`relative block aspect-[16/11] w-full overflow-hidden rounded-[16px] ${activeScene.surfaceClass}`}
                 >
-                  <AnimatePresence mode="wait">
+                  <AnimatePresence mode="wait" initial={false}>
                     <motion.div
                       key={activeScene.id}
                       initial={{ opacity: 0, scale: 1.05 }}
@@ -520,6 +540,7 @@ export function HeroSection() {
             {STATS_ITEMS.map((stat, idx) => (
               <div
                 key={stat.label}
+                aria-label={`${stat.target}${stat.suffix} ${stat.label}`}
                 className={`border-white/[0.07] px-5 py-10 text-center ${
                   idx % 2 === 0 ? "border-r" : "lg:border-r"
                 } ${idx < 2 ? "border-b lg:border-b-0" : ""} ${

@@ -81,7 +81,7 @@ export function PricingSection({ compact = false }: { compact?: boolean }) {
         </p>
 
         {/* Animated 3-Column Tier Grid */}
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={activeCategory.id}
             initial={{ opacity: 0, y: 14 }}

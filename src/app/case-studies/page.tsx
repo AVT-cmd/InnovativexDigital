@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Case Studies — Verified Client Projects",
   description:
     "Explore genuine client case studies from Innovate X Digital — including Vishalta Millet Magic, Krisara Skin Clinic, and Lush Castle — with verified live links, services provided, and technologies used.",
-  alternates: { canonical: "/case-studies" },
+  alternates: { canonical: `${SITE_CONFIG.url}/case-studies` },
   openGraph: {
     title: `Case Studies | ${SITE_CONFIG.name}`,
     description:

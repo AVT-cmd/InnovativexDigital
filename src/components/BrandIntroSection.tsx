@@ -196,7 +196,7 @@ export function BrandIntroSection() {
 
           {/* RIGHT WHITE ANIMATED PANEL */}
           <div className="relative flex min-h-[470px] flex-col justify-center overflow-hidden bg-white p-8 sm:p-14 lg:px-16 lg:py-[60px]">
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={panel.id}
                 initial={{ opacity: 0, y: 32 }}

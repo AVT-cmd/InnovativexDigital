@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   title: "Services — Four Integrated Digital Growth Pillars",
   description:
     "Explore Innovate X Digital's four core service pillars in Hyderabad: Digital Growth (SEO & Paid Ads), Personal Branding, Creative Studio, and Technology & AI Solutions.",
-  alternates: { canonical: "/services" },
+  alternates: { canonical: `${SITE_CONFIG.url}/services` },
   openGraph: {
     title: `Our Services | ${SITE_CONFIG.name}`,
     description:

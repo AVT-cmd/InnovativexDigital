@@ -38,7 +38,7 @@ export async function generateMetadata({
   return {
     title: `${study.clientName} Case Study`,
     description: `${study.shortSummary} Services: ${study.servicesProvided.join(", ")}.`,
-    alternates: { canonical: `/case-studies/${study.slug}` },
+    alternates: { canonical: `${SITE_CONFIG.url}/case-studies/${study.slug}` },
     openGraph: {
       type: "article",
       title: `${study.projectName} | ${SITE_CONFIG.name}`,

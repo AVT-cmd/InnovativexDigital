@@ -2,7 +2,7 @@
 
 ## Supported Deployment
 
-Only the latest production deployment on `main` (`https://innovatexdigital.com` / `https://innovativex-digital.vercel.app`) is actively supported with security updates.
+Only the latest production deployment on `main` (`https://innovativex-digital.vercel.app`) is actively supported with security updates.
 
 | Branch / Version | Supported |
 | ---------------- | --------- |
@@ -14,8 +14,8 @@ Only the latest production deployment on `main` (`https://innovatexdigital.com` 
 We take the security of our website, client data, and digital infrastructure seriously. If you discover a security vulnerability, please report it responsibly:
 
 - **Primary Security Contact**: [innovativexdigital@gmail.com](mailto:innovativexdigital@gmail.com)
-- **RFC 9116 Disclosure File**: `https://innovatexdigital.com/.well-known/security.txt`
-- **Public Policy Page**: `https://innovatexdigital.com/security-policy`
+- **RFC 9116 Disclosure File**: `https://innovativex-digital.vercel.app/.well-known/security.txt`
+- **Public Policy Page**: `https://innovativex-digital.vercel.app/security-policy`
 
 Please include:
 1. A clear description of the issue and affected URL or endpoint.

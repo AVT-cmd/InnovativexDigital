@@ -413,7 +413,7 @@ export function generateIcsInvite(params: {
     "CALSCALE:GREGORIAN",
     "METHOD:REQUEST",
     "BEGIN:VEVENT",
-    `UID:${params.referenceId}@innovatexdigital.com`,
+    `UID:${params.referenceId}@${SITE_CONFIG.domain}`,
     `DTSTAMP:${nowStamp}`,
     `DTSTART:${toIcsUtcStamp(startUtcMs)}`,
     `DTEND:${toIcsUtcStamp(endUtcMs)}`,

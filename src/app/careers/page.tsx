@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   title: "Careers — Digital Marketing, Content & Creative Roles",
   description:
     "Explore remote, hybrid, and Hyderabad creative and digital marketing roles at Innovate X Digital: Copywriters, Video Editors, Cinematographers, Brand Strategists, and Performance Marketers.",
-  alternates: { canonical: "/careers" },
+  alternates: { canonical: `${SITE_CONFIG.url}/careers` },
   openGraph: {
     title: `Careers at ${SITE_CONFIG.name}`,
     description:

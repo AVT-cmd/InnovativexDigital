@@ -6,7 +6,13 @@ import { SITE_CONFIG } from "@/lib/site-data";
 export const metadata: Metadata = {
   title: "Terms & Conditions",
   description: `Terms and Conditions governing use of the ${SITE_CONFIG.name} website and inquiry services.`,
-  alternates: { canonical: "/terms-and-conditions" },
+  alternates: { canonical: `${SITE_CONFIG.url}/terms-and-conditions` },
+  openGraph: {
+    title: `Terms & Conditions | ${SITE_CONFIG.name}`,
+    description: `Terms and Conditions governing use of the ${SITE_CONFIG.name} website and inquiry services.`,
+    url: `${SITE_CONFIG.url}/terms-and-conditions`,
+    images: [{ url: "/images/og-cover.png", width: 1200, height: 630 }],
+  },
 };
 
 export default function TermsPage() {

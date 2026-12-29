@@ -54,6 +54,13 @@ export interface ProcessStep {
   focus: string;
 }
 
+const RESOLVED_SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
+  "https://innovativex-digital.vercel.app"
+).replace(/\/+$/, "");
+
+const RESOLVED_SITE_DOMAIN = new URL(RESOLVED_SITE_URL).hostname;
+
 export const SITE_CONFIG = {
   name: "Innovate X Digital",
   tagline: "Strategy-Led Digital Growth & Personal Branding.",
@@ -61,7 +68,8 @@ export const SITE_CONFIG = {
     "Digital Growth · Personal Branding · Creative Studio · Tech & AI.",
   description:
     "Innovate X Digital is a Kothaguda, Hyderabad digital marketing, personal branding, creative production, and web technology agency serving startups, SMEs, enterprises, founders, doctors, and creators across India.",
-  url: "https://innovatexdigital.com",
+  url: RESOLVED_SITE_URL,
+  domain: RESOLVED_SITE_DOMAIN,
   email:
     process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() ||
     "innovativexdigital@gmail.com",

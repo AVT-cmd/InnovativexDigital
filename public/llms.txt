@@ -5,7 +5,7 @@
 Innovate X Digital is a full-service digital marketing, personal branding, creative studio, and web technology agency based in Kothaguda, Hyderabad, Telangana, India. With +11 years of experience and +180 happy clients across 15 industries, we unify acquisition, executive positioning, studio production, and AI/web engineering.
 
 ## Contact & Identity
-- Website: https://innovatexdigital.com
+- Website: https://innovativex-digital.vercel.app
 - Email: innovativexdigital@gmail.com
 - Phone / WhatsApp: +91 8074 951 015
 - Instagram: https://www.instagram.com/innovate_xdigital/ (@innovate_xdigital)
@@ -47,16 +47,16 @@ Innovate X Digital is a full-service digital marketing, personal branding, creat
 - The NYBR (Lifestyle & Community)
 
 ## Key Pages
-- [Home](https://innovatexdigital.com/)
-- [About Us](https://innovatexdigital.com/about)
-- [Our Services](https://innovatexdigital.com/services)
-- [Case Studies](https://innovatexdigital.com/case-studies)
-- [Vishalta Millet Magic Case Study](https://innovatexdigital.com/case-studies/vishalta-millet-magic)
-- [Krisara Skin Clinic Case Study](https://innovatexdigital.com/case-studies/krisara-skin-clinic)
-- [Lush Castle Case Study](https://innovatexdigital.com/case-studies/lush-castle-venue)
-- [Creator Program](https://innovatexdigital.com/creator-program)
-- [Careers](https://innovatexdigital.com/careers)
-- [Contact Us](https://innovatexdigital.com/contact)
-- [Privacy Policy](https://innovatexdigital.com/privacy-policy)
-- [Terms & Conditions](https://innovatexdigital.com/terms-and-conditions)
-- [Security Policy](https://innovatexdigital.com/security-policy)
+- [Home](https://innovativex-digital.vercel.app/)
+- [About Us](https://innovativex-digital.vercel.app/about)
+- [Our Services](https://innovativex-digital.vercel.app/services)
+- [Case Studies](https://innovativex-digital.vercel.app/case-studies)
+- [Vishalta Millet Magic Case Study](https://innovativex-digital.vercel.app/case-studies/vishalta-millet-magic)
+- [Krisara Skin Clinic Case Study](https://innovativex-digital.vercel.app/case-studies/krisara-skin-clinic)
+- [Lush Castle Case Study](https://innovativex-digital.vercel.app/case-studies/lush-castle-venue)
+- [Creator Program](https://innovativex-digital.vercel.app/creator-program)
+- [Careers](https://innovativex-digital.vercel.app/careers)
+- [Contact Us](https://innovativex-digital.vercel.app/contact)
+- [Privacy Policy](https://innovativex-digital.vercel.app/privacy-policy)
+- [Terms & Conditions](https://innovativex-digital.vercel.app/terms-and-conditions)
+- [Security Policy](https://innovativex-digital.vercel.app/security-policy)

@@ -261,7 +261,7 @@ export function buildUserConfirmationTemplate(params: {
           &nbsp;&middot;&nbsp;
           Email: <a href="mailto:${escapeHtml(SITE_CONFIG.email)}" style="color:#D4922A;text-decoration:none;">${escapeHtml(SITE_CONFIG.email)}</a>
           &nbsp;&middot;&nbsp;
-          Web: <a href="${escapeHtml(SITE_CONFIG.url)}" style="color:#ffffff;text-decoration:none;">innovatexdigital.com</a>
+          Web: <a href="${escapeHtml(SITE_CONFIG.url)}" style="color:#ffffff;text-decoration:none;">${escapeHtml(SITE_CONFIG.domain)}</a>
         </div>
       </div>
     </div>

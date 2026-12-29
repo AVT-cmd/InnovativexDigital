@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   title: "About Us — Digital Marketing & Personal Branding Agency",
   description:
     "Learn about Innovate X Digital — a full-service digital marketing and personal branding agency in Kothaguda, Hyderabad with 11+ years experience and 180+ happy clients.",
-  alternates: { canonical: "/about" },
+  alternates: { canonical: `${SITE_CONFIG.url}/about` },
   openGraph: {
     title: `About ${SITE_CONFIG.name} — +180 Happy Clients & +11 Years Experience`,
     description:

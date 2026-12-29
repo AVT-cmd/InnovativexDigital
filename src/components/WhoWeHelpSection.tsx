@@ -134,7 +134,7 @@ export function WhoWeHelpSection() {
         </div>
 
         {/* Clean 2x2 Editorial Grid or Centered Spotlight Card */}
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={selected}
             initial={{ opacity: 0, y: 14 }}
