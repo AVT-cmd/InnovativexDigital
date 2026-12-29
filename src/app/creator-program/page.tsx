@@ -22,7 +22,7 @@ import { SITE_CONFIG } from "@/lib/site-data";
 export const metadata: Metadata = {
   title: "Creator Program — Monetisation & Brand Deals for Creators",
   description:
-    "Join the Innovate X Digital Creator Program — free to apply for Indian and global creators (500 to 500,000 followers) seeking custom monetization strategies, brand deals, and operator mentorship.",
+    "Join the Innovative X Digital Creator Program — free to apply for Indian and global creators (500 to 500,000 followers) seeking custom monetization strategies, brand deals, and operator mentorship.",
   alternates: { canonical: `${SITE_CONFIG.url}/creator-program` },
   openGraph: {
     title: `Creator Program | ${SITE_CONFIG.name}`,
@@ -59,7 +59,7 @@ export default function CreatorProgramPage() {
                 </div>
 
                 <h2 className="font-[family-name:var(--font-serif)] text-[clamp(2rem,3.5vw,3rem)] font-semibold leading-[1.18] text-white">
-                  What is the Innovate X Digital{" "}
+                  What is the Innovative X Digital{" "}
                   <em className="italic text-[#D4922A]">Creator Program?</em>
                 </h2>
 
@@ -80,7 +80,7 @@ export default function CreatorProgramPage() {
                 {
                   num: "02",
                   title: "Brand Deals",
-                  copy: "Facilitated partnerships through Innovate X Digital's partner network. We pitch, you create.",
+                  copy: "Facilitated partnerships through Innovative X Digital's partner network. We pitch, you create.",
                 },
                 {
                   num: "03",

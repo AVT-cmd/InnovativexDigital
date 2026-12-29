@@ -110,7 +110,7 @@ export function TestimonialsSection() {
 
             <p className="mt-3.5 text-[1.02rem] leading-[1.78] text-[#6b7280]">
               Verified websites, personal brands, and social ecosystems crafted
-              by Innovate X Digital across industries — with direct links to
+              by Innovative X Digital across industries — with direct links to
               each live destination.
             </p>
           </div>

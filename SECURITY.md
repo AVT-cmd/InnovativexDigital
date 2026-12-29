@@ -1,4 +1,4 @@
-# Security Policy — Innovate X Digital
+# Security Policy — Innovative X Digital
 
 ## Supported Deployment
 

@@ -426,7 +426,7 @@ export function CareersInteractive() {
 
                   <div>
                     <label className="mb-1.5 block font-[family-name:var(--font-mono)] text-[0.8rem] font-semibold text-[#111111]">
-                      Why Innovate X Digital? Tell us about yourself.
+                      Why Innovative X Digital? Tell us about yourself.
                     </label>
                     <textarea
                       required

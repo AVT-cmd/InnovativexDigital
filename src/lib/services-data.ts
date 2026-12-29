@@ -60,7 +60,7 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     idealFor: ["Startups & SMEs", "Clinics & Local Brands", "D2C & E-Commerce"],
     image: "/images/services/pillar-digital-growth.jpg",
     imageAlt:
-      "Innovate X Digital — Digital Growth visual representing search, paid acquisition, and conversion architecture",
+      "Innovative X Digital — Digital Growth visual representing search, paid acquisition, and conversion architecture",
     imageCaption: "Search, paid campaigns & conversion tracking",
     accent: "green",
     surface: "white",
@@ -131,7 +131,7 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     ],
     image: "/images/services/pillar-personal-branding.jpg",
     imageAlt:
-      "Innovate X Digital — Personal Branding visual representing executive authority, PR, and thought leadership",
+      "Innovative X Digital — Personal Branding visual representing executive authority, PR, and thought leadership",
     imageCaption: "Positioning, executive content & reputation stewardship",
     accent: "gold",
     surface: "muted",
@@ -201,7 +201,7 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     ],
     image: "/images/services/pillar-creative-studio.jpg",
     imageAlt:
-      "Innovate X Digital — Creative Studio visual representing brand identity, cinematography, and motion design",
+      "Innovative X Digital — Creative Studio visual representing brand identity, cinematography, and motion design",
     imageCaption: "Brand identity systems, studio shoots & motion craft",
     accent: "green",
     surface: "white",
@@ -271,7 +271,7 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     ],
     image: "/images/services/pillar-tech-ai.jpg",
     imageAlt:
-      "Innovate X Digital — Technology and AI Solutions visual representing web engineering, CRM, and workflow automation",
+      "Innovative X Digital — Technology and AI Solutions visual representing web engineering, CRM, and workflow automation",
     imageCaption: "Web engineering, CRM pipelines & WhatsApp/AI automation",
     accent: "green",
     surface: "muted",

@@ -144,7 +144,7 @@ export async function POST(request: Request) {
       badge: "Creator Program Application",
       headline: "We've Received Your Creator Program Application",
       introText:
-        "Thank you for applying to the Innovate X Digital Creator Program. Our talent & creator partnerships team is reviewing your profile and goals and will get back to you within 2–5 working days.",
+        "Thank you for applying to the Innovative X Digital Creator Program. Our talent & creator partnerships team is reviewing your profile and goals and will get back to you within 2–5 working days.",
       referenceId,
       summaryRows: [
         { label: "Reference ID", value: referenceId },
@@ -176,7 +176,7 @@ export async function POST(request: Request) {
       smtpConfigured,
     } = await sendDualEmails(
       {
-        subject: `[Innovate X Digital · Creator Program] ${name} (${handle})`,
+        subject: `[Innovative X Digital · Creator Program] ${name} (${handle})`,
         replyTo: email,
         text: agencyText,
         html: agencyHtml,
@@ -192,13 +192,13 @@ export async function POST(request: Request) {
       },
       {
         to: email,
-        subject: `Application Received — Innovate X Digital Creator Program (${referenceId})`,
+        subject: `Application Received — Innovative X Digital Creator Program (${referenceId})`,
         text: userText,
         html: userHtml,
       }
     );
 
-    console.info("[Innovate X Digital · Creator Program Application]", {
+    console.info("[Innovative X Digital · Creator Program Application]", {
       referenceId,
       name,
       email,

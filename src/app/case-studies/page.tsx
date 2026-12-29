@@ -8,12 +8,12 @@ import { CASE_STUDIES, SITE_CONFIG } from "@/lib/site-data";
 export const metadata: Metadata = {
   title: "Case Studies — Verified Client Projects",
   description:
-    "Explore genuine client case studies from Innovate X Digital — including Vishalta Millet Magic, Krisara Skin Clinic, and Lush Castle — with verified live links, services provided, and technologies used.",
+    "Explore genuine client case studies from Innovative X Digital — including Vishalta Millet Magic, Krisara Skin Clinic, and Lush Castle — with verified live links, services provided, and technologies used.",
   alternates: { canonical: `${SITE_CONFIG.url}/case-studies` },
   openGraph: {
     title: `Case Studies | ${SITE_CONFIG.name}`,
     description:
-      "Verified digital marketing, branding, e-commerce, and web development case studies built by Innovate X Digital.",
+      "Verified digital marketing, branding, e-commerce, and web development case studies built by Innovative X Digital.",
     url: `${SITE_CONFIG.url}/case-studies`,
     images: [{ url: "/images/og-cover.png", width: 1200, height: 630 }],
   },
@@ -39,7 +39,7 @@ const CASE_STUDIES_JSON_LD = {
       name: `Case Studies | ${SITE_CONFIG.name}`,
       url: `${SITE_CONFIG.url}/case-studies`,
       description:
-        "Verified client case studies showcasing e-commerce, healthcare web engineering, hospitality branding, and digital growth by Innovate X Digital.",
+        "Verified client case studies showcasing e-commerce, healthcare web engineering, hospitality branding, and digital growth by Innovative X Digital.",
       mainEntity: {
         "@type": "ItemList",
         itemListElement: CASE_STUDIES.map((study, idx) => ({
@@ -67,7 +67,7 @@ export default function CaseStudiesPage() {
           breadcrumb="Case Studies"
           titlePrefix="Selected"
           titleItalic="Case Studies"
-          description="Real client projects delivered by Innovate X Digital — showcasing verified live websites, services provided, technologies used, and tangible outcomes without fabricated claims."
+          description="Real client projects delivered by Innovative X Digital — showcasing verified live websites, services provided, technologies used, and tangible outcomes without fabricated claims."
         />
 
         <CaseStudiesSection showHeader={false} showFooterCta={false} />

@@ -235,7 +235,7 @@ export function StrategyCallModal({
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `innovate-x-digital-call-${success.referenceId.toLowerCase()}.ics`;
+    a.download = `innovative-x-digital-call-${success.referenceId.toLowerCase()}.ics`;
     document.body.appendChild(a);
     a.click();
     a.remove();

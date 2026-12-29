@@ -180,7 +180,7 @@ export async function POST(request: Request) {
       badge: "Free Instagram Audit Request",
       headline: `Your Instagram Audit Request Is Queued (${normalized.handle})`,
       introText:
-        "Thank you for requesting a free Instagram audit from Innovate X Digital. We do not generate automated fake scores — a strategist from our Hyderabad studio will manually review your profile and email you a personalized breakdown within 24–48 working hours.",
+        "Thank you for requesting a free Instagram audit from Innovative X Digital. We do not generate automated fake scores — a strategist from our Hyderabad studio will manually review your profile and email you a personalized breakdown within 24–48 working hours.",
       referenceId,
       summaryRows: [
         { label: "Reference ID", value: referenceId },
@@ -209,7 +209,7 @@ export async function POST(request: Request) {
 
     const { agency, user, smtpConfigured } = await sendDualEmails(
       {
-        subject: `[Innovate X Digital · Free Instagram Audit] ${normalized.handle} — ${name} (${referenceId})`,
+        subject: `[Innovative X Digital · Free Instagram Audit] ${normalized.handle} — ${name} (${referenceId})`,
         replyTo: email,
         text: agencyText,
         html: agencyHtml,

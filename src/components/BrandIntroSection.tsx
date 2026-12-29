@@ -13,7 +13,7 @@ const PANELS = [
     headingPrefix: "One Integrated Team.",
     headingLine2: "Four ",
     headingItalic: "Focused Disciplines.",
-    body: "Based in Kothaguda, Hyderabad, Innovate X Digital brings together search marketers, personal-brand strategists, commercial designers, and web engineers. Instead of splitting your brand across disconnected vendors, one team aligns your message, visuals, and lead pipeline.",
+    body: "Based in Kothaguda, Hyderabad, Innovative X Digital brings together search marketers, personal-brand strategists, commercial designers, and web engineers. Instead of splitting your brand across disconnected vendors, one team aligns your message, visuals, and lead pipeline.",
     tags: [
       "Digital Growth",
       "Personal Branding",
@@ -114,7 +114,7 @@ export function BrandIntroSection() {
             />
 
             <div className="mb-6 font-[family-name:var(--font-mono)] text-[0.62rem] uppercase tracking-[0.18em] text-white/35 lg:mb-12">
-              Innovate X Digital &middot; Hyderabad
+              Innovative X Digital &middot; Hyderabad
             </div>
 
             <div className="grid grid-cols-3 gap-2 lg:flex lg:flex-1 lg:flex-col lg:gap-1">

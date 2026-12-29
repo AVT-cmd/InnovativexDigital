@@ -1,4 +1,4 @@
-# Innovate X Digital — RFC 9116 Security Disclosure
+# Innovative X Digital — RFC 9116 Security Disclosure
 Contact: mailto:innovativexdigital@gmail.com
 Contact: https://innovativex-digital.vercel.app/contact
 Expires: 2027-12-31T23:59:59.000Z

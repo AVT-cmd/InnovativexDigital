@@ -155,7 +155,7 @@ export function FeaturedWorkSection() {
 
           <Reveal delay={0.08}>
             <p className="max-w-[360px] text-sm leading-relaxed text-[#52575C]">
-              Compact showcase slots prepared for verified Innovate X Digital
+              Compact showcase slots prepared for verified Innovative X Digital
               case studies—no fabricated client names or results.
             </p>
           </Reveal>
