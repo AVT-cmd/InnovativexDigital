@@ -607,10 +607,10 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     industry: "Healthcare & Medical Dermatology",
     location: "Kompally, Hyderabad",
     logo: "/images/clients/krisara.jpg",
-    heroImage: "/images/case-studies/krisara-hero.webp",
+    heroImage: "/images/clients/krisara.jpg",
     detailImage: "/images/case-studies/krisara-detail.webp",
     heroImageAlt:
-      "Krisara Skin Clinic hero showcase from the official krisara.in dermatology website",
+      "Krisara Skin Clinic official branding logo for the krisara.in dermatology website",
     detailImageAlt:
       "Krisara Skin Clinic precision dermatology services presentation on krisara.in",
     shortSummary:

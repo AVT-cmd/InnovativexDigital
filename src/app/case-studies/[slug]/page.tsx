@@ -277,7 +277,7 @@ export default async function CaseStudyDetailPage({
                   <div
                     className={`relative aspect-[16/10] w-full overflow-hidden ${
                       isPortraitCutout
-                        ? "bg-[#f9f1ef]"
+                        ? "bg-[#f8f4f0]"
                         : isVishalta
                           ? "bg-[#050507]"
                           : "bg-[#eaf4ee]"
@@ -291,7 +291,7 @@ export default async function CaseStudyDetailPage({
                       sizes="(max-width: 1024px) 100vw, 60vw"
                       className={
                         isPortraitCutout
-                          ? "object-contain object-bottom p-3"
+                          ? "object-contain p-6"
                           : isVishalta
                             ? "object-contain p-6"
                             : "object-cover"

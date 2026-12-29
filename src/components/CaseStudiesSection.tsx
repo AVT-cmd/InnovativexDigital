@@ -47,7 +47,7 @@ export function CaseStudyCard({
             href={`/case-studies/${study.slug}`}
             className={`relative block aspect-[16/10] w-full overflow-hidden ${
               isPortraitCutout
-                ? "bg-[#f9f1ef]"
+                ? "bg-[#f8f4f0]"
                 : isVishaltaBrand
                   ? "bg-[#050507]"
                   : "bg-[#eaf4ee]"
@@ -60,7 +60,7 @@ export function CaseStudyCard({
               sizes="(max-width: 1024px) 100vw, 33vw"
               className={`${
                 isPortraitCutout
-                  ? "object-contain object-bottom p-2"
+                  ? "object-contain p-6"
                   : isVishaltaBrand
                     ? "object-contain p-5"
                     : "object-cover"

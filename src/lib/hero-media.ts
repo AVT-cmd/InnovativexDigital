@@ -43,11 +43,11 @@ export const HERO_STUDIO_SCENES: HeroStudioScene[] = [
     projectTitle: "Krisara Skin Clinic",
     caption: "Doctor personal brand & Next.js clinic flagship",
     href: "/case-studies/krisara-skin-clinic",
-    image: "/images/case-studies/krisara-hero.webp",
+    image: "/images/clients/krisara.jpg",
     imageAlt:
-      "Krisara Skin Clinic dermatology website and Dr. Rashmika Reddy personal brand",
+      "Krisara Skin Clinic official branding logo for the krisara.in dermatology website",
     imageFit: "contain",
-    surfaceClass: "bg-[#1a1615]",
+    surfaceClass: "bg-[#f8f4f0]",
   },
   {
     id: "03",
