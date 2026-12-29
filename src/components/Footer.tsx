@@ -19,7 +19,7 @@ export function Footer() {
             >
               <Image
                 src="/images/logo-dark.png"
-                alt="Innovative X Digital"
+                alt="Innovate X Digital"
                 width={185}
                 height={34}
                 className="h-8 w-auto object-contain opacity-90"
@@ -97,7 +97,7 @@ export function Footer() {
                   href="/about#about-agency"
                   className="text-white/45 transition-colors hover:text-white/85"
                 >
-                  About Innovative X Digital
+                  About Innovate X Digital
                 </Link>
               </li>
               <li>

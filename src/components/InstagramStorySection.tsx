@@ -154,7 +154,7 @@ export function InstagramStorySection() {
                   >
                     <Image
                       src={card.src}
-                      alt={`${card.title} — ${card.handle} by Innovative X Digital`}
+                      alt={`${card.title} — ${card.handle} by Innovate X Digital`}
                       fill
                       sizes="(max-width: 1024px) 50vw, 25vw"
                       className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
@@ -194,7 +194,7 @@ export function InstagramStorySection() {
                   >
                     <Image
                       src={card.src}
-                      alt={`${card.title} — ${card.handle} by Innovative X Digital`}
+                      alt={`${card.title} — ${card.handle} by Innovate X Digital`}
                       fill
                       sizes="(max-width: 1024px) 50vw, 25vw"
                       className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"

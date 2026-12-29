@@ -75,7 +75,7 @@ export async function POST(request: Request) {
     const userHtml = buildUserConfirmationTemplate({
       recipientName: "There",
       badge: "Newsletter Confirmed",
-      headline: "Welcome to Innovative X Digital",
+      headline: "Welcome to Innovate X Digital",
       introText:
         "You're officially subscribed! Expect actionable digital growth strategies, personal branding playbooks, and creative marketing insights directly from our Hyderabad studio.",
       referenceId,
@@ -88,7 +88,7 @@ export async function POST(request: Request) {
 
     await Promise.all([
       sendAgencyEmail({
-        subject: `[Innovative X Digital] New Newsletter Subscriber: ${email}`,
+        subject: `[Innovate X Digital] New Newsletter Subscriber: ${email}`,
         replyTo: email,
         text: `New newsletter subscriber: ${email} (${subscribedIst} IST)`,
         html: agencyHtml,
@@ -106,7 +106,7 @@ export async function POST(request: Request) {
       }),
     ]);
 
-    console.info("[Innovative X Digital · Newsletter Subscription]", {
+    console.info("[Innovate X Digital · Newsletter Subscription]", {
       email,
       subscribedAt,
     });
@@ -115,7 +115,7 @@ export async function POST(request: Request) {
       {
         ok: true,
         message:
-          "Subscribed! Check your inbox for your welcome confirmation from Innovative X Digital.",
+          "Subscribed! Check your inbox for your welcome confirmation from Innovate X Digital.",
       },
       { status: 200, headers: NO_STORE_HEADERS }
     );

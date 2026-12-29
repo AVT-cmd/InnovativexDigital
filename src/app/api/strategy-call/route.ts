@@ -193,7 +193,7 @@ export async function POST(request: Request) {
 
     const attachments = [
       {
-        filename: `innovative-x-digital-call-${referenceId.toLowerCase()}.ics`,
+        filename: `innovate-x-digital-call-${referenceId.toLowerCase()}.ics`,
         content: icsContent,
         contentType: "text/calendar; charset=utf-8; method=REQUEST",
       },
@@ -283,7 +283,7 @@ export async function POST(request: Request) {
 
     const { agency, user, smtpConfigured } = await sendDualEmails(
       {
-        subject: `[Innovative X Digital · Strategy Call] ${date} ${timeLabel} IST — ${name} (${referenceId})`,
+        subject: `[Innovate X Digital · Strategy Call] ${date} ${timeLabel} IST — ${name} (${referenceId})`,
         replyTo: email,
         text: agencyText,
         html: agencyHtml,

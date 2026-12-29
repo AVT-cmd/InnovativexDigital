@@ -13,7 +13,7 @@ export interface HeroStudioScene {
 /**
  * Centralized Hero Media Configuration.
  *
- * Flip `hasStudioVideo` to `true` after placing genuine Innovative X Digital
+ * Flip `hasStudioVideo` to `true` after placing genuine Innovate X Digital
  * footage at `public/videos/hero-showreel.mp4` (and optional `.webm`).
  * See `public/videos/README.md` for compression guidelines.
  */

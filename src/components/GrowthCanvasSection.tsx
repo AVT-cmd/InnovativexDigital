@@ -44,7 +44,7 @@ export function GrowthCanvasSection() {
               <span className="text-[#2DB563]">.</span>
             </h2>
             <p className="mx-auto mt-6 max-w-[620px] text-base leading-relaxed text-[#52555A] sm:text-lg">
-              Explore how Innovative X Digital connects research, creative
+              Explore how Innovate X Digital connects research, creative
               production, web engineering, and paid distribution into repeatable
               pipelines—no cookie-cutter packages.
             </p>

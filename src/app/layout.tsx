@@ -68,7 +68,7 @@ export const metadata: Metadata = {
     ],
   },
   keywords: [
-    "Innovative X Digital",
+    "Innovate X Digital",
     "Digital Marketing Agency Hyderabad",
     "Personal Branding Agency India",
     "SEO Agency Hyderabad",

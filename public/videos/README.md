@@ -1,8 +1,8 @@
 # Hero Studio Video Drop-In Instructions
 
-Innovative X Digital's homepage hero section uses a local, lightweight fallback poster (`/images/hero-poster.jpg`) plus an animated branded studio backdrop so there are **zero external stock videos** (Mixkit removed in Phase 3).
+Innovate X Digital's homepage hero section uses a local, lightweight fallback poster (`/images/hero-poster.jpg`) plus an animated branded studio backdrop so there are **zero external stock videos** (Mixkit removed in Phase 3).
 
-## Adding Genuine Innovative X Digital Footage
+## Adding Genuine Innovate X Digital Footage
 
 When original office, creative production, team collaboration, or client shoot footage is ready:
 

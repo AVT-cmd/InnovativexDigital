@@ -186,7 +186,7 @@ export function buildUserConfirmationTemplate(params: {
           ${escapeHtml(params.headline)}
         </h1>
         <div style="font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.72);">
-          Innovative X Digital &middot; We Build Brands That Move.
+          Innovate X Digital &middot; We Build Brands That Move.
         </div>
       </div>
 
@@ -375,7 +375,7 @@ export async function sendAgencyEmail(
 }
 
 /**
- * Sends a professional confirmation email from Innovative X Digital to the user's entered email address.
+ * Sends a professional confirmation email from Innovate X Digital to the user's entered email address.
  */
 export async function sendUserConfirmationEmail(
   params: SendUserConfirmationParams

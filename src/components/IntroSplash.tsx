@@ -138,7 +138,7 @@ export function IntroSplash() {
         <motion.div
           role="dialog"
           aria-modal="true"
-          aria-label="Innovative X Digital Opening Animation"
+          aria-label="Innovate X Digital Opening Animation"
           onClick={dismissIntro}
           initial={{ opacity: 1, clipPath: "circle(150% at 50% 50%)" }}
           exit={{
@@ -180,7 +180,7 @@ export function IntroSplash() {
           {/* Top Left Identity */}
           <div className="pointer-events-none absolute left-6 top-6 z-20 flex items-center gap-2.5 font-[family-name:var(--font-mono)] text-[10px] font-semibold uppercase tracking-[0.2em] text-white/65 sm:left-10 sm:top-8 sm:text-[11px]">
             <span className="h-2 w-2 animate-pulse rounded-full bg-[#4ade80]" />
-            <span>INNOVATIVE X DIGITAL</span>
+            <span>INNOVATE X DIGITAL</span>
           </div>
 
           {/* High-Visibility Skip Intro Button */}
@@ -213,7 +213,7 @@ export function IntroSplash() {
                   <span className="absolute -bottom-2 -right-2 h-4 w-4 rounded-br-md border-b-2 border-r-2 border-[#4ade80]" />
                   <Image
                     src="/images/logo-mark.png"
-                    alt="Innovative X Digital"
+                    alt="Innovate X Digital"
                     width={68}
                     height={68}
                     className="h-16 w-16 object-contain drop-shadow-[0_10px_28px_rgba(74,222,128,0.45)]"
@@ -283,7 +283,7 @@ export function IntroSplash() {
               >
                 <Image
                   src="/images/logo-dark.png"
-                  alt="Innovative X Digital"
+                  alt="Innovate X Digital"
                   width={290}
                   height={54}
                   className="mb-5 h-11 w-auto object-contain sm:h-14"

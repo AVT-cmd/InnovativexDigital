@@ -220,7 +220,7 @@ export function HeroSection() {
           className="z-0 object-cover object-center"
         />
 
-        {/* Layer 1: Live Looped Innovative X Digital Studio Showreel Video */}
+        {/* Layer 1: Live Looped Innovate X Digital Studio Showreel Video */}
         {HERO_MEDIA_CONFIG.hasStudioVideo && !useStaticFallback && (
           <video
             ref={videoRef}

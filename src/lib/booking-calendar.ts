@@ -409,7 +409,7 @@ export function generateIcsInvite(params: {
   return [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Innovative X Digital//Strategy Call Booking//EN",
+    "PRODID:-//Innovate X Digital//Strategy Call Booking//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:REQUEST",
     "BEGIN:VEVENT",

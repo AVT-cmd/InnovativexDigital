@@ -121,7 +121,7 @@ export async function POST(request: Request) {
       timeStyle: "short",
     });
 
-    // 1. Internal notification email to Innovative X Digital
+    // 1. Internal notification email to Innovate X Digital
     const agencyHtml = buildEmailTemplate({
       badge: "New Website Inquiry",
       heading: `${inquiryType} — ${name}`,
@@ -137,7 +137,7 @@ export async function POST(request: Request) {
     });
 
     const agencyText = [
-      `New Innovative X Digital Website Inquiry (${referenceId})`,
+      `New Innovate X Digital Website Inquiry (${referenceId})`,
       `Name: ${name}`,
       `Email: ${email}`,
       `Enquiry Type: ${inquiryType}`,
@@ -154,7 +154,7 @@ export async function POST(request: Request) {
     const userHtml = buildUserConfirmationTemplate({
       recipientName: name,
       badge: "Inquiry Confirmation",
-      headline: "Thank You for Reaching Out to Innovative X Digital",
+      headline: "Thank You for Reaching Out to Innovate X Digital",
       introText: `We have received your message regarding "${inquiryType}". Our team in Hyderabad is reviewing your details and will connect with you shortly with a tailored next step.`,
       referenceId,
       summaryRows: [
@@ -193,7 +193,7 @@ export async function POST(request: Request) {
       smtpConfigured,
     } = await sendDualEmails(
       {
-        subject: `[Innovative X Digital] ${inquiryType} from ${name} (${referenceId})`,
+        subject: `[Innovate X Digital] ${inquiryType} from ${name} (${referenceId})`,
         replyTo: email,
         text: agencyText,
         html: agencyHtml,
@@ -208,13 +208,13 @@ export async function POST(request: Request) {
       },
       {
         to: email,
-        subject: `We've Received Your Inquiry — Innovative X Digital (${referenceId})`,
+        subject: `We've Received Your Inquiry — Innovate X Digital (${referenceId})`,
         text: userText,
         html: userHtml,
       }
     );
 
-    console.info("[Innovative X Digital · Contact Inquiry]", {
+    console.info("[Innovate X Digital · Contact Inquiry]", {
       referenceId,
       inquiryType,
       name,

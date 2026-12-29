@@ -32,7 +32,7 @@ interface Ripple {
 }
 
 /**
- * Creative Signature Brand Cursor for Innovative X Digital
+ * Creative Signature Brand Cursor for Innovate X Digital
  * - Velocity-tilting emerald X-arrow logo pointer
  * - On-demand canvas loop (0% idle CPU/battery) for comet ribbon, micro-sparks & click ripples
  * - Automatically disabled on touch devices and when prefers-reduced-motion is enabled.

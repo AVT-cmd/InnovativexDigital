@@ -24,7 +24,7 @@ import {
 export const metadata: Metadata = {
   title: "About Us — Digital Marketing & Personal Branding Agency",
   description:
-    "Learn about Innovative X Digital — a full-service digital marketing and personal branding agency in Kothaguda, Hyderabad with 11+ years experience and 180+ happy clients.",
+    "Learn about Innovate X Digital — a full-service digital marketing and personal branding agency in Kothaguda, Hyderabad with 11+ years experience and 180+ happy clients.",
   alternates: { canonical: `${SITE_CONFIG.url}/about` },
   openGraph: {
     title: `About ${SITE_CONFIG.name} — +180 Happy Clients & +11 Years Experience`,
@@ -105,7 +105,7 @@ export default function AboutPage() {
 
                   <div className="mt-6 space-y-4 text-[0.98rem] leading-[1.82] text-[#6b7280]">
                     <p>
-                      Innovative X Digital is a full-service digital marketing and
+                      Innovate X Digital is a full-service digital marketing and
                       personal branding agency helping startups, SMEs,
                       enterprises, entrepreneurs, creators, doctors, CEOs, and
                       professionals establish a powerful digital presence.
@@ -260,7 +260,7 @@ export default function AboutPage() {
 
                 <h2 className="font-[family-name:var(--font-serif)] text-[clamp(2rem,3.5vw,3rem)] font-semibold leading-[1.18] text-white">
                   Why Brands Choose{" "}
-                  <em className="italic text-[#D4922A]">Innovative X Digital</em>
+                  <em className="italic text-[#D4922A]">Innovate X Digital</em>
                 </h2>
               </div>
             </Reveal>

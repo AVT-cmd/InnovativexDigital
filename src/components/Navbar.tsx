@@ -53,7 +53,7 @@ export function Navbar() {
           >
             <Image
               src={isSolid ? "/images/logo-light.png" : "/images/logo-dark.png"}
-              alt="Innovative X Digital"
+              alt="Innovate X Digital"
               width={235}
               height={44}
               priority

@@ -42,7 +42,7 @@ const TABS = [
     icon: Briefcase,
     defaultEnquiry: "Career / Job Application",
     placeholder:
-      "Tell us about yourself — your skills, experience, and what excites you about Innovative X Digital...",
+      "Tell us about yourself — your skills, experience, and what excites you about Innovate X Digital...",
   },
 ] as const;
 
@@ -117,7 +117,7 @@ export function ContactInteractive() {
     }
     if (packageParam) {
       setMessage(
-        `Hi Innovative X Digital team, I'd like a quote and details for the ${packageParam} package.`
+        `Hi Innovate X Digital team, I'd like a quote and details for the ${packageParam} package.`
       );
     }
   }, []);
@@ -560,7 +560,7 @@ export function ContactInteractive() {
 
           <div className="mb-8 overflow-hidden rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.08)]">
             <iframe
-              title="Innovative X Digital — Kothaguda, Hyderabad"
+              title="Innovate X Digital — Kothaguda, Hyderabad"
               src="https://www.google.com/maps?q=Kothaguda,+Hyderabad,+Telangana+500084,+India&output=embed"
               width="100%"
               height="400"
