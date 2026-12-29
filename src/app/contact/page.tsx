@@ -7,7 +7,7 @@ import { SITE_CONFIG } from "@/lib/site-data";
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Contact Innovative X Digital in Kothaguda, Hyderabad (+91 8074 951 015, innovativexdigital@gmail.com) for Digital Growth, SEO, Personal Branding, Creative Studio, Websites, AI Chatbots, or Creator Program.",
+    "Contact Innovative X Digital in Kothaguda, Hyderabad (+91 8074 951 015, innovatexdigitals@gmail.com) for Digital Growth, SEO, Personal Branding, Creative Studio, Websites, AI Chatbots, or Creator Program.",
   alternates: { canonical: `${SITE_CONFIG.url}/contact` },
   openGraph: {
     title: `Contact ${SITE_CONFIG.name} — Hyderabad Digital Marketing & Personal Branding Agency`,

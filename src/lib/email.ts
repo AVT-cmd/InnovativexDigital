@@ -71,7 +71,7 @@ export function isSmtpConfigured(): boolean {
 }
 
 /**
- * Internal agency notification email template (sent to innovativexdigital@gmail.com)
+ * Internal agency notification email template (sent to innovatexdigitals@gmail.com)
  */
 export function buildEmailTemplate(params: {
   badge: string;

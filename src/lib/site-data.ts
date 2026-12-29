@@ -72,7 +72,7 @@ export const SITE_CONFIG = {
   domain: RESOLVED_SITE_DOMAIN,
   email:
     process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() ||
-    "innovativexdigital@gmail.com",
+    "innovatexdigitals@gmail.com",
   phone: "+91 8074 951 015",
   phoneHref: "tel:+918074951015",
   whatsappNumber: "918074951015",

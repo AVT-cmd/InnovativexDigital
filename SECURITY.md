@@ -13,7 +13,7 @@ Only the latest production deployment on `main` (`https://innovativex-digital.ve
 
 We take the security of our website, client data, and digital infrastructure seriously. If you discover a security vulnerability, please report it responsibly:
 
-- **Primary Security Contact**: [innovativexdigital@gmail.com](mailto:innovativexdigital@gmail.com)
+- **Primary Security Contact**: [innovatexdigitals@gmail.com](mailto:innovatexdigitals@gmail.com)
 - **RFC 9116 Disclosure File**: `https://innovativex-digital.vercel.app/.well-known/security.txt`
 - **Public Policy Page**: `https://innovativex-digital.vercel.app/security-policy`
 
