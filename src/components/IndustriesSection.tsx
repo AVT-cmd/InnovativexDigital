@@ -70,7 +70,7 @@ export function IndustriesSection() {
           <div className="mx-auto mb-14 max-w-[660px] text-center">
             <div className="mb-[18px] inline-flex items-center gap-2 rounded-full bg-[#eaf4ee] px-3.5 py-1.5 font-[family-name:var(--font-mono)] text-[0.72rem] font-semibold uppercase tracking-[0.15em] text-[#1B5E38]">
               <span className="h-[5px] w-[5px] rounded-full bg-[#D4922A]" />
-              <span>Built to Adapt &middot; Ready to Scale</span>
+              <span>Cross-Sector Experience</span>
             </div>
 
             <h2 className="font-[family-name:var(--font-serif)] text-[clamp(2rem,3.5vw,3rem)] font-semibold leading-[1.18] text-[#111111]">
@@ -78,9 +78,9 @@ export function IndustriesSection() {
             </h2>
 
             <p className="mt-3.5 text-[1.02rem] leading-[1.78] text-[#6b7280]">
-              From healthcare clinics, superfood brands, and cafes to music
-              artists, solar enterprises, convention resorts, and startups — our
-              growth systems adapt to your market.
+              Each sector buys differently. Our playbooks adapt messaging,
+              channel mix, and conversion flows across clinics, food brands,
+              venues, artists, and B2B teams.
             </p>
           </div>
         </Reveal>

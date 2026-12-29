@@ -41,8 +41,8 @@ export default function CreatorProgramPage() {
           breadcrumb="Creator Program"
           titlePrefix="Turn Your Audience"
           titleBreak
-          titleItalic="Into a Business"
-          description="You've built the audience. Now let's build the business behind it. Innovate X Digital gives creators the strategy, tools, and brand partnerships to go from content-maker to business owner."
+          titleItalic="Into a Sustainable Business"
+          description="A separate partner initiative for independent creators across India — combining monetisation planning, brand partnership outreach, and practical studio mentorship."
           ctaLabel="Apply — It's Free →"
           ctaHref="#apply"
           showWave={false}

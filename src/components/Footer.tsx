@@ -26,10 +26,10 @@ export function Footer() {
               />
             </Link>
 
-            <p className="mt-4 max-w-[290px] text-[0.86rem] leading-[1.75] text-white/50">
-              We build brands that move. Strategy &times; Creativity &times;
-              Technology &times; Performance — helping businesses, founders,
-              doctors, and creators lead their industries.
+            <p className="mt-4 max-w-[295px] text-[0.86rem] leading-[1.75] text-white/50">
+              A Kothaguda, Hyderabad digital marketing, personal branding,
+              creative production, and web technology studio serving ambitious
+              brands and leaders across India.
             </p>
 
             {/* Social & Contact Icons */}

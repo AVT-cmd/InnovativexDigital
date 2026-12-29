@@ -119,13 +119,12 @@ export function InstagramStorySection() {
               </h2>
 
               <p className="mb-7 mt-3.5 max-w-[460px] text-[1.02rem] leading-[1.78] text-[#6b7280]">
-                Behind the campaigns, client brand launches, personal brand
-                transformations, and viral reels — explore recent brand stories
-                crafted by{" "}
+                Campaign snapshots, brand launches, short-form reels, and studio
+                highlights — follow our ongoing creative work at{" "}
                 <strong className="text-[#111111]">
                   {SITE_CONFIG.instagramHandle}
-                </strong>{" "}
-                on Instagram.
+                </strong>
+                .
               </p>
 
               <a

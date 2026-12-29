@@ -8,51 +8,51 @@ import { useStrategyCall } from "@/components/StrategyCallContext";
 const PANELS = [
   {
     id: "01",
-    tab: "Who Are We",
-    eyebrow: "A Brand Should Be Heard",
-    headingPrefix: "Every Brand Has a Story.",
-    headingLine2: "We Make Sure ",
-    headingItalic: "The World Hears It.",
-    body: "Innovate X Digital is a full-service digital marketing and personal branding agency in Hyderabad helping startups, SMEs, enterprises, entrepreneurs, creators, doctors, CEOs, and professionals establish a powerful digital presence with 11+ years of experience and 180+ happy clients.",
+    tab: "Who We Are",
+    eyebrow: "Hyderabad Studio · Since 2015",
+    headingPrefix: "One Integrated Team.",
+    headingLine2: "Four ",
+    headingItalic: "Focused Disciplines.",
+    body: "Based in Kothaguda, Hyderabad, Innovate X Digital brings together search marketers, personal-brand strategists, commercial designers, and web engineers. Instead of splitting your brand across disconnected vendors, one team aligns your message, visuals, and lead pipeline.",
     tags: [
       "Digital Growth",
       "Personal Branding",
       "Creative Studio",
       "Tech + AI",
     ],
-    ctaText: "Learn More About Us →",
+    ctaText: "Inside Our Agency →",
     ctaHref: "/about",
     ctaStyle: "primary" as const,
   },
   {
     id: "02",
-    tab: "Our Mission",
-    eyebrow: "Turning Ambition Into Momentum",
-    headingPrefix: "Memorable Brands &",
-    headingLine2: "",
-    headingItalic: "Measurable Business Growth.",
-    body: "Our mission is to build memorable brands, generate measurable business growth, empower entrepreneurs with powerful personal brands, leverage AI and digital innovation for scalable success, and deliver transparent, ROI-focused marketing solutions.",
+    tab: "How We Work",
+    eyebrow: "Clarity Before Campaigns",
+    headingPrefix: "Audit First.",
+    headingLine2: "Build ",
+    headingItalic: "Systems That Last.",
+    body: "Every engagement starts by inspecting your positioning, search visibility, website speed, and inquiry flow. We replace guesswork with clear monthly deliverables, grounded reporting, and clean conversion handoffs across web, Instagram, and WhatsApp.",
     tags: [
-      "ROI-Focused",
-      "Executive Authority",
-      "AI & Digital Innovation",
+      "Honest Reporting",
+      "Clear Deliverables",
+      "Conversion-First UX",
     ],
-    ctaText: "Explore Our Services →",
+    ctaText: "Explore Our 4 Pillars →",
     ctaHref: "/services",
     ctaStyle: "primary" as const,
   },
   {
     id: "03",
-    tab: "Why Choose Us",
-    eyebrow: "Not Another Agency. A Growth Partner.",
-    headingPrefix: "Where Strategy Meets",
+    tab: "Why Partner",
+    eyebrow: "Accountability Without Fluff",
+    headingPrefix: "Creative Craft Backed",
     headingLine2: "",
-    headingItalic: "Creativity & Performance.",
-    body: "We combine data-driven marketing, AI-powered strategies, creative storytelling, personal branding expertise, transparent reporting, and a dedicated growth team to deliver end-to-end digital solutions built for long-term scale.",
+    headingItalic: "By Practical Engineering.",
+    body: "With 11+ years of hands-on experience and 180+ client engagements across 15 industries, we know what separates pretty feeds from real inquiries. Direct access to decision-makers, structured timelines, and practical AI automation keep execution moving.",
     tags: [
-      "Data-Driven Marketing",
-      "Transparent Reporting",
-      "Dedicated Growth Team",
+      "180+ Happy Clients",
+      "15 Industries",
+      "Direct Studio Access",
     ],
     ctaText: "Book a Free Strategy Call →",
     ctaHref: "/contact",
@@ -190,7 +190,7 @@ export function BrandIntroSection() {
             </div>
 
             <div className="mt-8 hidden pt-8 font-[family-name:var(--font-mono)] text-[0.62rem] tracking-[0.08em] text-white/25 lg:block">
-              Strategy &times; Creativity &times; Technology &times; Performance
+              Growth &middot; Authority &middot; Design &middot; Engineering
             </div>
           </div>
 

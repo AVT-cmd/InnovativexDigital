@@ -1,49 +1,53 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import {
-  Award,
+  ArrowRight,
   BarChart3,
   Bot,
   Briefcase,
   Camera,
-  Check,
-  Clapperboard,
   Compass,
-  Cpu,
   Globe,
-  GraduationCap,
   Layers,
-  LayoutDashboard,
   Megaphone,
   MessageCircle,
   Mic,
   Palette,
+  PenTool,
   Rocket,
   Search,
   Share2,
   ShieldCheck,
+  ShoppingBag,
   Smartphone,
-  Sprout,
+  Sparkles,
   TrendingUp,
   UserCheck,
   Video,
   Zap,
+  type LucideIcon,
 } from "lucide-react";
 import { Footer } from "@/components/Footer";
 import { PageHeader } from "@/components/PageHeader";
 import { PricingSection } from "@/components/PricingSection";
 import { Reveal } from "@/components/Reveal";
+import { StrategyCallButton } from "@/components/StrategyCallContext";
+import {
+  SERVICE_PILLARS,
+  type ServiceIconKey,
+} from "@/lib/services-data";
 import { PROCESS_STEPS, SERVICES, SITE_CONFIG } from "@/lib/site-data";
 
 export const metadata: Metadata = {
-  title: "Digital Marketing, Personal Branding & AI Tech Services",
+  title: "Services — Four Integrated Digital Growth Pillars",
   description:
-    "Explore Innovate X Digital services in Hyderabad: Digital Growth (SEO & Performance Ads), Personal Branding for Founders & Doctors, Creative Studio, and Tech + AI Solutions.",
+    "Explore Innovate X Digital's four core service pillars in Hyderabad: Digital Growth (SEO & Paid Ads), Personal Branding, Creative Studio, and Technology & AI Solutions.",
   alternates: { canonical: "/services" },
   openGraph: {
     title: `Our Services | ${SITE_CONFIG.name}`,
     description:
-      "Digital Growth, Personal Branding, Creative Studio, and Tech + AI Solutions built for measurable ROI.",
+      "Four specialized pillars — Digital Growth, Personal Branding, Creative Studio, and Tech + AI Solutions — unified under one Hyderabad studio.",
     url: `${SITE_CONFIG.url}/services`,
     images: [{ url: "/images/og-cover.png", width: 1200, height: 630 }],
   },
@@ -82,7 +86,37 @@ const SERVICES_JSON_LD = {
   ],
 };
 
-const PROCESS_ICONS = [Search, Compass, Palette, Rocket, BarChart3, TrendingUp] as const;
+const ICON_MAP: Record<ServiceIconKey, LucideIcon> = {
+  megaphone: Megaphone,
+  search: Search,
+  share2: Share2,
+  video: Video,
+  barchart: BarChart3,
+  compass: Compass,
+  usercheck: UserCheck,
+  pentool: PenTool,
+  mic: Mic,
+  shield: ShieldCheck,
+  palette: Palette,
+  briefcase: Briefcase,
+  layers: Layers,
+  zap: Zap,
+  camera: Camera,
+  globe: Globe,
+  shoppingbag: ShoppingBag,
+  smartphone: Smartphone,
+  message: MessageCircle,
+  bot: Bot,
+};
+
+const PROCESS_ICONS = [
+  Search,
+  Compass,
+  Palette,
+  Rocket,
+  BarChart3,
+  TrendingUp,
+] as const;
 
 export default function ServicesPage() {
   return (
@@ -94,679 +128,287 @@ export default function ServicesPage() {
       <main id="main-content">
         <PageHeader
           breadcrumb="Our Services"
-          titlePrefix="What We"
-          titleItalic="Do"
-          description="Four integrated growth pillars — Digital Growth, Personal Branding, Creative Studio, and Tech + AI Solutions — engineered to turn expertise into authority and measurable revenue."
+          titlePrefix="Four Specialized Pillars,"
+          titleBreak
+          titleItalic="One Integrated Studio"
+          description="Digital Growth, Personal Branding, Creative Studio, and Technology & AI Solutions — structured cleanly so strategy, visuals, and engineering work as a single system."
         />
 
-        {/* STICKY SERVICES ANCHOR NAV */}
-        <div className="sticky top-[72px] z-30 border-b border-[#e5e7eb] bg-white/[0.97] backdrop-blur-md">
-          <div className="mx-auto flex max-w-[1180px] flex-wrap items-center justify-center gap-2 px-7 py-3.5 sm:gap-5">
-            <a
-              href="#digital-growth"
-              className="rounded-lg px-3 py-1.5 font-[family-name:var(--font-mono)] text-xs font-semibold text-[#6b7280] transition-colors hover:bg-[#eaf4ee] hover:text-[#1B5E38]"
-            >
-              01 &middot; Digital Growth
-            </a>
-            <a
-              href="#personal-branding"
-              className="rounded-lg px-3 py-1.5 font-[family-name:var(--font-mono)] text-xs font-semibold text-[#6b7280] transition-colors hover:bg-[#eaf4ee] hover:text-[#1B5E38]"
-            >
-              02 &middot; Personal Branding
-            </a>
-            <a
-              href="#creative-studio"
-              className="rounded-lg px-3 py-1.5 font-[family-name:var(--font-mono)] text-xs font-semibold text-[#6b7280] transition-colors hover:bg-[#eaf4ee] hover:text-[#1B5E38]"
-            >
-              03 &middot; Creative Studio
-            </a>
-            <a
-              href="#tech-ai"
-              className="rounded-lg px-3 py-1.5 font-[family-name:var(--font-mono)] text-xs font-semibold text-[#6b7280] transition-colors hover:bg-[#eaf4ee] hover:text-[#1B5E38]"
-            >
-              04 &middot; Tech + AI
-            </a>
-            <a
-              href="#talent-management"
-              className="rounded-lg px-3 py-1.5 font-[family-name:var(--font-mono)] text-xs font-semibold text-[#6b7280] transition-colors hover:bg-[#eaf4ee] hover:text-[#1B5E38]"
-            >
-              05 &middot; Talent &amp; Creators
-            </a>
+        {/* STICKY SERVICES ANCHOR NAV (Strictly 4 Core Pillars + Packages + Process) */}
+        <nav
+          aria-label="Service pillar navigation"
+          className="sticky top-[72px] z-30 border-b border-[#e5e7eb] bg-white/[0.97] backdrop-blur-md"
+        >
+          <div className="mx-auto flex max-w-[1180px] items-center gap-2 overflow-x-auto px-5 py-3.5 sm:justify-center sm:gap-4 sm:px-7">
+            {SERVICE_PILLARS.map((pillar) => (
+              <a
+                key={pillar.id}
+                href={`#${pillar.id}`}
+                className="shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 font-[family-name:var(--font-mono)] text-xs font-semibold text-[#4b5563] transition-colors hover:bg-[#eaf4ee] hover:text-[#1B5E38]"
+              >
+                {pillar.number} &middot; {pillar.navLabel}
+              </a>
+            ))}
+            <span
+              aria-hidden="true"
+              className="hidden h-4 w-px bg-[#e5e7eb] sm:inline-block"
+            />
             <a
               href="#packages"
-              className="rounded-lg px-3 py-1.5 font-[family-name:var(--font-mono)] text-xs font-semibold text-[#1B5E38] transition-colors hover:bg-[#eaf4ee]"
+              className="shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 font-[family-name:var(--font-mono)] text-xs font-semibold text-[#1B5E38] transition-colors hover:bg-[#eaf4ee]"
             >
-              Packages &rarr;
+              Packages
+            </a>
+            <a
+              href="#how-we-work"
+              className="shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 font-[family-name:var(--font-mono)] text-xs font-semibold text-[#4b5563] transition-colors hover:bg-[#eaf4ee] hover:text-[#1B5E38]"
+            >
+              Process
             </a>
           </div>
-        </div>
+        </nav>
 
-        {/* 01: DIGITAL GROWTH (Slide 4 Pillar 01) */}
-        <section id="digital-growth" className="bg-white py-24">
-          <div className="mx-auto max-w-[1180px] px-7">
-            <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-16">
-              <Reveal>
-                <div>
-                  <div className="mb-7 flex items-center gap-4">
-                    <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#eaf4ee] text-[#1B5E38]">
-                      <TrendingUp className="h-7 w-7" />
-                    </div>
+        {/* FOUR CORE SERVICE PILLARS — UNIFIED, NON-DUPLICATED ARCHITECTURE */}
+        {SERVICE_PILLARS.map((pillar) => {
+          const isGold = pillar.accent === "gold";
+          const isMutedSurface = pillar.surface === "muted";
+
+          return (
+            <section
+              key={pillar.id}
+              id={pillar.id}
+              className={`scroll-mt-32 py-20 sm:py-24 ${
+                isMutedSurface ? "bg-[#f7f8f6]" : "bg-white"
+              }`}
+            >
+              <div className="mx-auto max-w-[1180px] px-7">
+                {/* Pillar Hero Row */}
+                <div className="mb-12 grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14">
+                  <Reveal>
                     <div>
-                      <div className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.14em] text-[#1B5E38]">
-                        Pillar 01
-                      </div>
-                      <h2 className="font-[family-name:var(--font-serif)] text-4xl font-semibold leading-tight text-[#111111]">
-                        Digital Growth
-                      </h2>
-                    </div>
-                  </div>
-
-                  <p className="mb-4 text-[0.98rem] leading-[1.82] text-[#6b7280]">
-                    Full-funnel acquisition and organic visibility systems built
-                    around data-driven execution, conversion tracking, and
-                    measurable return on investment.
-                  </p>
-                  <p className="mb-7 text-[0.98rem] leading-[1.82] text-[#6b7280]">
-                    From ranking at the top of Google and dominating local search
-                    in Hyderabad to scaling high-intent paid social and Google Ads
-                    campaigns, we turn digital attention into qualified pipeline.
-                  </p>
-
-                  <ul className="mb-8 space-y-3">
-                    {[
-                      "Performance Marketing — Google Ads, Meta Ads & YouTube PPC",
-                      "SEO + Local SEO — technical architecture, rankings & Google Business",
-                      "Social Media Marketing — daily publishing, community & paid reach",
-                      "Content + Video Marketing — high-retention Reels, Shorts & stories",
-                      "Lead Generation — dedicated conversion funnels & audience targeting",
-                      "Transparent Monthly Reporting — clear ROI, CPL, and traffic metrics",
-                    ].map((feat) => (
-                      <li
-                        key={feat}
-                        className="flex items-start gap-2.5 text-[0.92rem] text-[#111111]"
-                      >
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#1B5E38]" />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="flex flex-wrap gap-2">
-                    {[
-                      "Performance Marketing",
-                      "SEO + Local SEO",
-                      "Social Media",
-                      "Content + Video",
-                      "Lead Generation",
-                    ].map((pill) => (
-                      <span
-                        key={pill}
-                        className="rounded-full bg-[#eaf4ee] px-3 py-1 font-[family-name:var(--font-mono)] text-[0.71rem] font-semibold tracking-[0.03em] text-[#1B5E38]"
-                      >
-                        {pill}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </Reveal>
-
-              <Reveal delay={0.1}>
-                <div>
-                  <div className="overflow-hidden rounded-[20px] border-[1.5px] border-[#e5e7eb] bg-white shadow-[0_8px_32px_rgba(0,0,0,0.08)]">
-                    <div className="bg-[#1B5E38] px-7 py-5 text-white">
-                      <h4 className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.14em] text-white">
-                        Digital Growth Deliverables
-                      </h4>
-                    </div>
-                    <div className="divide-y divide-[#e5e7eb] px-7 py-2">
-                      {[
-                        {
-                          icon: Megaphone,
-                          title: "Performance Marketing",
-                          sub: "ROI-driven Google Search, Display, YouTube & Meta ad campaigns",
-                        },
-                        {
-                          icon: Search,
-                          title: "SEO & Local SEO",
-                          sub: "On-page, technical search, schema & local map pack dominance",
-                        },
-                        {
-                          icon: Share2,
-                          title: "Social Media Growth",
-                          sub: "Platform-native calendars, community growth & social storytelling",
-                        },
-                        {
-                          icon: Video,
-                          title: "Content & Video Marketing",
-                          sub: "Scroll-stopping Reels, YouTube videos & educational carousels",
-                        },
-                        {
-                          icon: BarChart3,
-                          title: "Quality Lead Generation",
-                          sub: "Qualified inbound inquiries engineered for higher conversion rates",
-                        },
-                      ].map((row) => {
-                        const Icon = row.icon;
-                        return (
-                          <div
-                            key={row.title}
-                            className="flex items-start gap-3.5 py-4"
-                          >
-                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#eaf4ee] text-[#1B5E38]">
-                              <Icon className="h-4 w-4" />
-                            </div>
-                            <div>
-                              <h5 className="text-[0.9rem] font-bold text-[#111111]">
-                                {row.title}
-                              </h5>
-                              <p className="text-[0.82rem] text-[#6b7280]">
-                                {row.sub}
-                              </p>
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                  <Link
-                    href="/contact"
-                    className="mt-4 flex w-full items-center justify-center rounded-[9px] border-2 border-[#1B5E38] bg-[#1B5E38] px-6 py-3.5 text-[0.9rem] font-semibold text-white shadow-[0_4px_14px_rgba(27,94,56,0.22)] transition-all hover:bg-[#133f28]"
-                  >
-                    Enquire About Digital Growth &rarr;
-                  </Link>
-                </div>
-              </Reveal>
-            </div>
-          </div>
-        </section>
-
-        {/* 02: PERSONAL BRANDING (Slide 5 — All 9 Official Offerings) */}
-        <section id="personal-branding" className="bg-[#f7f8f6] py-24">
-          <div className="mx-auto max-w-[1180px] px-7">
-            <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-16">
-              <Reveal delay={0.1}>
-                <div className="order-2 lg:order-1">
-                  <div className="overflow-hidden rounded-[20px] border-[1.5px] border-[#e5e7eb] bg-white shadow-[0_8px_32px_rgba(0,0,0,0.08)]">
-                    <div className="bg-[#b87a22] px-7 py-5 text-white">
-                      <h4 className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.14em] text-white">
-                        9-Point Personal Branding Suite
-                      </h4>
-                    </div>
-                    <div className="divide-y divide-[#e5e7eb] px-7 py-2">
-                      {[
-                        {
-                          icon: Compass,
-                          title: "01–03 · Strategy, LinkedIn & Instagram",
-                          sub: "Personal Brand Strategy, LinkedIn Growth & Instagram Branding",
-                        },
-                        {
-                          icon: Award,
-                          title: "04–05 · Thought Leadership & PR",
-                          sub: "Thought Leadership Content & PR / Media Positioning",
-                        },
-                        {
-                          icon: Mic,
-                          title: "06–07 · Podcasts & Public Speaking",
-                          sub: "Podcast Positioning & Public Speaking Brand Development",
-                        },
-                        {
-                          icon: UserCheck,
-                          title: "08 · Executive Content Creation",
-                          sub: "Done-for-you founder, doctor & CEO scripts, posts, and videos",
-                        },
-                        {
-                          icon: ShieldCheck,
-                          title: "09 · Reputation Management",
-                          sub: "Search sentiment, digital credibility & authority protection",
-                        },
-                      ].map((row) => {
-                        const Icon = row.icon;
-                        return (
-                          <div
-                            key={row.title}
-                            className="flex items-start gap-3.5 py-4"
-                          >
-                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#fdf3e3] text-[#D4922A]">
-                              <Icon className="h-4 w-4" />
-                            </div>
-                            <div>
-                              <h5 className="text-[0.9rem] font-bold text-[#111111]">
-                                {row.title}
-                              </h5>
-                              <p className="text-[0.82rem] text-[#6b7280]">
-                                {row.sub}
-                              </p>
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                  <Link
-                    href="/contact"
-                    className="mt-4 flex w-full items-center justify-center rounded-[9px] border-2 border-[#D4922A] bg-[#D4922A] px-6 py-3.5 text-[0.9rem] font-semibold text-white shadow-[0_4px_14px_rgba(212,146,42,0.24)] transition-all hover:bg-[#b87a22]"
-                  >
-                    Build Your Personal Brand &rarr;
-                  </Link>
-                </div>
-              </Reveal>
-
-              <Reveal>
-                <div className="order-1 lg:order-2">
-                  <div className="mb-7 flex items-center gap-4">
-                    <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#fdf3e3] text-[#D4922A]">
-                      <UserCheck className="h-7 w-7" />
-                    </div>
-                    <div>
-                      <div className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.14em] text-[#b87a22]">
-                        Pillar 02 &middot; Turn Expertise Into Authority
-                      </div>
-                      <h2 className="font-[family-name:var(--font-serif)] text-4xl font-semibold leading-tight text-[#111111]">
-                        Personal Branding
-                      </h2>
-                    </div>
-                  </div>
-
-                  <p className="mb-4 text-[0.98rem] leading-[1.82] text-[#6b7280]">
-                    People trust people faster than logos. We help{" "}
-                    <strong className="text-[#111111]">
-                      founders, CEOs, doctors, consultants, creators, coaches,
-                      politicians, and professionals
-                    </strong>{" "}
-                    become recognized industry authorities.
-                  </p>
-                  <p className="mb-7 text-[0.98rem] leading-[1.82] text-[#6b7280]">
-                    From defining your narrative and scaling LinkedIn &amp;
-                    Instagram presence to PR media positioning, podcast
-                    appearances, and online reputation management — we handle
-                    every detail.
-                  </p>
-
-                  <div className="mb-8 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                    {[
-                      "01 Personal Brand Strategy",
-                      "02 LinkedIn Growth",
-                      "03 Instagram Branding",
-                      "04 Thought Leadership Content",
-                      "05 PR & Media Positioning",
-                      "06 Podcast Positioning",
-                      "07 Public Speaking Brand",
-                      "08 Executive Content Creation",
-                      "09 Reputation Management",
-                    ].map((feat) => (
                       <div
-                        key={feat}
-                        className="flex items-center gap-2 rounded-xl border border-[#e5e7eb] bg-white px-3.5 py-2.5 text-[0.86rem] font-semibold text-[#111111]"
+                        className={`mb-5 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 font-[family-name:var(--font-mono)] text-[0.7rem] font-semibold uppercase tracking-[0.14em] ${
+                          isGold
+                            ? "bg-[#fdf3e3] text-[#b87a22]"
+                            : "bg-[#eaf4ee] text-[#1B5E38]"
+                        }`}
                       >
-                        <Check className="h-4 w-4 shrink-0 text-[#D4922A]" />
-                        <span>{feat}</span>
+                        <span
+                          className={`h-[5px] w-[5px] rounded-full ${
+                            isGold ? "bg-[#b87a22]" : "bg-[#D4922A]"
+                          }`}
+                        />
+                        <span>{pillar.eyebrow}</span>
                       </div>
-                    ))}
-                  </div>
-                </div>
-              </Reveal>
-            </div>
-          </div>
-        </section>
 
-        {/* 03: CREATIVE STUDIO / CREATIVE SERVICES (Slide 6 — All 9 Official Offerings) */}
-        <section id="creative-studio" className="bg-white py-24">
-          <div className="mx-auto max-w-[1180px] px-7">
-            <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-16">
-              <Reveal>
-                <div>
-                  <div className="mb-7 flex items-center gap-4">
-                    <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#eaf4ee] text-[#1B5E38]">
-                      <Clapperboard className="h-7 w-7" />
-                    </div>
-                    <div>
-                      <div className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.14em] text-[#1B5E38]">
-                        Pillar 03 &middot; Make The Brand Look As Good As It Thinks
-                      </div>
-                      <h2 className="font-[family-name:var(--font-serif)] text-4xl font-semibold leading-tight text-[#111111]">
-                        Creative Studio
+                      <h2 className="font-[family-name:var(--font-serif)] text-[clamp(2.2rem,3.8vw,3.2rem)] font-semibold leading-[1.12] text-[#111111]">
+                        {pillar.title}
                       </h2>
-                    </div>
-                  </div>
 
-                  <p className="mb-6 text-[0.98rem] leading-[1.82] text-[#6b7280]">
-                    Visual identity systems, commercial shoots, motion graphics,
-                    and high-converting ad creatives crafted to command instant
-                    credibility across every digital and physical touchpoint.
-                  </p>
+                      <p className="mt-4 max-w-[560px] text-[0.98rem] leading-[1.82] text-[#6b7280]">
+                        {pillar.description}
+                      </p>
 
-                  <div className="mb-8 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                    {[
-                      "01 Brand Identity Design",
-                      "02 Logo Design",
-                      "03 Corporate Branding",
-                      "04 UI/UX Design",
-                      "05 Graphic Design",
-                      "06 Motion Graphics",
-                      "07 Product Photography",
-                      "08 Commercial Video Production",
-                      "09 Ad Creatives",
-                    ].map((feat) => (
-                      <div
-                        key={feat}
-                        className="flex items-center gap-2 rounded-xl border border-[#e5e7eb] bg-[#f7f8f6] px-3.5 py-2.5 text-[0.86rem] font-semibold text-[#111111]"
-                      >
-                        <Check className="h-4 w-4 shrink-0 text-[#1B5E38]" />
-                        <span>{feat}</span>
+                      {/* Ideal For Chips */}
+                      <div className="mt-6">
+                        <div className="mb-2 font-[family-name:var(--font-mono)] text-[0.66rem] font-semibold uppercase tracking-[0.12em] text-[#6b7280]">
+                          Best Suited For
+                        </div>
+                        <div className="flex flex-wrap gap-2">
+                          {pillar.idealFor.map((audience) => (
+                            <span
+                              key={audience}
+                              className="rounded-full border border-[#e5e7eb] bg-white px-3 py-1 text-[0.76rem] font-medium text-[#111111]"
+                            >
+                              {audience}
+                            </span>
+                          ))}
+                        </div>
                       </div>
-                    ))}
-                  </div>
-                </div>
-              </Reveal>
 
-              <Reveal delay={0.1}>
-                <div>
-                  <div className="overflow-hidden rounded-[20px] border-[1.5px] border-[#e5e7eb] bg-white shadow-[0_8px_32px_rgba(0,0,0,0.08)]">
-                    <div className="bg-[#1B5E38] px-7 py-5 text-white">
-                      <h4 className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.14em] text-white">
-                        Creative Studio Capabilities
-                      </h4>
+                      {/* Dual Pillar CTAs */}
+                      <div className="mt-8 flex flex-wrap items-center gap-3">
+                        <StrategyCallButton
+                          topic={pillar.bookingTopic}
+                          className={`inline-flex items-center gap-2 rounded-[9px] border-2 px-6 py-3 text-[0.88rem] font-semibold text-white transition-all hover:-translate-y-0.5 ${
+                            isGold
+                              ? "border-[#D4922A] bg-[#D4922A] shadow-[0_4px_14px_rgba(212,146,42,0.24)] hover:border-[#b87a22] hover:bg-[#b87a22]"
+                              : "border-[#1B5E38] bg-[#1B5E38] shadow-[0_4px_14px_rgba(27,94,56,0.22)] hover:border-[#133f28] hover:bg-[#133f28]"
+                          }`}
+                        >
+                          <span>{pillar.primaryCtaLabel}</span>
+                          <ArrowRight className="h-4 w-4" />
+                        </StrategyCallButton>
+                        <Link
+                          href={`/contact?tab=brand&enquiry=${encodeURIComponent(
+                            pillar.enquiryValue
+                          )}`}
+                          className="inline-flex items-center gap-2 rounded-[9px] border-2 border-[#e5e7eb] bg-white px-5 py-3 text-[0.88rem] font-semibold text-[#111111] transition-colors hover:border-[#1B5E38] hover:text-[#1B5E38]"
+                        >
+                          Request a Custom Quote
+                        </Link>
+                      </div>
                     </div>
-                    <div className="divide-y divide-[#e5e7eb] px-7 py-2">
-                      {[
-                        {
-                          icon: Palette,
-                          title: "Brand Identity, Logo & Corporate Branding",
-                          sub: "Complete visual systems, typography, guidelines & collateral",
-                        },
-                        {
-                          icon: Layers,
-                          title: "UI/UX & Graphic Design",
-                          sub: "Conversion-first interfaces, social carousels & campaign assets",
-                        },
-                        {
-                          icon: Zap,
-                          title: "Motion Graphics & Ad Creatives",
-                          sub: "Kinetic typography, animated explainers & high-CTR ad visuals",
-                        },
-                        {
-                          icon: Camera,
-                          title: "Product Photography",
-                          sub: "Studio & lifestyle shoots for food, fashion, D2C & hospitality",
-                        },
-                        {
-                          icon: Video,
-                          title: "Commercial Video Production",
-                          sub: "Concept, scripting, cinematography, color & sound design",
-                        },
-                      ].map((row) => {
-                        const Icon = row.icon;
-                        return (
-                          <div
-                            key={row.title}
-                            className="flex items-start gap-3.5 py-4"
-                          >
-                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#eaf4ee] text-[#1B5E38]">
-                              <Icon className="h-4 w-4" />
+                  </Reveal>
+
+                  {/* Cohesive Branded Pillar Visual */}
+                  <Reveal delay={0.08}>
+                    <figure className="overflow-hidden rounded-[22px] border-[1.5px] border-[#e5e7eb] bg-[#0a2013] shadow-[0_14px_40px_rgba(13,51,32,0.12)]">
+                      <div className="relative aspect-[16/10] w-full overflow-hidden">
+                        <Image
+                          src={pillar.image}
+                          alt={pillar.imageAlt}
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 44vw"
+                          className="object-cover"
+                        />
+                      </div>
+                      <figcaption className="flex items-center justify-between border-t border-white/10 bg-[#0d3320] px-5 py-3 font-[family-name:var(--font-mono)] text-[0.68rem] uppercase tracking-[0.1em] text-white/75">
+                        <span>{pillar.imageCaption}</span>
+                        <span className="text-[#D4922A]">{pillar.number}</span>
+                      </figcaption>
+                    </figure>
+                  </Reveal>
+                </div>
+
+                {/* Uniform Service Cards Grid (Zero Duplicate Checklists) */}
+                <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+                  {pillar.services.map((card, idx) => {
+                    const Icon = ICON_MAP[card.iconKey];
+                    const enquireHref = `/contact?tab=brand&enquiry=${encodeURIComponent(
+                      pillar.enquiryValue
+                    )}&package=${encodeURIComponent(
+                      `${pillar.navLabel} — ${card.enquiryLabel}`
+                    )}`;
+
+                    return (
+                      <Reveal key={card.id} delay={0.04 * idx}>
+                        <article
+                          className={`group flex h-full flex-col rounded-[20px] border-[1.5px] border-[#e5e7eb] p-6 transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(0,0,0,0.07)] ${
+                            isMutedSurface ? "bg-white" : "bg-[#f7f8f6]/70 hover:bg-white"
+                          } ${
+                            isGold
+                              ? "hover:border-[#D4922A]"
+                              : "hover:border-[#1B5E38]"
+                          }`}
+                        >
+                          <div className="mb-4 flex items-center justify-between">
+                            <div
+                              className={`flex h-11 w-11 items-center justify-center rounded-xl ${
+                                isGold
+                                  ? "bg-[#fdf3e3] text-[#b87a22]"
+                                  : "bg-[#eaf4ee] text-[#1B5E38]"
+                              }`}
+                            >
+                              <Icon className="h-5 w-5" />
                             </div>
-                            <div>
-                              <h5 className="text-[0.9rem] font-bold text-[#111111]">
-                                {row.title}
-                              </h5>
-                              <p className="text-[0.82rem] text-[#6b7280]">
-                                {row.sub}
-                              </p>
+                            <span className="font-[family-name:var(--font-mono)] text-[0.68rem] font-semibold text-[#9ca3af]">
+                              {pillar.number}.{idx + 1}
+                            </span>
+                          </div>
+
+                          <h3 className="text-[1.06rem] font-bold leading-snug text-[#111111]">
+                            {card.title}
+                          </h3>
+
+                          <p className="mt-2.5 text-[0.87rem] leading-[1.7] text-[#6b7280]">
+                            {card.description}
+                          </p>
+
+                          <div className="mt-5 flex flex-wrap gap-1.5">
+                            {card.tags.map((tag) => (
+                              <span
+                                key={tag}
+                                className={`rounded-full px-2.5 py-0.5 font-[family-name:var(--font-mono)] text-[0.66rem] font-medium ${
+                                  isGold
+                                    ? "bg-[#fdf3e3] text-[#9b6519]"
+                                    : "bg-[#eaf4ee] text-[#1B5E38]"
+                                }`}
+                              >
+                                {tag}
+                              </span>
+                            ))}
+                          </div>
+
+                          <div className="mt-auto pt-6">
+                            <div className="border-t border-[#e5e7eb] pt-4">
+                              <Link
+                                href={enquireHref}
+                                className={`inline-flex items-center gap-1.5 text-[0.82rem] font-semibold transition-colors ${
+                                  isGold
+                                    ? "text-[#b87a22] hover:text-[#111111]"
+                                    : "text-[#1B5E38] hover:text-[#111111]"
+                                }`}
+                              >
+                                <span>Enquire about this service</span>
+                                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                              </Link>
                             </div>
                           </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                  <Link
-                    href="/contact"
-                    className="mt-4 flex w-full items-center justify-center rounded-[9px] border-2 border-[#1B5E38] bg-[#1B5E38] px-6 py-3.5 text-[0.9rem] font-semibold text-white shadow-[0_4px_14px_rgba(27,94,56,0.22)] transition-all hover:bg-[#133f28]"
-                  >
-                    Enquire About Creative Services &rarr;
-                  </Link>
+                        </article>
+                      </Reveal>
+                    );
+                  })}
                 </div>
-              </Reveal>
-            </div>
-          </div>
-        </section>
+              </div>
+            </section>
+          );
+        })}
 
-        {/* 04: TECH + AI / TECHNOLOGY SOLUTIONS (Slide 7 — All 9 Official Offerings) */}
-        <section id="tech-ai" className="bg-[#f7f8f6] py-24">
+        {/* SEPARATE INITIATIVE BANNER: CREATOR & TALENT ECOSYSTEM (NOT A 5TH PILLAR) */}
+        <section id="creator-ecosystem" className="bg-white py-16">
           <div className="mx-auto max-w-[1180px] px-7">
-            <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-16">
-              <Reveal delay={0.1}>
-                <div className="order-2 lg:order-1">
-                  <div className="overflow-hidden rounded-[20px] border-[1.5px] border-[#e5e7eb] bg-white shadow-[0_8px_32px_rgba(0,0,0,0.08)]">
-                    <div className="bg-[#133f28] px-7 py-5 text-white">
-                      <h4 className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.14em] text-white">
-                        Technology &amp; AI Stack
-                      </h4>
+            <Reveal>
+              <div className="relative overflow-hidden rounded-[26px] border-[1.5px] border-[#dbeafe] bg-[#f8fbff] p-8 sm:p-11">
+                <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[1.25fr_0.75fr]">
+                  <div>
+                    <div className="mb-3.5 inline-flex items-center gap-2 rounded-full bg-[#dbeafe] px-3.5 py-1 font-[family-name:var(--font-mono)] text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-[#1e40af]">
+                      <Sparkles className="h-3 w-3" />
+                      <span>Separate Initiative &middot; Creator &amp; Talent Ecosystem</span>
                     </div>
-                    <div className="divide-y divide-[#e5e7eb] px-7 py-2">
-                      {[
-                        {
-                          icon: Globe,
-                          title: "Websites, E-Commerce & Landing Pages",
-                          sub: "Blazing-fast corporate flagships, D2C storefronts & lead pages",
-                        },
-                        {
-                          icon: Smartphone,
-                          title: "Mobile App Development",
-                          sub: "Intuitive iOS & Android applications built for customer retention",
-                        },
-                        {
-                          icon: MessageCircle,
-                          title: "CRM Integration & WhatsApp API Solutions",
-                          sub: "Automated lead capture, instant WhatsApp follow-ups & pipelines",
-                        },
-                        {
-                          icon: Bot,
-                          title: "AI Chatbots & Automation Solutions",
-                          sub: "24/7 intelligent customer qualification & workflow automation",
-                        },
-                        {
-                          icon: LayoutDashboard,
-                          title: "Marketing Dashboards",
-                          sub: "Real-time attribution, ad spend, and conversion intelligence",
-                        },
-                      ].map((row) => {
-                        const Icon = row.icon;
-                        return (
-                          <div
-                            key={row.title}
-                            className="flex items-start gap-3.5 py-4"
-                          >
-                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#eaf4ee] text-[#1B5E38]">
-                              <Icon className="h-4 w-4" />
-                            </div>
-                            <div>
-                              <h5 className="text-[0.9rem] font-bold text-[#111111]">
-                                {row.title}
-                              </h5>
-                              <p className="text-[0.82rem] text-[#6b7280]">
-                                {row.sub}
-                              </p>
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
+                    <h2 className="font-[family-name:var(--font-serif)] text-[clamp(1.75rem,3vw,2.4rem)] font-semibold leading-tight text-[#111111]">
+                      Looking for the Creator Program or Studio Careers?
+                    </h2>
+                    <p className="mt-3 max-w-[600px] text-[0.94rem] leading-[1.78] text-[#4b5563]">
+                      Outside our four client service pillars, we run a
+                      dedicated partner initiative supporting independent
+                      creators (500 to 500K followers) with brand deal outreach
+                      and monetisation guidance — plus open roles for writers,
+                      editors, designers, and marketers.
+                    </p>
                   </div>
-                  <Link
-                    href="/contact"
-                    className="mt-4 flex w-full items-center justify-center rounded-[9px] border-2 border-[#1B5E38] bg-[#1B5E38] px-6 py-3.5 text-[0.9rem] font-semibold text-white shadow-[0_4px_14px_rgba(27,94,56,0.22)] transition-all hover:bg-[#133f28]"
-                  >
-                    Enquire About Tech + AI Solutions &rarr;
-                  </Link>
-                </div>
-              </Reveal>
-
-              <Reveal>
-                <div className="order-1 lg:order-2">
-                  <div className="mb-7 flex items-center gap-4">
-                    <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#eaf4ee] text-[#1B5E38]">
-                      <Cpu className="h-7 w-7" />
-                    </div>
-                    <div>
-                      <div className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.14em] text-[#1B5E38]">
-                        Pillar 04 &middot; Build The System Behind The Brand
-                      </div>
-                      <h2 className="font-[family-name:var(--font-serif)] text-4xl font-semibold leading-tight text-[#111111]">
-                        Technology &amp; AI Solutions
-                      </h2>
-                    </div>
-                  </div>
-
-                  <p className="mb-6 text-[0.98rem] leading-[1.82] text-[#6b7280]">
-                    Modern marketing wins on speed and automation. We engineer
-                    custom websites, e-commerce storefronts, mobile apps, CRM
-                    pipelines, WhatsApp API flows, and AI chatbots so no lead is
-                    ever lost.
-                  </p>
-
-                  <div className="mb-8 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                    {[
-                      "01 Website Development",
-                      "02 E-Commerce Websites",
-                      "03 Landing Pages",
-                      "04 Mobile App Development",
-                      "05 CRM Integration",
-                      "06 WhatsApp API Solutions",
-                      "07 AI Chatbots",
-                      "08 Marketing Dashboards",
-                      "09 Automation Solutions",
-                    ].map((feat) => (
-                      <div
-                        key={feat}
-                        className="flex items-center gap-2 rounded-xl border border-[#e5e7eb] bg-white px-3.5 py-2.5 text-[0.86rem] font-semibold text-[#111111]"
-                      >
-                        <Check className="h-4 w-4 shrink-0 text-[#1B5E38]" />
-                        <span>{feat}</span>
-                      </div>
-                    ))}
+                  <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
+                    <Link
+                      href="/creator-program"
+                      className="inline-flex items-center justify-center gap-2 rounded-[10px] border-2 border-[#1e40af] bg-[#1e40af] px-6 py-3 text-[0.86rem] font-semibold text-white transition hover:bg-[#1e3a8a]"
+                    >
+                      <span>Explore Creator Program</span>
+                      <ArrowRight className="h-4 w-4" />
+                    </Link>
+                    <Link
+                      href="/careers"
+                      className="inline-flex items-center justify-center gap-2 rounded-[10px] border-2 border-[#bfdbfe] bg-white px-6 py-3 text-[0.86rem] font-semibold text-[#1e40af] transition hover:border-[#1e40af] hover:bg-[#eff6ff]"
+                    >
+                      <span>View Open Roles &amp; Careers</span>
+                    </Link>
                   </div>
                 </div>
-              </Reveal>
-            </div>
-          </div>
-        </section>
-
-        {/* 05: TALENT & CREATOR MANAGEMENT */}
-        <section id="talent-management" className="bg-white py-24">
-          <div className="mx-auto max-w-[1180px] px-7">
-            <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-16">
-              <Reveal>
-                <div>
-                  <div className="mb-7 flex items-center gap-4">
-                    <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#dbeafe] text-[#1e40af]">
-                      <Sprout className="h-7 w-7" />
-                    </div>
-                    <div>
-                      <div className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.14em] text-[#1e40af]">
-                        Pillar 05 &middot; Creator Ecosystem
-                      </div>
-                      <h2 className="font-[family-name:var(--font-serif)] text-4xl font-semibold leading-tight text-[#111111]">
-                        Talent &amp; Creator Management
-                      </h2>
-                    </div>
-                  </div>
-
-                  <p className="mb-6 text-[0.98rem] leading-[1.82] text-[#6b7280]">
-                    Alongside our enterprise and personal branding work, we
-                    partner with influencers, musicians, writers, editors, and
-                    digital creators to structure brand partnerships, audience
-                    monetisation, and sustainable creative careers.
-                  </p>
-
-                  <ul className="mb-8 space-y-3">
-                    {[
-                      "Creator positioning, media kits & niche growth roadmaps",
-                      "Brand deal facilitation & curated sponsor partnerships",
-                      "Artist, band & influencer websites and social ecosystems",
-                      "Mentorship and studio network for writers, editors & filmmakers",
-                    ].map((feat) => (
-                      <li
-                        key={feat}
-                        className="flex items-start gap-2.5 text-[0.92rem] text-[#111111]"
-                      >
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#1e40af]" />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </Reveal>
-
-              <Reveal delay={0.1}>
-                <div>
-                  <div className="overflow-hidden rounded-[20px] border-[1.5px] border-[#e5e7eb] bg-white shadow-[0_8px_32px_rgba(0,0,0,0.08)]">
-                    <div className="bg-[#1e40af] px-7 py-5 text-white">
-                      <h4 className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.14em] text-white">
-                        For Creators &amp; Creative Talent
-                      </h4>
-                    </div>
-                    <div className="divide-y divide-[#e5e7eb] px-7 py-2">
-                      {[
-                        {
-                          icon: Compass,
-                          title: "Creator Growth Roadmap",
-                          sub: "Audience strategy, content pillars & platform monetisation",
-                        },
-                        {
-                          icon: Briefcase,
-                          title: "Brand Partnerships",
-                          sub: "Connecting vetted creators directly with growing brands",
-                        },
-                        {
-                          icon: GraduationCap,
-                          title: "Mentorship & Studio Roster",
-                          sub: "Guidance and live client projects for emerging creatives",
-                        },
-                      ].map((row) => {
-                        const Icon = row.icon;
-                        return (
-                          <div
-                            key={row.title}
-                            className="flex items-start gap-3.5 py-4"
-                          >
-                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#dbeafe] text-[#1e40af]">
-                              <Icon className="h-4 w-4" />
-                            </div>
-                            <div>
-                              <h5 className="text-[0.9rem] font-bold text-[#111111]">
-                                {row.title}
-                              </h5>
-                              <p className="text-[0.82rem] text-[#6b7280]">
-                                {row.sub}
-                              </p>
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                  <Link
-                    href="/creator-program"
-                    className="mt-4 flex w-full items-center justify-center rounded-[9px] border-2 border-[#1B5E38] bg-transparent px-6 py-3.5 text-[0.9rem] font-semibold text-[#1B5E38] transition-all hover:bg-[#1B5E38] hover:text-white"
-                  >
-                    Explore the Creator Program &rarr;
-                  </Link>
-                </div>
-              </Reveal>
-            </div>
+              </div>
+            </Reveal>
           </div>
         </section>
 
         {/* PRICING & PACKAGES */}
         <PricingSection compact />
 
-        {/* OUR 6-STEP PROCESS (Slide 12: UNDERSTAND → STRATEGIZE → CREATE → LAUNCH → OPTIMIZE → SCALE) */}
-        <section id="how-we-work" className="bg-[#133f28] py-24 text-white">
+        {/* OUR 6-STEP PROCESS */}
+        <section id="how-we-work" className="scroll-mt-32 bg-[#133f28] py-24 text-white">
           <div className="mx-auto max-w-[1180px] px-7">
             <Reveal>
               <div className="mx-auto mb-14 max-w-[660px] text-center">
                 <div className="mb-[18px] inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 font-[family-name:var(--font-mono)] text-[0.72rem] font-semibold uppercase tracking-[0.15em] text-white/85">
                   <span className="h-[5px] w-[5px] rounded-full bg-[#D4922A]" />
-                  <span>A Simple System &middot; Built for Growth</span>
+                  <span>Structured Delivery Cadence</span>
                 </div>
 
                 <h2 className="font-[family-name:var(--font-serif)] text-[clamp(2rem,3.5vw,3rem)] font-semibold leading-[1.18] text-white">
@@ -784,7 +426,7 @@ export default function ServicesPage() {
               {PROCESS_STEPS.map((step, idx) => {
                 const Icon = PROCESS_ICONS[idx % PROCESS_ICONS.length];
                 return (
-                  <Reveal key={step.number} delay={0.06 * idx}>
+                  <Reveal key={step.number} delay={0.05 * idx}>
                     <div className="relative h-full rounded-[20px] border border-white/10 bg-white/[0.04] p-7 transition-colors hover:border-[#4ade80]/40 hover:bg-white/[0.07]">
                       <span
                         aria-hidden="true"
@@ -812,7 +454,7 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        {/* CTA BOX (#services-cta — Slide 14) */}
+        {/* CTA BOX */}
         <section id="services-cta" className="bg-[#f4faf6] py-20">
           <div className="mx-auto max-w-[1180px] px-7">
             <div className="relative overflow-hidden rounded-[32px] bg-[#1B5E38] px-7 py-14 text-center sm:px-14 sm:py-16">
@@ -825,25 +467,25 @@ export default function ServicesPage() {
                 }}
               />
               <h2 className="relative z-[1] mb-3.5 font-[family-name:var(--font-serif)] text-[clamp(2rem,3.5vw,3rem)] font-semibold text-white">
-                Let&apos;s Build Something Extraordinary.
+                Not Sure Which Pillar Fits First?
               </h2>
               <p className="relative z-[1] mx-auto mb-9 max-w-[540px] text-white/80">
-                Whether you&apos;re launching a new business, scaling an
-                established brand, or building a powerful personal identity —
-                Innovate X Digital is your trusted growth partner.
+                Book a focused discovery call with our Hyderabad team and we
+                will recommend the right starting mix for your budget and
+                timeline.
               </p>
               <div className="relative z-[1] flex flex-wrap justify-center gap-3.5">
-                <Link
-                  href="/contact"
+                <StrategyCallButton
+                  topic="Service Pillar Selection"
                   className="inline-flex items-center gap-2 rounded-[9px] border-2 border-[#D4922A] bg-[#D4922A] px-7 py-3 text-[0.9rem] font-semibold text-white shadow-[0_4px_14px_rgba(212,146,42,0.24)] transition-all hover:-translate-y-0.5 hover:bg-[#b87a22]"
                 >
-                  Start a Project &rarr;
-                </Link>
+                  Book a Free Strategy Call &rarr;
+                </StrategyCallButton>
                 <Link
-                  href="/#our-clients"
+                  href="/case-studies"
                   className="inline-flex items-center gap-2 rounded-[9px] border-2 border-white/25 bg-transparent px-7 py-3 text-[0.9rem] font-semibold text-white/85 transition-all hover:border-white/50 hover:bg-white/10 hover:text-white"
                 >
-                  View Our 21+ Featured Clients
+                  Inspect Live Case Studies
                 </Link>
               </div>
             </div>

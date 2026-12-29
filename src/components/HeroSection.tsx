@@ -1,48 +1,29 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { useStrategyCall } from "@/components/StrategyCallContext";
-
-const HERO_VIDEOS = [
-  {
-    id: "01",
-    label: "Strategy",
-    video1080: "https://assets.mixkit.co/videos/41277/41277-1080.mp4",
-    video720: "https://assets.mixkit.co/videos/41277/41277-720.mp4",
-  },
-  {
-    id: "02",
-    label: "Content",
-    video1080: "https://assets.mixkit.co/videos/41289/41289-1080.mp4",
-    video720: "https://assets.mixkit.co/videos/41289/41289-720.mp4",
-  },
-  {
-    id: "03",
-    label: "Web & Growth",
-    video1080: "https://assets.mixkit.co/videos/4908/4908-1080.mp4",
-    video720: "https://assets.mixkit.co/videos/4908/4908-720.mp4",
-  },
-] as const;
+import { HERO_MEDIA_CONFIG, HERO_STUDIO_SCENES } from "@/lib/hero-media";
 
 const ROTATING_LINES = [
-  "That Move",
-  "Meet Strategy",
-  "Drive Growth",
-  "Lead Industries",
+  "Built to Convert",
+  "Shaped for Authority",
+  "Engineered for Scale",
+  "Designed to Last",
 ] as const;
 
 const MARQUEE_TAGS = [
   "Digital Growth",
   "Personal Branding",
-  "SEO & Local SEO",
+  "SEO & Local Search",
   "Creative Studio",
   "Performance Marketing",
-  "Website & E-Commerce Dev",
+  "Websites & E-Commerce",
   "AI Chatbots & WhatsApp API",
-  "Commercial Video Production",
+  "Commercial Production",
   "PR & Thought Leadership",
 ] as const;
 
@@ -50,8 +31,13 @@ const STATS_ITEMS = [
   { target: 180, suffix: "+", label: "Happy Clients" },
   { target: 11, suffix: "+", label: "Years Experience" },
   { target: 15, suffix: "", label: "Industries Served" },
-  { target: 100, suffix: "%", label: "ROI-Focused Growth" },
+  { target: 4, suffix: "", label: "Core Service Pillars" },
 ] as const;
+
+interface NetworkInfoLike {
+  saveData?: boolean;
+  effectiveType?: string;
+}
 
 function AnimatedStat({
   target,
@@ -93,37 +79,66 @@ export function HeroSection() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const statsRef = useRef<HTMLDivElement>(null);
 
-  const [videoIndex, setVideoIndex] = useState(0);
+  const [sceneIndex, setSceneIndex] = useState(0);
   const [wordIndex, setWordIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(true);
   const [statsVisible, setStatsVisible] = useState(false);
+  const [useStaticFallback, setUseStaticFallback] = useState(false);
 
-  const activeVideo = HERO_VIDEOS[videoIndex];
+  const activeScene = HERO_STUDIO_SCENES[sceneIndex];
 
   useEffect(() => {
-    const wordTimer = window.setInterval(() => {
-      setWordIndex((prev) => (prev + 1) % ROTATING_LINES.length);
-    }, 2600);
-    return () => window.clearInterval(wordTimer);
+    const evaluateConnectionAndViewport = () => {
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+      const isMobileViewport = window.innerWidth < 768;
+      const nav = navigator as Navigator & { connection?: NetworkInfoLike };
+      const conn = nav.connection;
+      const isSlowConnection =
+        Boolean(conn?.saveData) ||
+        conn?.effectiveType === "slow-2g" ||
+        conn?.effectiveType === "2g";
+
+      setUseStaticFallback(
+        reducedMotion || isMobileViewport || isSlowConnection
+      );
+    };
+
+    evaluateConnectionAndViewport();
+    window.addEventListener("resize", evaluateConnectionAndViewport);
+    return () =>
+      window.removeEventListener("resize", evaluateConnectionAndViewport);
   }, []);
 
   useEffect(() => {
-    if (!isPlaying) return;
-    const videoTimer = window.setInterval(() => {
-      setVideoIndex((prev) => (prev + 1) % HERO_VIDEOS.length);
-    }, 9000);
-    return () => window.clearInterval(videoTimer);
-  }, [isPlaying]);
+    if (useStaticFallback) return;
+    const wordTimer = window.setInterval(() => {
+      setWordIndex((prev) => (prev + 1) % ROTATING_LINES.length);
+    }, 2800);
+    return () => window.clearInterval(wordTimer);
+  }, [useStaticFallback]);
+
+  useEffect(() => {
+    if (!isPlaying || useStaticFallback || HERO_MEDIA_CONFIG.hasStudioVideo) {
+      return;
+    }
+    const sceneTimer = window.setInterval(() => {
+      setSceneIndex((prev) => (prev + 1) % HERO_STUDIO_SCENES.length);
+    }, 6200);
+    return () => window.clearInterval(sceneTimer);
+  }, [isPlaying, useStaticFallback]);
 
   useEffect(() => {
     const v = videoRef.current;
-    if (!v) return;
-    v.load();
+    if (!v || !HERO_MEDIA_CONFIG.hasStudioVideo || useStaticFallback) return;
     if (isPlaying) {
       v.play().catch(() => {});
+    } else {
+      v.pause();
     }
-  }, [videoIndex, isPlaying]);
+  }, [isPlaying, useStaticFallback]);
 
   useEffect(() => {
     const el = statsRef.current;
@@ -143,7 +158,7 @@ export function HeroSection() {
 
   const togglePlay = () => {
     const v = videoRef.current;
-    if (v) {
+    if (v && HERO_MEDIA_CONFIG.hasStudioVideo) {
       if (isPlaying) v.pause();
       else v.play().catch(() => {});
     }
@@ -163,39 +178,153 @@ export function HeroSection() {
         id="hero"
         className="relative flex min-h-screen items-center overflow-hidden bg-[#05120a]"
       >
-        <video
-          ref={videoRef}
-          key={activeVideo.video1080}
-          autoPlay
-          muted={isMuted}
-          loop
-          playsInline
-          preload="auto"
-          className="absolute inset-0 z-0 h-full w-full object-cover object-center"
-        >
-          <source src={activeVideo.video1080} type="video/mp4" />
-          <source src={activeVideo.video720} type="video/mp4" />
-        </video>
+        {/* Layer 0: Always-Ready Local Fallback Poster for Instant Paint & Mobile/Slow Connections */}
+        <Image
+          src={HERO_MEDIA_CONFIG.posterSrc}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          aria-hidden="true"
+          className="z-0 object-cover object-center"
+        />
 
+        {/* Layer 1: Optional Drop-In Local Studio Video (activates when hasStudioVideo is true) */}
+        {HERO_MEDIA_CONFIG.hasStudioVideo && !useStaticFallback && (
+          <video
+            ref={videoRef}
+            autoPlay
+            muted={isMuted}
+            loop
+            playsInline
+            preload="metadata"
+            poster={HERO_MEDIA_CONFIG.posterSrc}
+            aria-hidden="true"
+            className="absolute inset-0 z-[1] h-full w-full object-cover object-center"
+          >
+            <source src={HERO_MEDIA_CONFIG.webmSrc} type="video/webm" />
+            <source src={HERO_MEDIA_CONFIG.mp4Src} type="video/mp4" />
+          </video>
+        )}
+
+        {/* Layer 2: Lightweight Branded Ambient Motion Backdrop (temporary studio showcase) */}
+        {!HERO_MEDIA_CONFIG.hasStudioVideo && !useStaticFallback && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-[1] overflow-hidden"
+          >
+            <motion.div
+              animate={
+                isPlaying
+                  ? {
+                      x: ["-4%", "5%", "-4%"],
+                      y: ["-3%", "4%", "-3%"],
+                      opacity: [0.35, 0.55, 0.35],
+                    }
+                  : { opacity: 0.35 }
+              }
+              transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute -right-24 -top-24 h-[620px] w-[620px] rounded-full bg-[#1B5E38]/45 blur-[110px]"
+            />
+            <motion.div
+              animate={
+                isPlaying
+                  ? {
+                      x: ["4%", "-5%", "4%"],
+                      y: ["3%", "-4%", "3%"],
+                      opacity: [0.22, 0.36, 0.22],
+                    }
+                  : { opacity: 0.22 }
+              }
+              transition={{ duration: 19, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute bottom-[-120px] right-[14%] h-[420px] w-[420px] rounded-full bg-[#D4922A]/25 blur-[100px]"
+            />
+            <div
+              className="absolute inset-0 opacity-[0.09]"
+              style={{
+                backgroundImage:
+                  "linear-gradient(to right, rgba(255,255,255,0.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.14) 1px, transparent 1px)",
+                backgroundSize: "72px 72px",
+                maskImage:
+                  "radial-gradient(circle at 72% 45%, black 20%, transparent 74%)",
+                WebkitMaskImage:
+                  "radial-gradient(circle at 72% 45%, black 20%, transparent 74%)",
+              }}
+            />
+
+            {/* Right-Side Studio Showcase Frame Cycling Verified Client Deliverables */}
+            <div className="absolute right-10 top-1/2 hidden w-[360px] -translate-y-1/2 xl:right-16 xl:w-[410px] lg:block">
+              <div className="relative overflow-hidden rounded-[22px] border border-white/15 bg-[#0a2013]/70 p-2.5 shadow-[0_28px_80px_rgba(0,0,0,0.45)] backdrop-blur-md">
+                <div className="mb-2 flex items-center justify-between px-1.5 font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-[0.14em] text-white/55">
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#4ade80]" />
+                    <span>Studio Reel &middot; {activeScene.id}</span>
+                  </span>
+                  <span className="text-[#D4922A]">{activeScene.label}</span>
+                </div>
+
+                <div
+                  className={`relative aspect-[16/11] w-full overflow-hidden rounded-[14px] ${activeScene.surfaceClass}`}
+                >
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={activeScene.id}
+                      initial={{ opacity: 0, scale: 1.05 }}
+                      animate={{ opacity: 0.92, scale: isPlaying ? 1.0 : 1.02 }}
+                      exit={{ opacity: 0, scale: 0.98 }}
+                      transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+                      className="relative h-full w-full"
+                    >
+                      <Image
+                        src={activeScene.image}
+                        alt={activeScene.imageAlt}
+                        fill
+                        sizes="410px"
+                        className={
+                          activeScene.imageFit === "contain"
+                            ? "object-contain p-4"
+                            : "object-cover object-center"
+                        }
+                      />
+                    </motion.div>
+                  </AnimatePresence>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#05120a]/85 via-transparent to-transparent" />
+                  <div className="absolute bottom-3 left-3.5 right-3.5">
+                    <div className="font-[family-name:var(--font-serif)] text-lg font-semibold leading-tight text-white">
+                      {activeScene.projectTitle}
+                    </div>
+                    <div className="mt-0.5 text-[0.74rem] text-white/70">
+                      {activeScene.caption}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Layer 3: High-Contrast Readability Scrim */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 z-[1]"
+          className="absolute inset-0 z-[2]"
           style={{
             background:
-              "linear-gradient(135deg, rgba(5,18,10,0.84) 0%, rgba(10,30,18,0.74) 50%, rgba(5,18,10,0.80) 100%)",
+              "linear-gradient(115deg, rgba(5,18,10,0.92) 0%, rgba(10,30,18,0.80) 54%, rgba(5,18,10,0.68) 100%)",
           }}
         />
 
-        <div className="relative z-[2] w-full max-w-[980px] px-6 pb-28 pt-36 sm:px-10 md:px-20 md:pb-36 md:pt-40">
-          <div className="mb-10 inline-flex w-fit items-center gap-2.5 rounded-full border border-white/14 bg-white/[0.07] px-[18px] py-[7px] font-[family-name:var(--font-mono)] text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-white/75 backdrop-blur-sm">
+        {/* Hero Foreground Copy */}
+        <div className="relative z-[3] w-full max-w-[1180px] px-6 pb-28 pt-36 sm:px-10 md:px-14 md:pb-36 md:pt-40 lg:pr-[440px] xl:pr-[480px]">
+          <div className="mb-9 inline-flex w-fit items-center gap-2.5 rounded-full border border-white/14 bg-white/[0.07] px-[18px] py-[7px] font-[family-name:var(--font-mono)] text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-white/80 backdrop-blur-sm">
             <span className="animate-livepulse h-[7px] w-[7px] rounded-full bg-[#4ade80]" />
             <span>
-              Hyderabad&apos;s Digital Marketing &amp; Personal Branding Agency
+              Hyderabad &middot; Full-Service Digital &amp; Personal Branding
+              Studio
             </span>
           </div>
 
-          <h1 className="font-[family-name:var(--font-serif)] text-[clamp(3.1rem,6.5vw,6rem)] font-semibold leading-[1.04] tracking-[-0.02em] text-white">
-            <span className="block">We Build Brands</span>
+          <h1 className="font-[family-name:var(--font-serif)] text-[clamp(3rem,6.2vw,5.6rem)] font-semibold leading-[1.04] tracking-[-0.02em] text-white">
+            <span className="block">Digital Strategy &amp; Craft</span>
             <span className="relative block h-[1.22em] overflow-hidden">
               <AnimatePresence mode="wait">
                 <motion.span
@@ -203,20 +332,21 @@ export function HeroSection() {
                   initial={{ y: "105%", opacity: 0 }}
                   animate={{ y: "0%", opacity: 1 }}
                   exit={{ y: "-105%", opacity: 0 }}
-                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
                   className="block whitespace-nowrap italic text-[#D4922A]"
                 >
                   {ROTATING_LINES[wordIndex]}
                 </motion.span>
               </AnimatePresence>
             </span>
-            <span className="mt-4 block font-[family-name:var(--font-sans)] text-[clamp(0.98rem,1.75vw,1.22rem)] font-normal tracking-[0.01em] text-white/65">
-              Strategy &times; Creativity &times; Technology &times; Performance
-              &mdash; helping businesses, founders, doctors, and creators scale.
+            <span className="mt-5 block max-w-[640px] font-[family-name:var(--font-sans)] text-[clamp(0.98rem,1.65vw,1.18rem)] font-normal leading-[1.68] tracking-[0.005em] text-white/75">
+              We partner with businesses, founders, doctors, and creators across
+              Hyderabad and India to unify search growth, personal branding,
+              studio production, and web technology.
             </span>
           </h1>
 
-          <div className="mt-11 flex flex-wrap items-center gap-3.5">
+          <div className="mt-10 flex flex-wrap items-center gap-3.5">
             <button
               type="button"
               onClick={() => openBooking("General Strategy Call")}
@@ -225,10 +355,10 @@ export function HeroSection() {
               <span>Book a Free Strategy Call &rarr;</span>
             </button>
             <Link
-              href="#our-clients"
+              href="#case-studies"
               className="inline-flex items-center gap-2 rounded-[9px] border-2 border-white/25 bg-white/[0.08] px-6 py-3.5 text-[0.9rem] font-semibold text-white backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-white/50 hover:bg-white/[0.16]"
             >
-              <span>Explore Our Clients</span>
+              <span>Explore Case Studies</span>
             </Link>
           </div>
         </div>
@@ -236,53 +366,61 @@ export function HeroSection() {
         {/* Bottom-Left Animated Scroll Cue */}
         <div
           aria-hidden="true"
-          className="animate-scrollbounce absolute bottom-9 left-1/2 z-[2] flex -translate-x-1/2 flex-col items-center gap-2 font-[family-name:var(--font-mono)] text-[0.65rem] uppercase tracking-[0.14em] text-white/35 md:left-20 md:translate-x-0"
+          className="animate-scrollbounce absolute bottom-9 left-1/2 z-[3] flex -translate-x-1/2 flex-col items-center gap-2 font-[family-name:var(--font-mono)] text-[0.65rem] uppercase tracking-[0.14em] text-white/40 md:left-14 md:translate-x-0"
         >
-          <div className="h-8 w-px bg-gradient-to-b from-transparent to-white/35" />
+          <div className="h-8 w-px bg-gradient-to-b from-transparent to-white/40" />
           <span>Scroll</span>
         </div>
 
-        {/* Subtle Video Controls (Bottom Right) */}
-        <div className="absolute bottom-14 right-6 z-[4] hidden items-center gap-1.5 sm:flex md:right-10">
-          {HERO_VIDEOS.map((vid, idx) => (
+        {/* Subtle Scene Controls (Bottom Right) */}
+        {!useStaticFallback && (
+          <div className="absolute bottom-14 right-6 z-[4] hidden items-center gap-1.5 sm:flex md:right-10">
+            {!HERO_MEDIA_CONFIG.hasStudioVideo &&
+              HERO_STUDIO_SCENES.map((scene, idx) => (
+                <button
+                  key={scene.id}
+                  type="button"
+                  onClick={() => setSceneIndex(idx)}
+                  aria-label={`Show studio scene ${scene.id}: ${scene.label}`}
+                  className={`rounded-full px-2.5 py-1 font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-wider transition-all ${
+                    idx === sceneIndex
+                      ? "bg-white/25 text-white"
+                      : "bg-white/10 text-white/60 hover:bg-white/20 hover:text-white"
+                  }`}
+                >
+                  {scene.id}
+                </button>
+              ))}
             <button
-              key={vid.id}
               type="button"
-              onClick={() => setVideoIndex(idx)}
-              className={`rounded-full px-2.5 py-1 font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-wider transition-all ${
-                idx === videoIndex
-                  ? "bg-white/25 text-white"
-                  : "bg-white/10 text-white/55 hover:bg-white/20 hover:text-white"
-              }`}
+              onClick={togglePlay}
+              aria-label={
+                isPlaying ? "Pause hero showcase" : "Play hero showcase"
+              }
+              className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/12 text-white/85 backdrop-blur-sm transition hover:bg-white/25"
             >
-              {vid.id} · {vid.label}
+              {isPlaying ? (
+                <Pause className="h-3.5 w-3.5" />
+              ) : (
+                <Play className="ml-0.5 h-3.5 w-3.5" />
+              )}
             </button>
-          ))}
-          <button
-            type="button"
-            onClick={togglePlay}
-            aria-label={isPlaying ? "Pause video" : "Play video"}
-            className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/12 text-white/80 backdrop-blur-sm transition hover:bg-white/25"
-          >
-            {isPlaying ? (
-              <Pause className="h-3.5 w-3.5" />
-            ) : (
-              <Play className="ml-0.5 h-3.5 w-3.5" />
+            {HERO_MEDIA_CONFIG.hasStudioVideo && (
+              <button
+                type="button"
+                onClick={toggleMute}
+                aria-label={isMuted ? "Unmute video" : "Mute video"}
+                className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/12 text-white/85 backdrop-blur-sm transition hover:bg-white/25"
+              >
+                {isMuted ? (
+                  <VolumeX className="h-3.5 w-3.5" />
+                ) : (
+                  <Volume2 className="h-3.5 w-3.5" />
+                )}
+              </button>
             )}
-          </button>
-          <button
-            type="button"
-            onClick={toggleMute}
-            aria-label={isMuted ? "Unmute video" : "Mute video"}
-            className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/12 text-white/80 backdrop-blur-sm transition hover:bg-white/25"
-          >
-            {isMuted ? (
-              <VolumeX className="h-3.5 w-3.5" />
-            ) : (
-              <Volume2 className="h-3.5 w-3.5" />
-            )}
-          </button>
-        </div>
+          </div>
+        )}
 
         {/* Curved SVG Bottom Wave Flowing Into Green Marquee Bar */}
         <div

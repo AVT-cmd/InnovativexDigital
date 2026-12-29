@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `About ${SITE_CONFIG.name} — +180 Happy Clients & +11 Years Experience`,
     description:
-      "Strategy × Creativity × Technology × Performance — explore our mission, core values, and 21+ featured client brands.",
+      "Inside our Kothaguda, Hyderabad studio — mission, core values, and 21+ featured client partnerships across 15 industries.",
     url: `${SITE_CONFIG.url}/about`,
     images: [{ url: "/images/og-cover.png", width: 1200, height: 630 }],
   },
@@ -78,10 +78,10 @@ export default function AboutPage() {
       <main id="main-content">
         <PageHeader
           breadcrumb="About Us"
-          titlePrefix="We Build Brands"
+          titlePrefix="Built for Clarity,"
           titleBreak
-          titleItalic="That Move"
-          description="Strategy × Creativity × Technology × Performance — helping startups, SMEs, enterprises, entrepreneurs, creators, doctors, and CEOs establish a powerful digital presence."
+          titleItalic="Engineered for Growth"
+          description="An independent Hyderabad studio uniting acquisition marketing, executive positioning, commercial design, and modern web engineering under one roof."
         />
 
         {/* WHO WE ARE & MISSION */}
@@ -96,11 +96,11 @@ export default function AboutPage() {
                   </div>
 
                   <p className="font-[family-name:var(--font-serif)] text-[clamp(1.65rem,2.7vw,2.25rem)] font-semibold leading-[1.3] text-[#111111]">
-                    &ldquo;We believe every brand has a{" "}
-                    <strong className="text-[#1B5E38]">story</strong>. We make
-                    sure the{" "}
-                    <strong className="text-[#1B5E38]">world hears it.</strong>
-                    &rdquo;
+                    &ldquo;Good marketing starts with{" "}
+                    <strong className="text-[#1B5E38]">clarity</strong> — and
+                    compounds when creative craft and{" "}
+                    <strong className="text-[#1B5E38]">execution</strong> move
+                    together.&rdquo;
                   </p>
 
                   <div className="mt-6 space-y-4 text-[0.98rem] leading-[1.82] text-[#6b7280]">
@@ -203,7 +203,7 @@ export default function AboutPage() {
               <div className="mx-auto mb-14 max-w-[640px] text-center">
                 <div className="mb-[18px] inline-flex items-center gap-2 rounded-full bg-[#eaf4ee] px-3.5 py-1.5 font-[family-name:var(--font-mono)] text-[0.72rem] font-semibold uppercase tracking-[0.15em] text-[#1B5E38]">
                   <span className="h-[5px] w-[5px] rounded-full bg-[#D4922A]" />
-                  <span>Built to Adapt &middot; Ready to Scale</span>
+                  <span>How We Operate</span>
                 </div>
 
                 <h2 className="font-[family-name:var(--font-serif)] text-[clamp(2rem,3.5vw,3rem)] font-semibold leading-[1.18] text-[#111111]">
@@ -330,7 +330,7 @@ export default function AboutPage() {
                 href="/contact"
                 className="inline-flex items-center gap-2 rounded-[9px] border-2 border-[#D4922A] bg-[#D4922A] px-7 py-3 text-[0.9rem] font-semibold text-white shadow-[0_4px_14px_rgba(212,146,42,0.24)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#b87a22]"
               >
-                <span>Let&apos;s Build Something Extraordinary &rarr;</span>
+                <span>Start a Project With Us &rarr;</span>
               </Link>
             </div>
           </div>

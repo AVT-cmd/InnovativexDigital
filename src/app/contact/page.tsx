@@ -85,9 +85,10 @@ export default function ContactPage() {
       <main id="main-content">
         <PageHeader
           breadcrumb="Contact Us"
-          titlePrefix="Let's Build Something"
-          titleItalic="Extraordinary"
-          description="Whether you're launching a new business, scaling an established brand, or building a powerful personal identity — Innovate X Digital is your trusted growth partner."
+          titlePrefix="Start a Conversation"
+          titleBreak
+          titleItalic="With Our Team"
+          description="Tell us what you are building, fixing, or launching next. Our Kothaguda, Hyderabad desk replies within 1–2 working days."
         />
         <ContactInteractive />
       </main>

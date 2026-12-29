@@ -79,10 +79,10 @@ export default function CareersPage() {
       <main id="main-content">
         <PageHeader
           breadcrumb="Careers"
-          titlePrefix="Build Your Career"
+          titlePrefix="Build Your Craft"
           titleBreak
-          titleItalic="in Creative Media"
-          description="Don't wait for permission. Talent is everywhere — the right opportunity is what's missing. Let's change that together."
+          titleItalic="on Live Client Work"
+          description="Remote, hybrid, and Hyderabad opportunities for copywriters, editors, designers, developers, and performance marketers who care about sharp execution."
         />
 
         {/* WHY JOIN */}

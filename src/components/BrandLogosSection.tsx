@@ -19,8 +19,8 @@ export function BrandLogosSection() {
             </h2>
 
             <p className="mt-3.5 text-[1.02rem] leading-[1.78] text-[#6b7280]">
-              From startups to established names — they came with a need to
-              grow. We delivered.
+              Healthcare clinics, food and D2C brands, event venues, musicians,
+              and local enterprises across Hyderabad and India.
             </p>
           </div>
         </Reveal>

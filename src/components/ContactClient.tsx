@@ -173,16 +173,16 @@ export function ContactInteractive() {
             <div>
               <div className="mb-[18px] inline-flex items-center gap-2 rounded-full bg-[#eaf4ee] px-3.5 py-1.5 font-[family-name:var(--font-mono)] text-[0.72rem] font-semibold uppercase tracking-[0.15em] text-[#1B5E38]">
                 <span className="h-[5px] w-[5px] rounded-full bg-[#D4922A]" />
-                <span>Where Strategy Meets Creativity</span>
+                <span>Direct Studio Desk</span>
               </div>
 
               <h2 className="font-[family-name:var(--font-serif)] text-[clamp(2rem,3.5vw,3rem)] font-semibold leading-[1.18] text-[#111111]">
-                We&apos;re Right <span className="gradient-text">Here</span>
+                Reach Us <span className="gradient-text">Directly</span>
               </h2>
 
               <p className="mt-3.5 text-[1rem] leading-[1.78] text-[#6b7280]">
-                Build your brand. Grow your business. Lead your industry. Reach
-                out via the form, phone, WhatsApp, email, or Instagram.
+                Choose the channel that works best for you — project form, phone
+                call, WhatsApp, email, or Instagram DM.
               </p>
 
               <div className="my-8 space-y-3.5">
@@ -305,7 +305,7 @@ export function ContactInteractive() {
                   href="/#our-clients"
                   className="flex items-center justify-between rounded-xl border border-[#e5e7eb] px-4 py-3 text-sm font-semibold text-[#111111] transition-colors hover:border-[#1B5E38] hover:bg-[#f4faf6] hover:text-[#1B5E38]"
                 >
-                  <span>See Our 21+ Featured Client Works</span>
+                  <span>Browse Brands We&apos;ve Worked With</span>
                   <span>&rarr;</span>
                 </Link>
                 <Link

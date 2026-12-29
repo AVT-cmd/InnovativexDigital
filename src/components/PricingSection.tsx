@@ -35,8 +35,8 @@ export function PricingSection({ compact = false }: { compact?: boolean }) {
             </h2>
 
             <p className="mt-3.5 text-[1.02rem] leading-[1.78] text-[#6b7280]">
-              Structured Basic, Standard, and Premium starting tiers across our
-              core pillars — customized after understanding your goals.
+              Indicative Basic, Standard, and Premium starting ranges across our
+              four core pillars — scoped precisely after a discovery call.
             </p>
           </div>
         </Reveal>

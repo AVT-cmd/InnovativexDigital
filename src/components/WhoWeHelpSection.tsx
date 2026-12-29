@@ -61,8 +61,9 @@ export function WhoWeHelpSection() {
             </h2>
 
             <p className="mt-3.5 text-[1.02rem] leading-[1.78] text-[#6b7280]">
-              Dedicated strategies, creative production, and career pathways —
-              structured around the exact goals of each audience we serve.
+              Different goals demand different playbooks. Choose the track built
+              around your stage — from customer acquisition and public trust to
+              creator partnerships and studio careers.
             </p>
           </div>
         </Reveal>

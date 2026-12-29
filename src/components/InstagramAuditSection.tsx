@@ -93,9 +93,9 @@ export function InstagramAuditSection() {
                 </h2>
 
                 <p className="mt-4 text-[0.96rem] leading-[1.8] text-white/75">
-                  Submit your Instagram handle or profile URL and our
-                  strategists will personally review your account and email
-                  actionable recommendations tailored to your category.
+                  Share your Instagram URL or handle and our strategists will
+                  review your profile manually, sending clear, practical notes
+                  specific to your industry and audience.
                 </p>
 
                 <ul className="mt-7 space-y-3">
