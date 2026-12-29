@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, Check, Info, Sparkles } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { useStrategyCall } from "@/components/StrategyCallContext";
@@ -41,22 +42,35 @@ export function PricingSection({ compact = false }: { compact?: boolean }) {
           </div>
         </Reveal>
 
-        {/* Category Switcher Tabs */}
-        <div className="mb-10 flex flex-wrap items-center justify-center gap-2.5">
+        {/* Category Switcher Tabs with Sliding Spring Indicator */}
+        <div
+          role="tablist"
+          aria-label="Service package categories"
+          className="mb-10 flex flex-wrap items-center justify-center gap-2.5"
+        >
           {PRICING_CATEGORIES.map((category) => {
             const isActive = category.id === activeCategory.id;
             return (
               <button
                 key={category.id}
+                role="tab"
                 type="button"
+                aria-selected={isActive}
                 onClick={() => setActiveCategoryId(category.id)}
-                className={`rounded-full px-5 py-2.5 text-xs font-semibold transition-all duration-200 sm:text-[0.82rem] ${
+                className={`relative whitespace-nowrap rounded-full px-5 py-2.5 text-xs font-semibold transition-colors duration-200 sm:text-[0.82rem] ${
                   isActive
-                    ? "bg-[#1B5E38] text-white shadow-[0_6px_18px_rgba(27,94,56,0.22)]"
+                    ? "text-white"
                     : "border border-[#e5e7eb] bg-[#f7f8f6] text-[#374151] hover:border-[#1B5E38] hover:bg-[#eaf4ee] hover:text-[#1B5E38]"
                 }`}
               >
-                {category.label}
+                {isActive && (
+                  <motion.span
+                    layoutId="pricingCategoryPill"
+                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                    className="absolute inset-0 rounded-full bg-[#1B5E38] shadow-[0_6px_18px_rgba(27,94,56,0.22)]"
+                  />
+                )}
+                <span className="relative z-[1]">{category.label}</span>
               </button>
             );
           })}
@@ -66,8 +80,16 @@ export function PricingSection({ compact = false }: { compact?: boolean }) {
           {activeCategory.description}
         </p>
 
-        {/* 3-Column Tier Grid */}
-        <div className="grid grid-cols-1 gap-7 md:grid-cols-3">
+        {/* Animated 3-Column Tier Grid */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeCategory.id}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+            className="grid grid-cols-1 gap-7 md:grid-cols-3"
+          >
           {activeCategory.tiers.map((pkg) => {
             const isRecommended = Boolean(pkg.recommended);
             const quoteHref = `/contact?tab=brand&enquiry=${encodeURIComponent(
@@ -180,14 +202,14 @@ export function PricingSection({ compact = false }: { compact?: boolean }) {
                 <div className="mt-auto space-y-2.5">
                   <Link
                     href={quoteHref}
-                    className={`flex w-full items-center justify-center gap-2 rounded-[10px] border-2 px-5 py-3 text-[0.86rem] font-semibold transition-all ${
+                    className={`inline-flex h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-[10px] border-2 px-5 text-[0.86rem] font-semibold transition-all ${
                       isRecommended
                         ? "border-[#D4922A] bg-[#D4922A] text-white shadow-[0_4px_14px_rgba(212,146,42,0.28)] hover:bg-[#b87a22]"
                         : "border-[#1B5E38] bg-[#1B5E38] text-white hover:bg-[#133f28]"
                     }`}
                   >
                     <span>Get a Quote</span>
-                    <ArrowRight className="h-4 w-4" />
+                    <ArrowRight className="h-4 w-4 shrink-0" />
                   </Link>
                   <button
                     type="button"
@@ -196,7 +218,7 @@ export function PricingSection({ compact = false }: { compact?: boolean }) {
                         `${activeCategory.shortLabel} — ${pkg.tier}: ${pkg.name}`
                       )
                     }
-                    className={`flex w-full items-center justify-center rounded-[10px] border px-5 py-2.5 text-[0.82rem] font-semibold transition ${
+                    className={`inline-flex h-10 w-full items-center justify-center whitespace-nowrap rounded-[10px] border px-5 text-[0.82rem] font-semibold transition ${
                       isRecommended
                         ? "border-white/25 bg-white/10 text-white hover:bg-white/20"
                         : "border-[#d1d5db] bg-white text-[#111111] hover:border-[#1B5E38] hover:text-[#1B5E38]"
@@ -208,7 +230,8 @@ export function PricingSection({ compact = false }: { compact?: boolean }) {
               </div>
             );
           })}
-        </div>
+          </motion.div>
+        </AnimatePresence>
 
         {/* Indicative Pricing Disclaimer */}
         <div className="mx-auto mt-10 flex max-w-[820px] items-start gap-3 rounded-2xl border border-[#D4922A]/35 bg-[#fdf3e3] px-5 py-4 text-[0.82rem] leading-relaxed text-[#7a5216]">

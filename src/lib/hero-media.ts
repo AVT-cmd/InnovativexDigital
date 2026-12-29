@@ -3,6 +3,7 @@ export interface HeroStudioScene {
   label: string;
   projectTitle: string;
   caption: string;
+  href: string;
   image: string;
   imageAlt: string;
   imageFit: "cover" | "contain";
@@ -29,6 +30,7 @@ export const HERO_STUDIO_SCENES: HeroStudioScene[] = [
     label: "Brand & Venues",
     projectTitle: "Lush Castle",
     caption: "Hospitality web showcase & digital storytelling",
+    href: "/case-studies/lush-castle-venue",
     image: "/images/case-studies/lush-castle-hero.webp",
     imageAlt:
       "Aerial view of Lush Castle 11-acre private farmhouse event venue in Hyderabad",
@@ -40,6 +42,7 @@ export const HERO_STUDIO_SCENES: HeroStudioScene[] = [
     label: "Healthcare & Authority",
     projectTitle: "Krisara Skin Clinic",
     caption: "Doctor personal brand & Next.js clinic flagship",
+    href: "/case-studies/krisara-skin-clinic",
     image: "/images/case-studies/krisara-hero.webp",
     imageAlt:
       "Krisara Skin Clinic dermatology website and Dr. Rashmika Reddy personal brand",
@@ -51,6 +54,7 @@ export const HERO_STUDIO_SCENES: HeroStudioScene[] = [
     label: "D2C & E-Commerce",
     projectTitle: "Vishalta Millet Magic",
     caption: "WooCommerce superfood storefront & identity",
+    href: "/case-studies/vishalta-millet-magic",
     image: "/images/case-studies/vishalta-hero-square.webp",
     imageAlt:
       "Vishalta Millet Magic brand mark featured on the milletmagic.co storefront",

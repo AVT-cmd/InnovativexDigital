@@ -1,4 +1,4 @@
-import { Building2, Clapperboard, Stethoscope, Utensils } from "lucide-react";
+import { ArrowUpRight, Building2, Clapperboard, Stethoscope, Utensils } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { StrategyCallButton } from "@/components/StrategyCallContext";
 import { ALL_INDUSTRIES } from "@/lib/site-data";
@@ -90,9 +90,9 @@ export function IndustriesSection() {
             const Icon = industry.icon;
             return (
               <Reveal key={industry.id} delay={0.07 * idx}>
-                <div className="flex h-full flex-col gap-3.5 rounded-[20px] border-[1.5px] border-[#e5e7eb] bg-white px-7 pb-8 pt-9 transition-all duration-200 hover:-translate-y-1 hover:border-[#1B5E38] hover:shadow-[0_8px_32px_rgba(0,0,0,0.09)]">
+                <div className="group flex h-full flex-col gap-3.5 rounded-[20px] border-[1.5px] border-[#e5e7eb] bg-white px-7 pb-8 pt-9 transition-all duration-200 hover:-translate-y-1 hover:border-[#1B5E38] hover:shadow-[0_12px_36px_rgba(0,0,0,0.09)]">
                   <div
-                    className={`flex h-14 w-14 items-center justify-center rounded-[14px] ${industry.iconBg} ${industry.iconColor}`}
+                    className={`flex h-14 w-14 items-center justify-center rounded-[14px] transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-3 ${industry.iconBg} ${industry.iconColor}`}
                   >
                     <Icon className="h-6 w-6" />
                   </div>
@@ -131,19 +131,21 @@ export function IndustriesSection() {
         <Reveal delay={0.15}>
           <div className="mt-10 rounded-[22px] border border-[#e5e7eb] bg-[#f7f8f6] p-6 sm:p-8">
             <div className="mb-4 text-center font-[family-name:var(--font-mono)] text-[0.7rem] font-semibold uppercase tracking-[0.15em] text-[#1B5E38]">
-              Complete Sector Coverage Across 15 Verticals
+              Select Your Industry to Book a Tailored Call
             </div>
             <div className="flex flex-wrap justify-center gap-2.5">
               {ALL_INDUSTRIES.map((ind) => (
-                <span
+                <StrategyCallButton
                   key={ind.code}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#e5e7eb] bg-white px-3.5 py-1.5 text-[0.8rem] font-medium text-[#111111] shadow-[0_1px_4px_rgba(0,0,0,0.03)] transition-colors hover:border-[#1B5E38] hover:bg-[#eaf4ee]"
+                  topic={`${ind.name} Growth Strategy`}
+                  className="group/chip inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-[#e5e7eb] bg-white px-3.5 py-1.5 text-[0.8rem] font-medium text-[#111111] shadow-[0_1px_4px_rgba(0,0,0,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1B5E38] hover:bg-[#1B5E38] hover:text-white hover:shadow-[0_6px_16px_rgba(27,94,56,0.18)]"
                 >
-                  <span className="font-[family-name:var(--font-mono)] text-[0.68rem] font-semibold text-[#1B5E38]">
+                  <span className="font-[family-name:var(--font-mono)] text-[0.68rem] font-semibold text-[#1B5E38] transition-colors group-hover/chip:text-[#4ade80]">
                     {ind.code}
                   </span>
                   <span>{ind.name}</span>
-                </span>
+                  <ArrowUpRight className="h-3 w-3 opacity-0 -ml-1 transition-all duration-200 group-hover/chip:ml-0 group-hover/chip:opacity-100" />
+                </StrategyCallButton>
               ))}
             </div>
           </div>
