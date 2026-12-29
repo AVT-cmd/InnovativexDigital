@@ -211,7 +211,7 @@ export function HeroSection() {
             preload="metadata"
             poster={HERO_MEDIA_CONFIG.posterSrc}
             aria-hidden="true"
-            className="absolute inset-0 z-[1] h-full w-full object-cover object-center"
+            className="absolute inset-0 z-[1] h-full w-full transform-gpu object-cover object-center will-change-transform"
           >
             {HERO_MEDIA_CONFIG.webmSrc && (
               <source src={HERO_MEDIA_CONFIG.webmSrc} type="video/webm" />
