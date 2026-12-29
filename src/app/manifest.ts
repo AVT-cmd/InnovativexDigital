@@ -4,7 +4,7 @@ import { SITE_CONFIG } from "@/lib/site-data";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: `${SITE_CONFIG.name} — Digital Marketing & Personal Branding Agency`,
-    short_name: "Innovate X",
+    short_name: "Innovate X Digital",
     description: SITE_CONFIG.description,
     start_url: "/",
     scope: "/",

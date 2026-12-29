@@ -266,13 +266,18 @@ export async function sendAgencyEmail(
 ): Promise<EmailDeliveryResult> {
   const receiver =
     process.env.CONTACT_RECEIVER_EMAIL?.trim() || SITE_CONFIG.email;
+  const fromAddress =
+    process.env.SMTP_FROM?.trim() ||
+    (process.env.SMTP_USER?.trim()
+      ? `"${SITE_CONFIG.name} Website" <${process.env.SMTP_USER.trim()}>`
+      : undefined);
 
   // 1. Primary: Gmail SMTP or Custom SMTP via Nodemailer
   const smtp = getSmtpTransporter();
   if (smtp) {
     try {
       await smtp.transporter.sendMail({
-        from: `"${SITE_CONFIG.name} Website" <${smtp.smtpUser}>`,
+        from: fromAddress || `"${SITE_CONFIG.name} Website" <${smtp.smtpUser}>`,
         to: receiver,
         replyTo: params.replyTo,
         subject: params.subject,
@@ -374,7 +379,9 @@ export async function sendUserConfirmationEmail(
   if (smtp) {
     try {
       await smtp.transporter.sendMail({
-        from: `"${SITE_CONFIG.name}" <${smtp.smtpUser}>`,
+        from:
+          process.env.SMTP_FROM?.trim() ||
+          `"${SITE_CONFIG.name}" <${smtp.smtpUser}>`,
         to: params.to,
         replyTo: companyEmail,
         subject: params.subject,
@@ -459,7 +466,9 @@ export async function sendDualEmails(
 
     try {
       await smtp.transporter.sendMail({
-        from: `"${SITE_CONFIG.name} Website" <${smtp.smtpUser}>`,
+        from:
+          process.env.SMTP_FROM?.trim() ||
+          `"${SITE_CONFIG.name} Website" <${smtp.smtpUser}>`,
         to: receiver,
         replyTo: agencyParams.replyTo,
         subject: agencyParams.subject,
@@ -475,7 +484,9 @@ export async function sendDualEmails(
 
     try {
       await smtp.transporter.sendMail({
-        from: `"${SITE_CONFIG.name}" <${smtp.smtpUser}>`,
+        from:
+          process.env.SMTP_FROM?.trim() ||
+          `"${SITE_CONFIG.name}" <${smtp.smtpUser}>`,
         to: userParams.to,
         replyTo: receiver,
         subject: userParams.subject,

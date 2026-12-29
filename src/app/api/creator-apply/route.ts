@@ -176,7 +176,7 @@ export async function POST(request: Request) {
       smtpConfigured,
     } = await sendDualEmails(
       {
-        subject: `[Innovate X Creator Program] ${name} (${handle})`,
+        subject: `[Innovate X Digital · Creator Program] ${name} (${handle})`,
         replyTo: email,
         text: agencyText,
         html: agencyHtml,

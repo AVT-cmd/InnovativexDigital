@@ -59,7 +59,7 @@ export default function CreatorProgramPage() {
                 </div>
 
                 <h2 className="font-[family-name:var(--font-serif)] text-[clamp(2rem,3.5vw,3rem)] font-semibold leading-[1.18] text-white">
-                  What is the Innovate X{" "}
+                  What is the Innovate X Digital{" "}
                   <em className="italic text-[#D4922A]">Creator Program?</em>
                 </h2>
 

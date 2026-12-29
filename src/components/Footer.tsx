@@ -97,7 +97,15 @@ export function Footer() {
                   href="/about#about-agency"
                   className="text-white/45 transition-colors hover:text-white/85"
                 >
-                  About Innovate X
+                  About Innovate X Digital
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/case-studies"
+                  className="text-white/45 transition-colors hover:text-white/85"
+                >
+                  Case Studies
                 </Link>
               </li>
               <li>

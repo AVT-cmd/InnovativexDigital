@@ -61,7 +61,9 @@ export const SITE_CONFIG = {
   description:
     "Innovate X Digital is a full-service digital marketing and personal branding agency in Hyderabad helping startups, SMEs, enterprises, entrepreneurs, creators, doctors, CEOs, and professionals establish a powerful digital presence.",
   url: "https://innovatexdigital.com",
-  email: "innovativexdigital@gmail.com",
+  email:
+    process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() ||
+    "innovativexdigital@gmail.com",
   phone: "+91 8074 951 015",
   phoneHref: "tel:+918074951015",
   whatsappNumber: "918074951015",
@@ -302,8 +304,8 @@ export const CLIENTS: ClientItem[] = [
     industry: "Event Venue",
     category: "Events & Venues",
     logo: "/images/clients/lush-castle.jpg",
-    website: "https://lush.castle.com",
-    websiteLabel: "lush.castle.com",
+    website: "https://lush-castle.com",
+    websiteLabel: "lush-castle.com",
     instagramHandle: "@lush.castle",
     instagramUrl: "https://www.instagram.com/lush.castle/",
   },
@@ -344,8 +346,8 @@ export const CLIENTS: ClientItem[] = [
     industry: "Dermatologist",
     category: "Healthcare & Home",
     logo: "/images/clients/krisara.jpg",
-    website: "https://krisaragastro.com",
-    websiteLabel: "krisaragastro.com",
+    website: "https://www.krisara.in",
+    websiteLabel: "krisara.in",
     instagramHandle: "@dr.rashmikareddy",
     instagramUrl: "https://www.instagram.com/dr.rashmikareddy/",
   },
@@ -505,6 +507,193 @@ export const SERVICES: ServiceItem[] = [
       "AI Chatbots & Automation",
       "Marketing Dashboards",
     ],
+  },
+];
+
+export interface CaseStudyItem {
+  slug: string;
+  number: string;
+  projectName: string;
+  clientName: string;
+  industry: string;
+  location: string;
+  logo: string;
+  heroImage: string;
+  detailImage: string;
+  heroImageAlt: string;
+  detailImageAlt: string;
+  shortSummary: string;
+  overview: string;
+  challenge: string;
+  solution: string;
+  servicesProvided: string[];
+  technologiesUsed: string[];
+  achievements: string[];
+  links: {
+    website?: { url: string; label: string };
+    instagram?: { url: string; handle: string };
+  };
+}
+
+export const CASE_STUDIES: CaseStudyItem[] = [
+  {
+    slug: "vishalta-millet-magic",
+    number: "01",
+    projectName: "Vishalta Millet Magic — D2C Superfood Storefront & Digital Brand",
+    clientName: "Vishalta Superfood",
+    industry: "Food & D2C E-Commerce",
+    location: "India",
+    logo: "/images/clients/vishalta.jpg",
+    heroImage: "/images/case-studies/vishalta-hero-square.webp",
+    detailImage: "/images/case-studies/vishalta-hero.webp",
+    heroImageAlt:
+      "Vishalta Millet Magic brand mark featured on the milletmagic.co D2C superfood storefront",
+    detailImageAlt:
+      "Vishalta Millet Magic product campaign graphic showcasing flattened rice poha",
+    shortSummary:
+      "Launched a WooCommerce D2C storefront and unified digital brand presence showcasing Vishalta's millet, poha, and murmura superfood lineup.",
+    overview:
+      "Vishalta Superfood needed a direct-to-consumer digital storefront that could present its millet, poha, and murmura health-food catalog clearly while strengthening brand recognition across search and social channels.",
+    challenge:
+      "Shoppers discovering traditional millet-based foods online need clear dietary context and effortless product discovery to move from browsing on social media to placing an order.",
+    solution:
+      "We delivered a structured WooCommerce storefront on WordPress with Elementor, pairing goal-oriented product browsing and mobile-responsive layouts with cohesive visual branding tied directly to Vishalta's Instagram presence.",
+    servicesProvided: [
+      "E-Commerce Website Development",
+      "Product Catalog Architecture",
+      "Brand Storytelling & Visual Identity",
+      "On-Page & Product SEO",
+      "Instagram Brand Presence",
+    ],
+    technologiesUsed: [
+      "WordPress",
+      "WooCommerce",
+      "Elementor",
+      "Responsive Web Design",
+      "Technical SEO",
+    ],
+    achievements: [
+      "Launched a live WooCommerce D2C storefront at milletmagic.co showcasing Vishalta's millet, poha, and murmura superfood range.",
+      "Structured goal-oriented product browsing so shoppers can discover superfoods aligned with their dietary needs.",
+      "Unified digital visual identity across the e-commerce storefront and official Instagram (@vishalta_superfood).",
+      "Delivered a mobile-responsive shopping and inquiry journey across desktop and mobile devices.",
+    ],
+    links: {
+      website: {
+        url: "https://milletmagic.co",
+        label: "milletmagic.co",
+      },
+      instagram: {
+        url: "https://www.instagram.com/vishalta_superfood/",
+        handle: "@vishalta_superfood",
+      },
+    },
+  },
+  {
+    slug: "krisara-skin-clinic",
+    number: "02",
+    projectName:
+      "Krisara Skin Clinic — Dermatology Web Flagship & Doctor Personal Brand",
+    clientName: "Krisara Skin Clinic (Dr. Rashmika Reddy, MD – DVL)",
+    industry: "Healthcare & Medical Dermatology",
+    location: "Kompally, Hyderabad",
+    logo: "/images/clients/krisara.jpg",
+    heroImage: "/images/case-studies/krisara-hero.webp",
+    detailImage: "/images/case-studies/krisara-detail.webp",
+    heroImageAlt:
+      "Krisara Skin Clinic hero showcase from the official krisara.in dermatology website",
+    detailImageAlt:
+      "Krisara Skin Clinic precision dermatology services presentation on krisara.in",
+    shortSummary:
+      "Built a modern Next.js & React clinic website and doctor personal brand positioning Dr. Rashmika Reddy's dermatology practice across North Hyderabad.",
+    overview:
+      "Krisara Skin Clinic, led by Dr. Rashmika Reddy (MD – DVL) in Kompally, Hyderabad, needed a credible, patient-friendly web flagship aligned with local search discovery and an authentic doctor personal brand.",
+    challenge:
+      "Healthcare patients evaluating dermatology clinics search specifically for trusted doctors and clear treatment explanations near their neighborhood before booking a consultation.",
+    solution:
+      "We engineered a fast, mobile-first Next.js and React clinic site with clearly organized treatment pathways, Kompally and Secunderabad local SEO metadata, and direct linkage to Dr. Rashmika Reddy's official Instagram profile.",
+    servicesProvided: [
+      "Custom Website Design & Development",
+      "Doctor Personal Branding",
+      "Medical Treatment Content Architecture",
+      "Local SEO (Kompally & Secunderabad)",
+      "Instagram Positioning",
+    ],
+    technologiesUsed: [
+      "Next.js",
+      "React",
+      "Modern Mobile-First UI",
+      "Local SEO & Metadata Architecture",
+    ],
+    achievements: [
+      "Built and launched a fast Next.js & React clinic website at krisara.in representing Dr. Rashmika Reddy's dermatology practice.",
+      "Organized clear patient-friendly service pathways for Hair Fall (PRP/GFC), Acne, Scar Revision, Skin Lightening, and Anti-Ageing.",
+      "Aligned local search metadata to serve patients across Kompally, Suchitra, Medchal, and Alwal in Hyderabad.",
+      "Connected the clinic's digital flagship seamlessly with Dr. Rashmika Reddy's official Instagram (@dr.rashmikareddy).",
+    ],
+    links: {
+      website: {
+        url: "https://www.krisara.in",
+        label: "krisara.in",
+      },
+      instagram: {
+        url: "https://www.instagram.com/dr.rashmikareddy/",
+        handle: "@dr.rashmikareddy",
+      },
+    },
+  },
+  {
+    slug: "lush-castle-venue",
+    number: "03",
+    projectName:
+      "Lush Castle — 11-Acre Luxury Farmhouse & Event Venue Digital Showcase",
+    clientName: "Lush Castle",
+    industry: "Luxury Event Venue & Hospitality",
+    location: "Hyderabad, Telangana",
+    logo: "/images/clients/lush-castle.jpg",
+    heroImage: "/images/case-studies/lush-castle-hero.webp",
+    detailImage: "/images/case-studies/lush-castle-detail.webp",
+    heroImageAlt:
+      "Aerial view of Lush Castle 11-acre private farmhouse and event venue in Hyderabad",
+    detailImageAlt:
+      "Lush Castle outdoor event grounds and celebration venue in Hyderabad",
+    shortSummary:
+      "Launched the official venue website and visual hospitality showcase highlighting Lush Castle's 11-acre private farmhouse for stays and celebrations.",
+    overview:
+      "Lush Castle is an 11-acre private farmhouse and event venue in Hyderabad designed for weekend stays, private parties, and large celebrations. The brand needed a cohesive digital home to convert discovery into direct booking inquiries.",
+    challenge:
+      "Event venue guests make quick visual judgments on mobile devices and need immediate access to aerial grounds photography, celebration capacity highlights, and direct call options.",
+    solution:
+      "We built a visual-first WordPress and Elementor venue website centered on responsive aerial and property galleries, direct call and inquiry flows, and consistent storytelling across the website and Instagram.",
+    servicesProvided: [
+      "Hospitality Website Development",
+      "Venue Visual Storytelling",
+      "Direct Call & Booking Inquiry Architecture",
+      "Social Media Brand Alignment",
+      "Local Venue SEO",
+    ],
+    technologiesUsed: [
+      "WordPress",
+      "Elementor",
+      "Responsive Visual Gallery",
+      "Direct Lead Capture Flows",
+    ],
+    achievements: [
+      "Launched the official venue website at lush-castle.com highlighting the 11-acre private farmhouse, lawns, and celebration spaces.",
+      "Designed direct call and booking inquiry touchpoints for weekend stays, private parties, and family celebrations.",
+      "Harmonized visual venue presentation across the website and official Instagram showcase (@lush.castle).",
+      "Delivered a responsive gallery experience tailored for fast venue evaluation on mobile phones.",
+    ],
+    links: {
+      website: {
+        url: "https://lush-castle.com",
+        label: "lush-castle.com",
+      },
+      instagram: {
+        url: "https://www.instagram.com/lush.castle/",
+        handle: "@lush.castle",
+      },
+    },
   },
 ];
 

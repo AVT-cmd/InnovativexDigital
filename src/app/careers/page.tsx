@@ -92,7 +92,7 @@ export default function CareersPage() {
               <div className="mx-auto mb-14 max-w-[640px] text-center">
                 <div className="mb-[18px] inline-flex items-center gap-2 rounded-full bg-[#eaf4ee] px-3.5 py-1.5 font-[family-name:var(--font-mono)] text-[0.72rem] font-semibold uppercase tracking-[0.15em] text-[#1B5E38]">
                   <span className="h-[5px] w-[5px] rounded-full bg-[#D4922A]" />
-                  <span>Why Innovate X</span>
+                  <span>Why Innovate X Digital</span>
                 </div>
 
                 <h2 className="font-[family-name:var(--font-serif)] text-[clamp(2rem,3.5vw,3rem)] font-semibold leading-[1.18] text-[#111111]">
