@@ -27,8 +27,8 @@ export default function SecurityPolicyPage() {
           description={`How ${SITE_CONFIG.name} protects client inquiries, web infrastructure, and handles responsible security reports.`}
         />
 
-        <section className="bg-white py-20">
-          <div className="mx-auto max-w-[820px] space-y-8 px-6 text-sm leading-relaxed text-[#52555A] sm:text-base md:px-10">
+        <section className="bg-white py-12 sm:py-14">
+          <div className="mx-auto max-w-[820px] space-y-6 px-6 text-sm leading-relaxed text-[#52555A] sm:text-base md:px-10">
             <div>
               <h2 className="font-[family-name:var(--font-serif)] text-2xl font-semibold text-[#111111]">
                 1. Security Architecture

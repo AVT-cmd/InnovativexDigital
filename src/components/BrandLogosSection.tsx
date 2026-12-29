@@ -4,10 +4,10 @@ import { CLIENTS } from "@/lib/site-data";
 
 export function BrandLogosSection() {
   return (
-    <section id="our-clients" className="overflow-hidden bg-white py-20">
+    <section id="our-clients" className="overflow-hidden bg-white py-12 sm:py-14">
       <div className="mx-auto max-w-[1180px] px-7">
         <Reveal>
-          <div className="mx-auto mb-12 max-w-[680px] text-center">
+          <div className="mx-auto mb-8 max-w-[680px] text-center">
             <div className="mb-[18px] inline-flex items-center gap-2 rounded-full bg-[#eaf4ee] px-3.5 py-1.5 font-[family-name:var(--font-mono)] text-[0.72rem] font-semibold uppercase tracking-[0.15em] text-[#1B5E38]">
               <span className="h-[5px] w-[5px] rounded-full bg-[#D4922A]" />
               <span>We Made Brands &middot; 180+ Happy Clients</span>

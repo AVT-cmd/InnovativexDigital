@@ -103,7 +103,7 @@ const COL_DOWN_CARDS: InstaWorkCard[] = [
 
 export function InstagramStorySection() {
   return (
-    <section id="social-home" className="bg-[#f4faf6] py-20">
+    <section id="social-home" className="bg-[#f4faf6] pb-12 pt-4 sm:pb-14 sm:pt-6">
       <div className="mx-auto max-w-[1180px] px-7">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
           {/* Left Copy Column */}
@@ -140,7 +140,7 @@ export function InstagramStorySection() {
           </div>
 
           {/* Right Dual Counter-Scrolling Vertical Columns Matching Narrativex */}
-          <div className="flex h-[580px] gap-3.5 overflow-hidden">
+          <div className="flex h-[500px] gap-3.5 overflow-hidden">
             {/* Column 1 Scrolling Up */}
             <div className="flex-1 overflow-hidden">
               <div className="animate-col-up flex flex-col gap-3.5 pb-3.5 hover:[animation-play-state:paused]">

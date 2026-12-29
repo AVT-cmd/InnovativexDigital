@@ -26,8 +26,8 @@ export default function PrivacyPolicyPage() {
           description={`How ${SITE_CONFIG.name} collects, uses, and protects information submitted through our website.`}
         />
 
-        <section className="bg-white py-20">
-          <div className="mx-auto max-w-[820px] space-y-8 px-6 text-sm leading-relaxed text-[#52555A] sm:text-base md:px-10">
+        <section className="bg-white py-12 sm:py-14">
+          <div className="mx-auto max-w-[820px] space-y-6 px-6 text-sm leading-relaxed text-[#52555A] sm:text-base md:px-10">
             <div>
               <h2 className="font-[family-name:var(--font-display)] text-xl font-semibold text-[#111315]">
                 1. Information We Collect

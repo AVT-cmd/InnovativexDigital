@@ -207,7 +207,7 @@ export function HeroSection() {
       {/* ── HERO ── */}
       <section
         id="hero"
-        className="relative flex min-h-screen items-center overflow-hidden bg-[#05120a]"
+        className="relative flex min-h-[82vh] items-center overflow-hidden bg-[#05120a] lg:min-h-[86vh]"
       >
         {/* Layer 0: Always-Ready Local Fallback Poster for Instant Paint & Mobile/Slow Connections */}
         <Image
@@ -298,9 +298,9 @@ export function HeroSection() {
         />
 
         {/* Centered 2-Column Hero Grid: Aligned Copy + Interactive Studio Reel */}
-        <div className="relative z-[3] mx-auto grid w-full max-w-[1180px] grid-cols-1 items-center gap-10 px-6 pb-28 pt-36 sm:px-10 md:px-7 md:pb-36 md:pt-40 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
+        <div className="relative z-[3] mx-auto grid w-full max-w-[1180px] grid-cols-1 items-center gap-10 px-6 pb-20 pt-28 sm:px-10 md:px-7 md:pb-24 md:pt-32 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
           <div>
-            <div className="mb-9 inline-flex w-fit items-center gap-2.5 rounded-full border border-white/14 bg-white/[0.07] px-[18px] py-[7px] font-[family-name:var(--font-mono)] text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-white/80 backdrop-blur-sm">
+            <div className="mb-6 inline-flex w-fit items-center gap-2.5 rounded-full border border-white/14 bg-white/[0.07] px-[18px] py-[7px] font-[family-name:var(--font-mono)] text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-white/80 backdrop-blur-sm">
               <span className="animate-livepulse h-[7px] w-[7px] rounded-full bg-[#4ade80]" />
               <span>
                 Hyderabad &middot; Full-Service Digital &amp; Personal Branding
@@ -331,7 +331,7 @@ export function HeroSection() {
               </span>
             </h1>
 
-            <div className="mt-10 flex flex-wrap items-center gap-3.5">
+            <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <button
                 type="button"
                 onClick={() => openBooking("General Strategy Call")}
@@ -541,7 +541,7 @@ export function HeroSection() {
               <div
                 key={stat.label}
                 aria-label={`${stat.target}${stat.suffix} ${stat.label}`}
-                className={`border-white/[0.07] px-5 py-10 text-center ${
+                className={`border-white/[0.07] px-5 py-7 text-center sm:py-8 ${
                   idx % 2 === 0 ? "border-r" : "lg:border-r"
                 } ${idx < 2 ? "border-b lg:border-b-0" : ""} ${
                   idx === STATS_ITEMS.length - 1 ? "lg:border-r-0" : ""

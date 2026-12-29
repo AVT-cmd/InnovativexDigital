@@ -49,10 +49,10 @@ export default function CreatorProgramPage() {
         />
 
         {/* THE PROGRAMME (Dark Charcoal Section Matching Narrativex #program-explainer) */}
-        <section id="program-explainer" className="bg-[#111111] py-20 text-white">
+        <section id="program-explainer" className="bg-[#111111] py-12 text-white sm:py-14">
           <div className="mx-auto max-w-[1180px] px-7">
             <Reveal>
-              <div className="mx-auto mb-12 max-w-[640px] text-center">
+              <div className="mx-auto mb-8 max-w-[640px] text-center">
                 <div className="mb-[18px] inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 font-[family-name:var(--font-mono)] text-[0.72rem] font-semibold uppercase tracking-[0.15em] text-[#D4922A]">
                   <span className="h-[5px] w-[5px] rounded-full bg-[#D4922A]" />
                   <span>The Programme</span>
@@ -70,7 +70,7 @@ export default function CreatorProgramPage() {
               </div>
             </Reveal>
 
-            <div className="my-12 grid grid-cols-1 gap-5 md:grid-cols-2">
+            <div className="my-8 grid grid-cols-1 gap-5 md:grid-cols-2">
               {[
                 {
                   num: "01",
@@ -137,10 +137,10 @@ export default function CreatorProgramPage() {
         </section>
 
         {/* WHO IT'S FOR */}
-        <section id="who-its-for" className="bg-white py-24">
+        <section id="who-its-for" className="bg-white py-12 sm:py-14">
           <div className="mx-auto max-w-[1180px] px-7">
             <Reveal>
-              <div className="mx-auto mb-14 max-w-[640px] text-center">
+              <div className="mx-auto mb-8 max-w-[640px] text-center">
                 <div className="mb-[18px] inline-flex items-center gap-2 rounded-full bg-[#eaf4ee] px-3.5 py-1.5 font-[family-name:var(--font-mono)] text-[0.72rem] font-semibold uppercase tracking-[0.15em] text-[#1B5E38]">
                   <span className="h-[5px] w-[5px] rounded-full bg-[#D4922A]" />
                   <span>Who It&apos;s For</span>
@@ -213,10 +213,10 @@ export default function CreatorProgramPage() {
         </section>
 
         {/* HOW IT WORKS */}
-        <section id="how-it-works" className="bg-[#f7f8f6] py-24">
+        <section id="how-it-works" className="bg-[#f7f8f6] py-12 sm:py-14">
           <div className="mx-auto max-w-[1180px] px-7">
             <Reveal>
-              <div className="mx-auto mb-14 max-w-[640px] text-center">
+              <div className="mx-auto mb-8 max-w-[640px] text-center">
                 <div className="mb-[18px] inline-flex items-center gap-2 rounded-full bg-[#eaf4ee] px-3.5 py-1.5 font-[family-name:var(--font-mono)] text-[0.72rem] font-semibold uppercase tracking-[0.15em] text-[#1B5E38]">
                   <span className="h-[5px] w-[5px] rounded-full bg-[#D4922A]" />
                   <span>How It Works</span>
@@ -278,10 +278,10 @@ export default function CreatorProgramPage() {
         </section>
 
         {/* WHAT YOU GET */}
-        <section id="what-you-get" className="bg-white py-24">
+        <section id="what-you-get" className="bg-white py-12 sm:py-14">
           <div className="mx-auto max-w-[1180px] px-7">
             <Reveal>
-              <div className="mx-auto mb-14 max-w-[640px] text-center">
+              <div className="mx-auto mb-8 max-w-[640px] text-center">
                 <div className="mb-[18px] inline-flex items-center gap-2 rounded-full bg-[#eaf4ee] px-3.5 py-1.5 font-[family-name:var(--font-mono)] text-[0.72rem] font-semibold uppercase tracking-[0.15em] text-[#1B5E38]">
                   <span className="h-[5px] w-[5px] rounded-full bg-[#D4922A]" />
                   <span>What You Get</span>
@@ -354,7 +354,7 @@ export default function CreatorProgramPage() {
         </section>
 
         {/* APPLICATION SPLIT SECTION */}
-        <section id="apply" className="bg-[#f4faf6] py-24">
+        <section id="apply" className="bg-[#f4faf6] py-12 sm:py-14">
           <div className="mx-auto max-w-[1180px] px-7">
             <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
               <Reveal>

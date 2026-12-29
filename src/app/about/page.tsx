@@ -85,7 +85,7 @@ export default function AboutPage() {
         />
 
         {/* WHO WE ARE & MISSION */}
-        <section id="about-agency" className="bg-white py-24">
+        <section id="about-agency" className="bg-white py-12 sm:py-14">
           <div className="mx-auto max-w-[1180px] px-7">
             <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-16">
               <Reveal>
@@ -197,10 +197,10 @@ export default function AboutPage() {
         </section>
 
         {/* FIVE CORE VALUES (Slide 9) */}
-        <section id="values" className="bg-[#f7f8f6] py-24">
+        <section id="values" className="bg-[#f7f8f6] py-12 sm:py-14">
           <div className="mx-auto max-w-[1180px] px-7">
             <Reveal>
-              <div className="mx-auto mb-14 max-w-[640px] text-center">
+              <div className="mx-auto mb-8 max-w-[640px] text-center">
                 <div className="mb-[18px] inline-flex items-center gap-2 rounded-full bg-[#eaf4ee] px-3.5 py-1.5 font-[family-name:var(--font-mono)] text-[0.72rem] font-semibold uppercase tracking-[0.15em] text-[#1B5E38]">
                   <span className="h-[5px] w-[5px] rounded-full bg-[#D4922A]" />
                   <span>How We Operate</span>
@@ -249,10 +249,10 @@ export default function AboutPage() {
         </section>
 
         {/* WHY CHOOSE US (Slide 13) */}
-        <section id="why-choose-us" className="bg-[#0d3320] py-24 text-white">
+        <section id="why-choose-us" className="bg-[#0d3320] py-12 text-white sm:py-14">
           <div className="mx-auto max-w-[1180px] px-7">
             <Reveal>
-              <div className="mx-auto mb-14 max-w-[660px] text-center">
+              <div className="mx-auto mb-8 max-w-[660px] text-center">
                 <div className="mb-[18px] inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 font-[family-name:var(--font-mono)] text-[0.72rem] font-semibold uppercase tracking-[0.15em] text-white/85">
                   <span className="h-[5px] w-[5px] rounded-full bg-[#D4922A]" />
                   <span>Not Another Agency &middot; A Growth Partner</span>
@@ -283,10 +283,10 @@ export default function AboutPage() {
         </section>
 
         {/* ALL 21 CLIENTS SHOWCASE (Slide 11 + Portfolio PDF) */}
-        <section id="our-clients-about" className="bg-white py-24">
+        <section id="our-clients-about" className="bg-white py-12 sm:py-14">
           <div className="mx-auto max-w-[1180px] px-7">
             <Reveal>
-              <div className="mx-auto mb-14 max-w-[660px] text-center">
+              <div className="mx-auto mb-8 max-w-[660px] text-center">
                 <div className="mb-[18px] inline-flex items-center gap-2 rounded-full bg-[#eaf4ee] px-3.5 py-1.5 font-[family-name:var(--font-mono)] text-[0.72rem] font-semibold uppercase tracking-[0.15em] text-[#1B5E38]">
                   <span className="h-[5px] w-[5px] rounded-full bg-[#D4922A]" />
                   <span>Endless Brands &middot; Endless Stories</span>
@@ -325,7 +325,7 @@ export default function AboutPage() {
               ))}
             </div>
 
-            <div className="mt-12 flex flex-wrap justify-center gap-3.5">
+            <div className="mt-8 flex flex-wrap justify-center gap-3.5">
               <Link
                 href="/contact"
                 className="inline-flex items-center gap-2 rounded-[9px] border-2 border-[#D4922A] bg-[#D4922A] px-7 py-3 text-[0.9rem] font-semibold text-white shadow-[0_4px_14px_rgba(212,146,42,0.24)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#b87a22]"

@@ -136,7 +136,7 @@ export default async function CaseStudyDetailPage({
       <main id="main-content">
         {/* Dark Forest Case Study Hero Header */}
         <section
-          className="relative overflow-hidden pb-[76px] pt-[132px]"
+          className="relative overflow-hidden pb-14 pt-28"
           style={{
             background:
               "linear-gradient(145deg, #0d3320 0%, #1B5E38 62%, #226b43 100%)",
@@ -255,7 +255,7 @@ export default async function CaseStudyDetailPage({
         </section>
 
         {/* Project Visual Showcase */}
-        <section className="bg-white py-16">
+        <section className="bg-white py-10 sm:py-12">
           <div className="mx-auto max-w-[1180px] px-7">
             <Reveal>
               <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.4fr_1fr]">
@@ -338,11 +338,11 @@ export default async function CaseStudyDetailPage({
         </section>
 
         {/* Editorial Deep Dive & Sticky Sidebar */}
-        <section className="bg-white pb-24 pt-4">
+        <section className="bg-white pb-14 pt-2">
           <div className="mx-auto max-w-[1180px] px-7">
-            <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[1.45fr_0.9fr]">
+            <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[1.45fr_0.9fr]">
               {/* Left Narrative Column */}
-              <div className="space-y-12">
+              <div className="space-y-8">
                 <Reveal>
                   <div>
                     <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-[#eaf4ee] px-3.5 py-1 font-[family-name:var(--font-mono)] text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-[#1B5E38]">
@@ -514,9 +514,9 @@ export default async function CaseStudyDetailPage({
         </section>
 
         {/* More Case Studies */}
-        <section className="bg-[#f4faf6] py-20">
+        <section className="bg-[#f4faf6] py-12 sm:py-14">
           <div className="mx-auto max-w-[1180px] px-7">
-            <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+            <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
               <div>
                 <div className="mb-2 font-[family-name:var(--font-mono)] text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-[#1B5E38]">
                   Continue Exploring

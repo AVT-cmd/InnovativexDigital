@@ -16,7 +16,7 @@ export default function NotFound() {
     <>
       <main
         id="main-content"
-        className="flex min-h-[78vh] flex-col items-center justify-center bg-[#0d3320] px-6 pb-24 pt-36 text-center text-white"
+        className="flex min-h-[64vh] flex-col items-center justify-center bg-[#0d3320] px-6 pb-16 pt-28 text-center text-white"
       >
         <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.16em] text-[#4ade80]">
           Error 404

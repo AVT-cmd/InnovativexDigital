@@ -166,7 +166,7 @@ export function ContactInteractive() {
   return (
     <>
       {/* CONTACT MAIN */}
-      <section id="contact-main" className="bg-white py-24">
+      <section id="contact-main" className="bg-white py-12 sm:py-14">
         <div className="mx-auto max-w-[1180px] px-7">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
             {/* Left Info Cards */}
@@ -185,7 +185,7 @@ export function ContactInteractive() {
                 call, WhatsApp, email, or Instagram DM.
               </p>
 
-              <div className="my-8 space-y-3.5">
+              <div className="my-6 space-y-3">
                 <a
                   href={SITE_CONFIG.phoneHref}
                   className="flex items-start gap-4 rounded-2xl border-[1.5px] border-[#e5e7eb] bg-white p-5 transition-all hover:border-[#1B5E38] hover:shadow-sm"
@@ -540,9 +540,9 @@ export function ContactInteractive() {
       </section>
 
       {/* MAP / LOCATION (#map-section) */}
-      <section id="map-section" className="bg-[#f7f8f6] py-24">
+      <section id="map-section" className="bg-[#f7f8f6] py-12 sm:py-14">
         <div className="mx-auto max-w-[1180px] px-7">
-          <div className="mx-auto mb-12 max-w-[640px] text-center">
+          <div className="mx-auto mb-8 max-w-[640px] text-center">
             <div className="mb-[18px] inline-flex items-center gap-2 rounded-full bg-[#eaf4ee] px-3.5 py-1.5 font-[family-name:var(--font-mono)] text-[0.72rem] font-semibold uppercase tracking-[0.15em] text-[#1B5E38]">
               <span className="h-[5px] w-[5px] rounded-full bg-[#D4922A]" />
               <span>Where We Are</span>
@@ -602,9 +602,9 @@ export function ContactInteractive() {
       </section>
 
       {/* FAQ (#faq) */}
-      <section id="faq" className="bg-white py-24">
+      <section id="faq" className="bg-white py-12 sm:py-14">
         <div className="mx-auto max-w-[820px] px-7">
-          <div className="mx-auto mb-12 max-w-[640px] text-center">
+          <div className="mx-auto mb-8 max-w-[640px] text-center">
             <div className="mb-[18px] inline-flex items-center gap-2 rounded-full bg-[#eaf4ee] px-3.5 py-1.5 font-[family-name:var(--font-mono)] text-[0.72rem] font-semibold uppercase tracking-[0.15em] text-[#1B5E38]">
               <span className="h-[5px] w-[5px] rounded-full bg-[#D4922A]" />
               <span>FAQ</span>

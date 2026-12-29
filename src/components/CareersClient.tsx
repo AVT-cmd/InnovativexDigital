@@ -149,9 +149,9 @@ export function CareersInteractive() {
   return (
     <>
       {/* OPEN ROLES */}
-      <section id="open-roles" className="bg-[#f7f8f6] py-24">
+      <section id="open-roles" className="bg-[#f7f8f6] py-12 sm:py-14">
         <div className="mx-auto max-w-[1180px] px-7">
-          <div className="mx-auto mb-12 max-w-[640px] text-center">
+          <div className="mx-auto mb-8 max-w-[640px] text-center">
             <div className="mb-[18px] inline-flex items-center gap-2 rounded-full bg-[#eaf4ee] px-3.5 py-1.5 font-[family-name:var(--font-mono)] text-[0.72rem] font-semibold uppercase tracking-[0.15em] text-[#1B5E38]">
               <span className="h-[5px] w-[5px] rounded-full bg-[#D4922A]" />
               <span>Open Roles</span>
@@ -229,7 +229,7 @@ export function CareersInteractive() {
       </section>
 
       {/* APPLY FORM */}
-      <section id="apply-careers" className="bg-white py-24">
+      <section id="apply-careers" className="bg-white py-12 sm:py-14">
         <div className="mx-auto max-w-[1180px] px-7">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
             <div>

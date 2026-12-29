@@ -21,11 +21,11 @@ export function PricingSection({ compact = false }: { compact?: boolean }) {
   return (
     <section
       id="packages"
-      className={`${compact ? "bg-white py-20" : "bg-white py-24"}`}
+      className={`${compact ? "bg-white pb-12 pt-4 sm:pb-14 sm:pt-6" : "bg-white py-12 sm:py-14"}`}
     >
       <div className="mx-auto max-w-[1180px] px-7">
         <Reveal>
-          <div className="mx-auto mb-10 max-w-[680px] text-center">
+          <div className="mx-auto mb-7 max-w-[680px] text-center">
             <div className="mb-[18px] inline-flex items-center gap-2 rounded-full bg-[#eaf4ee] px-3.5 py-1.5 font-[family-name:var(--font-mono)] text-[0.72rem] font-semibold uppercase tracking-[0.15em] text-[#1B5E38]">
               <span className="h-[5px] w-[5px] rounded-full bg-[#D4922A]" />
               <span>{PRICING_META.badgeLabel}</span>
@@ -46,7 +46,7 @@ export function PricingSection({ compact = false }: { compact?: boolean }) {
         <div
           role="tablist"
           aria-label="Service package categories"
-          className="mb-10 flex flex-wrap items-center justify-center gap-2.5"
+          className="mb-6 flex flex-wrap items-center justify-center gap-2.5"
         >
           {PRICING_CATEGORIES.map((category) => {
             const isActive = category.id === activeCategory.id;
@@ -76,7 +76,7 @@ export function PricingSection({ compact = false }: { compact?: boolean }) {
           })}
         </div>
 
-        <p className="mx-auto mb-10 max-w-[600px] text-center text-sm text-[#6b7280]">
+        <p className="mx-auto mb-7 max-w-[600px] text-center text-sm text-[#6b7280]">
           {activeCategory.description}
         </p>
 
@@ -234,7 +234,7 @@ export function PricingSection({ compact = false }: { compact?: boolean }) {
         </AnimatePresence>
 
         {/* Indicative Pricing Disclaimer */}
-        <div className="mx-auto mt-10 flex max-w-[820px] items-start gap-3 rounded-2xl border border-[#D4922A]/35 bg-[#fdf3e3] px-5 py-4 text-[0.82rem] leading-relaxed text-[#7a5216]">
+        <div className="mx-auto mt-7 flex max-w-[820px] items-start gap-3 rounded-2xl border border-[#D4922A]/35 bg-[#fdf3e3] px-5 py-4 text-[0.82rem] leading-relaxed text-[#7a5216]">
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#b87a22]" />
           <p>
             <strong>Note on Pricing:</strong> {PRICING_META.disclaimer}

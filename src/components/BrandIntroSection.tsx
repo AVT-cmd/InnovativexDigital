@@ -98,12 +98,12 @@ export function BrandIntroSection() {
     <section
       ref={sectionRef}
       id="about"
-      className="overflow-hidden bg-white py-20 sm:py-28"
+      className="overflow-hidden bg-white py-12 sm:py-14"
     >
       <div className="mx-auto max-w-[1180px] px-7">
-        <div className="grid min-h-[580px] grid-cols-1 overflow-hidden rounded-[28px] border-[1.5px] border-[#e5e7eb] shadow-[0_24px_80px_rgba(27,94,56,0.10),0_2px_8px_rgba(0,0,0,0.04)] lg:grid-cols-[340px_1fr]">
+        <div className="grid grid-cols-1 overflow-hidden rounded-[28px] border-[1.5px] border-[#e5e7eb] shadow-[0_24px_80px_rgba(27,94,56,0.10),0_2px_8px_rgba(0,0,0,0.04)] lg:min-h-[430px] lg:grid-cols-[340px_1fr]">
           {/* LEFT DARK FOREST PANEL */}
-          <div className="relative flex flex-col overflow-hidden bg-[#0d3320] px-7 py-10 sm:px-10 sm:py-14">
+          <div className="relative flex flex-col overflow-hidden bg-[#0d3320] px-7 py-8 sm:px-10 sm:py-10">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -right-20 -top-20 hidden h-[260px] w-[260px] rounded-full bg-white/[0.03] lg:block"
@@ -113,7 +113,7 @@ export function BrandIntroSection() {
               className="pointer-events-none absolute -bottom-14 -left-14 hidden h-[200px] w-[200px] rounded-full bg-white/[0.025] lg:block"
             />
 
-            <div className="mb-6 font-[family-name:var(--font-mono)] text-[0.62rem] uppercase tracking-[0.18em] text-white/35 lg:mb-12">
+            <div className="mb-5 font-[family-name:var(--font-mono)] text-[0.62rem] uppercase tracking-[0.18em] text-white/35 lg:mb-8">
               Innovative X Digital &middot; Hyderabad
             </div>
 
@@ -189,13 +189,13 @@ export function BrandIntroSection() {
               })}
             </div>
 
-            <div className="mt-8 hidden pt-8 font-[family-name:var(--font-mono)] text-[0.62rem] tracking-[0.08em] text-white/25 lg:block">
+            <div className="mt-6 hidden pt-6 font-[family-name:var(--font-mono)] text-[0.62rem] tracking-[0.08em] text-white/25 lg:block">
               Growth &middot; Authority &middot; Design &middot; Engineering
             </div>
           </div>
 
           {/* RIGHT WHITE ANIMATED PANEL */}
-          <div className="relative flex min-h-[470px] flex-col justify-center overflow-hidden bg-white p-8 sm:p-14 lg:px-16 lg:py-[60px]">
+          <div className="relative flex min-h-[340px] flex-col justify-center overflow-hidden bg-white p-7 sm:p-10 lg:px-12 lg:py-10">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={panel.id}
@@ -221,11 +221,11 @@ export function BrandIntroSection() {
 
                 <div className="my-6 h-px w-10 bg-[#e5e7eb]" />
 
-                <p className="mb-7 max-w-[500px] text-[0.96rem] leading-[1.85] text-[#6b7280]">
+                <p className="mb-5 max-w-[500px] text-[0.96rem] leading-[1.78] text-[#6b7280]">
                   {panel.body}
                 </p>
 
-                <div className="mb-9 flex flex-wrap gap-2">
+                <div className="mb-6 flex flex-wrap gap-2">
                   {panel.tags.map((tag) => (
                     <span
                       key={tag}

@@ -71,12 +71,12 @@ export function InstagramAuditSection() {
   };
 
   return (
-    <section id="instagram-audit" className="bg-[#f4faf6] py-24">
+    <section id="instagram-audit" className="bg-[#f4faf6] py-12 sm:py-14">
       <div className="mx-auto max-w-[1180px] px-7">
         <Reveal>
           <div className="grid grid-cols-1 overflow-hidden rounded-[28px] border-[1.5px] border-[#e5e7eb] shadow-[0_24px_70px_rgba(13,51,32,0.12)] lg:grid-cols-[1.05fr_1.15fr]">
             {/* Left Dark Forest Column */}
-            <div className="relative flex flex-col justify-between overflow-hidden bg-[#0d3320] p-8 text-white sm:p-12">
+            <div className="relative flex flex-col justify-between overflow-hidden bg-[#0d3320] p-7 text-white sm:p-9">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -right-24 -top-24 h-[280px] w-[280px] rounded-full bg-[#D4922A]/15 blur-3xl"
@@ -129,7 +129,7 @@ export function InstagramAuditSection() {
             </div>
 
             {/* Right White Form Column */}
-            <div className="flex flex-col justify-center bg-white p-8 sm:p-12">
+            <div className="flex flex-col justify-center bg-white p-7 sm:p-9">
               {success ? (
                 <div className="py-6 text-center">
                   <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-[#eaf4ee] text-[#1B5E38]">

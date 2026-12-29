@@ -26,8 +26,8 @@ export default function TermsPage() {
           description={`Terms governing access to ${SITE_CONFIG.url} and digital services provided by ${SITE_CONFIG.name}.`}
         />
 
-        <section className="bg-white py-20">
-          <div className="mx-auto max-w-[820px] space-y-8 px-6 text-sm leading-relaxed text-[#52555A] sm:text-base md:px-10">
+        <section className="bg-white py-12 sm:py-14">
+          <div className="mx-auto max-w-[820px] space-y-6 px-6 text-sm leading-relaxed text-[#52555A] sm:text-base md:px-10">
             <div>
               <h2 className="font-[family-name:var(--font-display)] text-xl font-semibold text-[#111315]">
                 1. Use of Website

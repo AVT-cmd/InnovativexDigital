@@ -64,10 +64,10 @@ const FEATURED_INDUSTRIES = [
 
 export function IndustriesSection() {
   return (
-    <section id="industries" className="bg-white py-24">
+    <section id="industries" className="bg-white py-12 sm:py-14">
       <div className="mx-auto max-w-[1180px] px-7">
         <Reveal>
-          <div className="mx-auto mb-14 max-w-[660px] text-center">
+          <div className="mx-auto mb-8 max-w-[660px] text-center">
             <div className="mb-[18px] inline-flex items-center gap-2 rounded-full bg-[#eaf4ee] px-3.5 py-1.5 font-[family-name:var(--font-mono)] text-[0.72rem] font-semibold uppercase tracking-[0.15em] text-[#1B5E38]">
               <span className="h-[5px] w-[5px] rounded-full bg-[#D4922A]" />
               <span>Cross-Sector Experience</span>
@@ -129,7 +129,7 @@ export function IndustriesSection() {
 
         {/* Complete 15 Official Industries Strip */}
         <Reveal delay={0.15}>
-          <div className="mt-10 rounded-[22px] border border-[#e5e7eb] bg-[#f7f8f6] p-6 sm:p-8">
+          <div className="mt-7 rounded-[22px] border border-[#e5e7eb] bg-[#f7f8f6] p-5 sm:p-7">
             <div className="mb-4 text-center font-[family-name:var(--font-mono)] text-[0.7rem] font-semibold uppercase tracking-[0.15em] text-[#1B5E38]">
               Select Your Industry to Book a Tailored Call
             </div>
@@ -151,7 +151,7 @@ export function IndustriesSection() {
           </div>
         </Reveal>
 
-        <div className="mt-12 text-center">
+        <div className="mt-8 text-center">
           <StrategyCallButton
             topic="Industry Growth Strategy"
             className="inline-flex items-center gap-2 rounded-[9px] border-2 border-[#D4922A] bg-[#D4922A] px-7 py-3 text-[0.9rem] font-semibold text-white shadow-[0_4px_14px_rgba(212,146,42,0.24)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#b87a22]"

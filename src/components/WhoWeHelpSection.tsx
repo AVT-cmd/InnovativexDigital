@@ -78,10 +78,10 @@ export function WhoWeHelpSection() {
       : AUDIENCE_SEGMENTS.filter((seg) => seg.id === selected);
 
   return (
-    <section id="who-we-help" className="bg-[#f7f8f6] py-24">
+    <section id="who-we-help" className="bg-[#f7f8f6] py-12 sm:py-14">
       <div className="mx-auto max-w-[1180px] px-7">
         <Reveal>
-          <div className="mx-auto mb-10 max-w-[680px] text-center">
+          <div className="mx-auto mb-7 max-w-[680px] text-center">
             <div className="mb-[18px] inline-flex items-center gap-2 rounded-full bg-[#eaf4ee] px-3.5 py-1.5 font-[family-name:var(--font-mono)] text-[0.72rem] font-semibold uppercase tracking-[0.15em] text-[#1B5E38]">
               <span className="h-[5px] w-[5px] rounded-full bg-[#D4922A]" />
               <span>Tailored Growth Tracks</span>
@@ -103,7 +103,7 @@ export function WhoWeHelpSection() {
         <div
           role="tablist"
           aria-label="Filter audiences"
-          className="mb-10 flex flex-wrap items-center justify-center gap-2"
+          className="mb-7 flex flex-wrap items-center justify-center gap-2"
         >
           {FILTER_TABS.map((tab) => {
             const isActive = selected === tab.id;
@@ -153,7 +153,7 @@ export function WhoWeHelpSection() {
               return (
                 <article
                   key={segment.id}
-                  className={`group relative flex h-full flex-col overflow-hidden rounded-[22px] border-[1.5px] border-[#e5e7eb] bg-white p-7 shadow-[0_4px_20px_rgba(0,0,0,0.03)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_44px_rgba(0,0,0,0.08)] sm:p-8 ${style.borderHover}`}
+                  className={`group relative flex h-full flex-col overflow-hidden rounded-[22px] border-[1.5px] border-[#e5e7eb] bg-white p-6 shadow-[0_4px_20px_rgba(0,0,0,0.03)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_44px_rgba(0,0,0,0.08)] sm:p-7 ${style.borderHover}`}
                 >
                   {/* Animated Top Accent Bar */}
                   <div
@@ -202,7 +202,7 @@ export function WhoWeHelpSection() {
                   </ul>
 
                   {/* Uniform Side-by-Side Single-Line CTAs */}
-                  <div className="mt-auto grid grid-cols-1 gap-2.5 pt-7 sm:grid-cols-2">
+                  <div className="mt-auto grid grid-cols-1 gap-2.5 pt-5 sm:grid-cols-2">
                     <Link
                       href={segment.primaryCta.href}
                       className="inline-flex h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-[10px] border-2 border-[#1B5E38] bg-[#1B5E38] px-4 text-center text-[0.83rem] font-semibold text-white transition-all hover:bg-[#133f28]"

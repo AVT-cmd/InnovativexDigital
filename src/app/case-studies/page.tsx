@@ -73,9 +73,9 @@ export default function CaseStudiesPage() {
         <CaseStudiesSection showHeader={false} showFooterCta={false} />
 
         {/* CTA Banner */}
-        <section className="bg-white py-20">
+        <section className="bg-white py-12 sm:py-14">
           <div className="mx-auto max-w-[1180px] px-7">
-            <div className="relative overflow-hidden rounded-[32px] bg-[#1B5E38] px-7 py-14 text-center sm:px-14 sm:py-16">
+            <div className="relative overflow-hidden rounded-[32px] bg-[#1B5E38] px-7 py-10 text-center sm:px-14 sm:py-12">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -right-20 -top-20 h-[300px] w-[300px] rounded-full"

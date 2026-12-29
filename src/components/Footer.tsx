@@ -7,9 +7,9 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer id="footer" className="bg-[#111111] pb-8 pt-[72px] text-[#9ca3af]">
+    <footer id="footer" className="bg-[#111111] pb-7 pt-12 text-[#9ca3af]">
       <div className="mx-auto max-w-[1180px] px-7">
-        <div className="mb-12 grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-[2.1fr_1fr_1.15fr_1fr] lg:gap-12">
+        <div className="mb-8 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-[2.1fr_1fr_1.15fr_1fr] lg:gap-10">
           {/* Brand Column */}
           <div>
             <Link

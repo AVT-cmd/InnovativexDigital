@@ -177,13 +177,13 @@ export default function ServicesPage() {
             <section
               key={pillar.id}
               id={pillar.id}
-              className={`scroll-mt-32 py-20 sm:py-24 ${
+              className={`scroll-mt-32 py-12 sm:py-14 ${
                 isMutedSurface ? "bg-[#f7f8f6]" : "bg-white"
               }`}
             >
               <div className="mx-auto max-w-[1180px] px-7">
                 {/* Pillar Hero Row */}
-                <div className="mb-12 grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14">
+                <div className="mb-8 grid grid-cols-1 items-center gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
                   <Reveal>
                     <div>
                       <div
@@ -356,7 +356,7 @@ export default function ServicesPage() {
         })}
 
         {/* SEPARATE INITIATIVE BANNER: CREATOR & TALENT ECOSYSTEM (NOT A 5TH PILLAR) */}
-        <section id="creator-ecosystem" className="bg-white py-16">
+        <section id="creator-ecosystem" className="bg-white py-10 sm:py-12">
           <div className="mx-auto max-w-[1180px] px-7">
             <Reveal>
               <div className="relative overflow-hidden rounded-[26px] border-[1.5px] border-[#dbeafe] bg-[#f8fbff] p-8 sm:p-11">
@@ -402,10 +402,10 @@ export default function ServicesPage() {
         <PricingSection compact />
 
         {/* OUR 6-STEP PROCESS */}
-        <section id="how-we-work" className="scroll-mt-32 bg-[#133f28] py-24 text-white">
+        <section id="how-we-work" className="scroll-mt-32 bg-[#133f28] py-12 text-white sm:py-14">
           <div className="mx-auto max-w-[1180px] px-7">
             <Reveal>
-              <div className="mx-auto mb-14 max-w-[660px] text-center">
+              <div className="mx-auto mb-8 max-w-[660px] text-center">
                 <div className="mb-[18px] inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 font-[family-name:var(--font-mono)] text-[0.72rem] font-semibold uppercase tracking-[0.15em] text-white/85">
                   <span className="h-[5px] w-[5px] rounded-full bg-[#D4922A]" />
                   <span>Structured Delivery Cadence</span>
@@ -455,9 +455,9 @@ export default function ServicesPage() {
         </section>
 
         {/* CTA BOX */}
-        <section id="services-cta" className="bg-[#f4faf6] py-20">
+        <section id="services-cta" className="bg-[#f4faf6] py-12 sm:py-14">
           <div className="mx-auto max-w-[1180px] px-7">
-            <div className="relative overflow-hidden rounded-[32px] bg-[#1B5E38] px-7 py-14 text-center sm:px-14 sm:py-16">
+            <div className="relative overflow-hidden rounded-[32px] bg-[#1B5E38] px-7 py-10 text-center sm:px-14 sm:py-12">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -right-20 -top-20 h-[300px] w-[300px] rounded-full"

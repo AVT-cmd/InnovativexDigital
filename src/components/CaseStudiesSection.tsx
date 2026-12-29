@@ -218,12 +218,12 @@ export function CaseStudiesSection({
   return (
     <section
       id="case-studies"
-      className="bg-[#f4faf6] py-24"
+      className="bg-[#f4faf6] py-12 sm:py-14"
     >
       <div className="mx-auto max-w-[1180px] px-7">
         {showHeader && (
           <Reveal>
-            <div className="mx-auto mb-14 max-w-[680px] text-center">
+            <div className="mx-auto mb-8 max-w-[680px] text-center">
               <div className="mb-[18px] inline-flex items-center gap-2 rounded-full bg-[#eaf4ee] px-3.5 py-1.5 font-[family-name:var(--font-mono)] text-[0.72rem] font-semibold uppercase tracking-[0.15em] text-[#1B5E38]">
                 <span className="h-[5px] w-[5px] rounded-full bg-[#D4922A]" />
                 <span>Selected Case Studies &middot; Verified Client Work</span>
@@ -250,7 +250,7 @@ export function CaseStudiesSection({
         </div>
 
         {showFooterCta && (
-          <div className="mt-12 text-center">
+          <div className="mt-8 text-center">
             <Link
               href="/case-studies"
               className="inline-flex items-center gap-2 rounded-[9px] border-2 border-[#1B5E38] bg-white px-7 py-3 text-[0.9rem] font-semibold text-[#1B5E38] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1B5E38] hover:text-white"

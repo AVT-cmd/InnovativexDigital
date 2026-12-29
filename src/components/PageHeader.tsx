@@ -23,7 +23,7 @@ export function PageHeader({
 }: PageHeaderProps) {
   return (
     <div
-      className="relative overflow-hidden pb-[72px] pt-[136px]"
+      className="relative overflow-hidden pb-14 pt-28"
       style={{
         background:
           "linear-gradient(145deg, #133f28 0%, #1B5E38 60%, #2d9e5f 100%)",
@@ -76,7 +76,7 @@ export function PageHeader({
             viewBox="0 0 1440 56"
             fill="none"
             preserveAspectRatio="none"
-            className="h-12 w-full md:h-14"
+            className="h-10 w-full md:h-12"
           >
             <path
               d="M0,40 C360,80 1080,0 1440,40 L1440,56 L0,56 Z"
