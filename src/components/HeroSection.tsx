@@ -10,8 +10,6 @@ import {
   ChevronRight,
   Pause,
   Play,
-  Volume2,
-  VolumeX,
 } from "lucide-react";
 import { useStrategyCall } from "@/components/StrategyCallContext";
 import { HERO_MEDIA_CONFIG, HERO_STUDIO_SCENES } from "@/lib/hero-media";
@@ -93,13 +91,11 @@ export function HeroSection() {
   const [wordIndex, setWordIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [reelHovered, setReelHovered] = useState(false);
-  const [isMuted, setIsMuted] = useState(true);
   const [statsVisible, setStatsVisible] = useState(false);
   const [useStaticFallback, setUseStaticFallback] = useState(false);
 
   const activeScene = HERO_STUDIO_SCENES[sceneIndex];
-  const autoCycleActive =
-    isPlaying && !reelHovered && !useStaticFallback && !HERO_MEDIA_CONFIG.hasStudioVideo;
+  const autoCycleActive = isPlaying && !reelHovered && !useStaticFallback;
 
   useEffect(() => {
     const evaluateConnectionAndViewport = () => {
@@ -176,12 +172,6 @@ export function HeroSection() {
     setIsPlaying((p) => !p);
   };
 
-  const toggleMute = () => {
-    const v = videoRef.current;
-    if (v) v.muted = !isMuted;
-    setIsMuted((m) => !m);
-  };
-
   const goPrevScene = () => {
     setSceneIndex(
       (prev) => (prev - 1 + HERO_STUDIO_SCENES.length) % HERO_STUDIO_SCENES.length
@@ -210,12 +200,12 @@ export function HeroSection() {
           className="z-0 object-cover object-center"
         />
 
-        {/* Layer 1: Optional Drop-In Local Studio Video (activates when hasStudioVideo is true) */}
+        {/* Layer 1: Live Looped Innovate X Digital Studio Showreel Video */}
         {HERO_MEDIA_CONFIG.hasStudioVideo && !useStaticFallback && (
           <video
             ref={videoRef}
             autoPlay
-            muted={isMuted}
+            muted
             loop
             playsInline
             preload="metadata"
@@ -223,7 +213,9 @@ export function HeroSection() {
             aria-hidden="true"
             className="absolute inset-0 z-[1] h-full w-full object-cover object-center"
           >
-            <source src={HERO_MEDIA_CONFIG.webmSrc} type="video/webm" />
+            {HERO_MEDIA_CONFIG.webmSrc && (
+              <source src={HERO_MEDIA_CONFIG.webmSrc} type="video/webm" />
+            )}
             <source src={HERO_MEDIA_CONFIG.mp4Src} type="video/mp4" />
           </video>
         )}
@@ -275,13 +267,13 @@ export function HeroSection() {
           </div>
         )}
 
-        {/* Layer 3: High-Contrast Readability Scrim */}
+        {/* Layer 3: Balanced Readability Scrim (video vivid while copy stays crisp) */}
         <div
           aria-hidden="true"
           className="absolute inset-0 z-[2]"
           style={{
             background:
-              "linear-gradient(115deg, rgba(5,18,10,0.92) 0%, rgba(10,30,18,0.80) 54%, rgba(5,18,10,0.68) 100%)",
+              "linear-gradient(115deg, rgba(5,18,10,0.84) 0%, rgba(10,30,18,0.68) 54%, rgba(5,18,10,0.58) 100%)",
           }}
         />
 
@@ -337,7 +329,7 @@ export function HeroSection() {
           </div>
 
           {/* Interactive Right-Side Studio Reel Card */}
-          {!HERO_MEDIA_CONFIG.hasStudioVideo && !useStaticFallback && (
+          {!useStaticFallback && (
             <div
               className="hidden lg:block"
               onMouseEnter={() => setReelHovered(true)}
@@ -467,14 +459,14 @@ export function HeroSection() {
           <span>Scroll</span>
         </div>
 
-        {/* Subtle Playback Controls (Bottom Right) */}
+        {/* Subtle Playback Control (Bottom Right) */}
         {!useStaticFallback && (
           <div className="absolute bottom-14 right-6 z-[4] hidden items-center gap-1.5 sm:flex md:right-10">
             <button
               type="button"
               onClick={togglePlay}
               aria-label={
-                isPlaying ? "Pause hero showcase" : "Play hero showcase"
+                isPlaying ? "Pause hero showreel" : "Play hero showreel"
               }
               className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white/85 backdrop-blur-sm transition hover:bg-white/25"
             >
@@ -484,20 +476,6 @@ export function HeroSection() {
                 <Play className="ml-0.5 h-3.5 w-3.5" />
               )}
             </button>
-            {HERO_MEDIA_CONFIG.hasStudioVideo && (
-              <button
-                type="button"
-                onClick={toggleMute}
-                aria-label={isMuted ? "Unmute video" : "Mute video"}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white/85 backdrop-blur-sm transition hover:bg-white/25"
-              >
-                {isMuted ? (
-                  <VolumeX className="h-3.5 w-3.5" />
-                ) : (
-                  <Volume2 className="h-3.5 w-3.5" />
-                )}
-              </button>
-            )}
           </div>
         )}
 

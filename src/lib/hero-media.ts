@@ -18,9 +18,9 @@ export interface HeroStudioScene {
  * See `public/videos/README.md` for compression guidelines.
  */
 export const HERO_MEDIA_CONFIG = {
-  hasStudioVideo: false,
+  hasStudioVideo: true,
   mp4Src: "/videos/hero-showreel.mp4",
-  webmSrc: "/videos/hero-showreel.webm",
+  webmSrc: "",
   posterSrc: "/images/hero-poster.jpg",
 } as const;
 
