@@ -94,7 +94,7 @@ export function BrandCursor() {
           vx: (Math.random() - 0.5) * 2.2 - dx * 0.06,
           vy: (Math.random() - 0.5) * 2.2 - dy * 0.06,
           life: 1,
-          size: 1.5 + Math.random() * 2,
+          size: 1.0 + Math.random() * 1.4,
         });
       }
 
@@ -136,18 +136,18 @@ export function BrandCursor() {
       setPressed(true);
       const { clientX: x, clientY: y } = e;
 
-      ripplesRef.current.push({ x, y, radius: 8, alpha: 0.85 });
+      ripplesRef.current.push({ x, y, radius: 5, alpha: 0.8 });
 
       for (let i = 0; i < 7; i++) {
         const angle = (i / 7) * Math.PI * 2 + Math.random() * 0.4;
-        const velocity = 2.2 + Math.random() * 2.4;
+        const velocity = 1.6 + Math.random() * 1.8;
         sparksRef.current.push({
           x,
           y,
           vx: Math.cos(angle) * velocity,
           vy: Math.sin(angle) * velocity,
           life: 1,
-          size: 2.2 + Math.random() * 1.6,
+          size: 1.5 + Math.random() * 1.1,
         });
       }
 
@@ -223,7 +223,7 @@ export function BrandCursor() {
           ctx.moveTo(prev.x, prev.y);
           ctx.lineTo(curr.x, curr.y);
           ctx.strokeStyle = `rgba(45, 181, 99, ${curr.life * ratio * 0.42})`;
-          ctx.lineWidth = Math.max(1, ratio * 5.5);
+          ctx.lineWidth = Math.max(0.8, ratio * 3.2);
           ctx.lineCap = "round";
           ctx.stroke();
         }
@@ -250,8 +250,8 @@ export function BrandCursor() {
       const ripples = ripplesRef.current;
       for (let i = ripples.length - 1; i >= 0; i--) {
         const r = ripples[i];
-        r.radius += 2.6;
-        r.alpha -= 0.04;
+        r.radius += 1.9;
+        r.alpha -= 0.045;
         if (r.alpha <= 0) {
           ripples.splice(i, 1);
           continue;
@@ -259,7 +259,7 @@ export function BrandCursor() {
         ctx.beginPath();
         ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
         ctx.strokeStyle = `rgba(20, 108, 58, ${r.alpha})`;
-        ctx.lineWidth = 1.8;
+        ctx.lineWidth = 1.4;
         ctx.stroke();
       }
 
@@ -299,10 +299,10 @@ export function BrandCursor() {
         style={{ x: ringX, y: ringY }}
         animate={{
           opacity: visible ? 1 : 0,
-          scale: pressed ? 0.78 : isInteractive ? 1.38 : 1,
+          scale: pressed ? 0.78 : isInteractive ? 1.25 : 1,
         }}
         transition={{ duration: 0.2, ease: "easeOut" }}
-        className="fixed left-0 top-0 -ml-6 -mt-6 flex h-12 w-12 items-center justify-center"
+        className="fixed left-0 top-0 -ml-4 -mt-4 flex h-8 w-8 items-center justify-center"
       >
         <motion.div
           animate={{ rotate: 360 }}
@@ -313,8 +313,8 @@ export function BrandCursor() {
               : "border-dashed border-[#2DB563]/65 bg-transparent"
           }`}
         >
-          <span className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-[#2DB563] shadow-[0_0_8px_rgba(45,181,99,0.85)]" />
-          <span className="absolute -bottom-0.5 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-[#146C3A]" />
+          <span className="absolute -top-[3px] left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-[#2DB563] shadow-[0_0_6px_rgba(45,181,99,0.85)]" />
+          <span className="absolute -bottom-[2px] left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-[#146C3A]" />
         </motion.div>
 
         <AnimatePresence>
@@ -324,7 +324,7 @@ export function BrandCursor() {
               animate={{ opacity: 1, x: 0, scale: 1 }}
               exit={{ opacity: 0, x: -4, scale: 0.8 }}
               transition={{ duration: 0.16 }}
-              className="absolute left-full ml-2.5 rounded-full bg-[#146C3A] px-2.5 py-0.5 font-mono text-[9px] font-bold tracking-[0.16em] text-white shadow-md"
+              className="absolute left-full ml-2 rounded-full bg-[#146C3A] px-2 py-0.5 font-mono text-[8px] font-bold tracking-[0.15em] text-white shadow-md"
             >
               {hoverLabel}
             </motion.span>
@@ -336,19 +336,19 @@ export function BrandCursor() {
         style={{ x: pointerX, y: pointerY, rotate: tilt }}
         animate={{
           opacity: visible ? 1 : 0,
-          scale: pressed ? 0.82 : isInteractive ? 1.15 : 1,
+          scale: pressed ? 0.82 : isInteractive ? 1.1 : 1,
         }}
         transition={{ duration: 0.14, ease: "easeOut" }}
-        className="fixed left-0 top-0 -ml-[14px] -mt-[14px] flex h-[28px] w-[28px] items-center justify-center drop-shadow-[0_3px_10px_rgba(20,108,58,0.45)]"
+        className="fixed left-0 top-0 -ml-[9px] -mt-[9px] flex h-[18px] w-[18px] items-center justify-center drop-shadow-[0_2px_7px_rgba(20,108,58,0.45)]"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/images/logo-mark.png"
           alt=""
-          width={26}
-          height={26}
+          width={16}
+          height={16}
           draggable={false}
-          className="h-[26px] w-[26px] select-none object-contain"
+          className="h-[16px] w-[16px] select-none object-contain"
         />
       </motion.div>
     </div>
