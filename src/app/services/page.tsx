@@ -30,7 +30,6 @@ import {
 } from "lucide-react";
 import { Footer } from "@/components/Footer";
 import { PageHeader } from "@/components/PageHeader";
-import { PricingSection } from "@/components/PricingSection";
 import { Reveal } from "@/components/Reveal";
 import { StrategyCallButton } from "@/components/StrategyCallContext";
 import {
@@ -153,12 +152,6 @@ export default function ServicesPage() {
               aria-hidden="true"
               className="hidden h-4 w-px bg-[#e5e7eb] sm:inline-block"
             />
-            <a
-              href="#packages"
-              className="shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 font-[family-name:var(--font-mono)] text-xs font-semibold text-[#1B5E38] transition-colors hover:bg-[#eaf4ee]"
-            >
-              Packages
-            </a>
             <a
               href="#how-we-work"
               className="shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 font-[family-name:var(--font-mono)] text-xs font-semibold text-[#4b5563] transition-colors hover:bg-[#eaf4ee] hover:text-[#1B5E38]"
@@ -397,9 +390,6 @@ export default function ServicesPage() {
             </Reveal>
           </div>
         </section>
-
-        {/* PRICING & PACKAGES */}
-        <PricingSection compact />
 
         {/* OUR 6-STEP PROCESS */}
         <section id="how-we-work" className="scroll-mt-32 bg-[#133f28] py-12 text-white sm:py-14">

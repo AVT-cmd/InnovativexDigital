@@ -4,7 +4,7 @@ import { CLIENTS } from "@/lib/site-data";
 
 export function BrandLogosSection() {
   return (
-    <section id="our-clients" className="overflow-hidden bg-white py-12 sm:py-14">
+    <section id="our-clients" className="overflow-hidden bg-white pb-12 pt-4 sm:pb-14 sm:pt-6">
       <div className="mx-auto max-w-[1180px] px-7">
         <Reveal>
           <div className="mx-auto mb-8 max-w-[680px] text-center">
